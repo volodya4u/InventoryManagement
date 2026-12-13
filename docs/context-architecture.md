@@ -1,7 +1,7 @@
 # Context architecture — Flower Shop Inventory
 
 Which context an agent pays for on every turn (static) and which it loads only when a task needs it (dynamic). The
-static layer costs tokens on every turn, so it stays small on purpose. `README.md` ("Static vs dynamic context")
+static layer costs tokens on every turn, so it stays small on purpose. `docs/agent-harness.md` ("Static vs dynamic context")
 explains the idea and the CI checks behind it; this file lists the parts and the rules for moving one.
 
 ## Static layer — loaded every session

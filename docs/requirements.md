@@ -302,7 +302,7 @@ local, so nothing is deploy-gated today (see OQ-9 and OQ-10 for budgets and avai
 | NFR-19 | Usability | ASSUMPTION: Destructive deletes ask for confirmation; API errors are shown in the UI through `apiErrorMessage`; write forms validate before sending (required fields, maximum lengths, minimums, decimal patterns). Evidence: FE raw-materials, products and sales component specs guard each catalog, receipt, production, stock operation, sale, return and cancellation form and show server errors; login and change-password specs cover their forms; delete confirmations are asserted under FR-55 and FR-86. | local-verifiable |
 | NFR-20 | Usability | The accessibility target is WCAG 2.1 AA (the owner's decision of 2026-10-30, OQ-15). Verification: a11y. axe-core runs over every page (the sign-in page, and every page behind it, signed in) in the light and the dark colour scheme, and a serious or critical violation fails. The application has no dark theme (`color-scheme: light`), so the dark pass emulates the preference and shows what such a visitor gets. Evidence: PW:e2e/18-accessibility.spec.ts and `scripts/check-a11y.mjs`, which writes `docs/qa/a11y-report.json` and fails on a missing route, a stale report or a serious or critical violation. Automated rules find only part of the problems; MT-28 is the manual check. | a11y |
 | NFR-21 | Localization | ASSUMPTION: The UI, messages and code are English only (`<html lang="en">`); there is no translation framework. Amounts are shown as UAH with 2 decimals (`currency:'UAH':'symbol-narrow'`). Date inputs and API values use ISO `YYYY-MM-DD`; Sales, Monthly Sales and Stock History display those dates in readable English without changing their calendar day. Searching and stored names work in any alphabet. Evidence: IT›declaresEnglishAsTheDocumentLanguage and IT›searchesStockHistoryByNameOrSkuIgnoringCaseInAnyAlphabet; FE sales, monthly-sales-report and stock-movements specs assert date display and ISO form value; FE monthly-sales-report spec asserts UAH formatting. | local-verifiable |
-| NFR-22 | Localization | ASSUMPTION: Stored amounts carry no currency code; UAH is a display assumption of the local profile (README). Evidence: IT›reportsAmountsWithoutCurrencyCodes asserts numeric API amounts, no currency code in the monthly-sales response and no currency column in the SQLite tables; FE monthly-sales-report spec asserts the symbol is shown, never the currency code; see OQ-14. | local-verifiable |
+| NFR-22 | Localization | ASSUMPTION: Stored amounts carry no currency code; UAH is a display assumption of the local profile (`docs/user-guide.md`). Evidence: IT›reportsAmountsWithoutCurrencyCodes asserts numeric API amounts, no currency code in the monthly-sales response and no currency column in the SQLite tables; FE monthly-sales-report spec asserts the symbol is shown, never the currency code; see OQ-14. | local-verifiable |
 | NFR-23 | Security | Owner-approved on 2026-10-30 (risk R-09). In profile `local` the server listens on `127.0.0.1` only (`server.address` in `application-local.yml`), so only this machine can reach it; before, it listened on every network interface and the machine's firewall was the only limit. Exposing it beyond the machine is a deliberate override (`SERVER_ADDRESS`) and first needs the answer to OQ-13 (HTTPS and the `Secure` cookie). Evidence: LoopbackBindingHttpTest›listensOnTheLoopbackAddressInTheLocalProfile (the property and a real connection to 127.0.0.1) and ›refusesConnectionsOnTheMachinesOtherAddresses (a real connection to this machine's other IPv4 address is not accepted, refused or timed out; skipped on a machine that has none); MT-29 by hand. | local-verifiable |
 
 ## 4 Constraints
@@ -330,7 +330,7 @@ local, so nothing is deploy-gated today (see OQ-9 and OQ-10 for budgets and avai
 | BC-3 | Autonomy (from `AGENTS.md`): the agent proposes first and waits for a human decision before changing more than one file; it asks before adding a dependency or editing `pom.xml`, `frontend/package.json`, `application*.yml`, `SecurityConfig`, `auth/`, CI workflows, `.claude/settings.json` or `.mcp.json`. |
 | BC-4 | Discovery: this baseline was reverse-engineered on 2026-10-11 (ADR-0001) and ratified as written by volodya4u in chat on the same day, with the recommended defaults for all open questions. Rows keep their ASSUMPTION marker as a record of how they were derived; ratification means they are now the source of truth. |
 | BC-5 | ASSUMPTION: The business is one shop with one administrator on a single machine; "local" is a business constraint (README: "A local inventory system"), not only a technical one. |
-| BC-6 | ASSUMPTION: Completed sales are retained permanently and reversed only by separate audited documents; catalog edits or deletions never rewrite completed sale values (README). |
+| BC-6 | ASSUMPTION: Completed sales are retained permanently and reversed only by separate audited documents; catalog edits or deletions never rewrite completed sale values (`docs/user-guide.md`). |
 
 ## 5 Assumptions & Notes for Estimation
 
@@ -341,7 +341,7 @@ local, so nothing is deploy-gated today (see OQ-9 and OQ-10 for budgets and avai
 | Area | Confidence | Why |
 |---|---|---|
 | Authentication, password change, bootstrap (FR-1 to FR-22) | High | Read in full, with integration and unit tests; gaps are 403 body, disabled user, CSRF negative |
-| Session lifetime (FR-23 to FR-32) | High | Explicit README text and 16 interceptor tests |
+| Session lifetime (FR-23 to FR-32) | High | Explicit `docs/user-guide.md` text and 16 interceptor tests |
 | Routing and shell (FR-33 to FR-36) | Medium | Only two of nine forwarded routes are tested; route table read by hand |
 | Dashboard (FR-37 to FR-41) | High | Short code; the cancelled-exclusion is code-only |
 | Raw materials, receipts, write-offs, adjustments (FR-42 to FR-69) | High | Code plus services plus integration tests |
@@ -357,10 +357,10 @@ local, so nothing is deploy-gated today (see OQ-9 and OQ-10 for budgets and avai
 - Inferred, not stated anywhere: "single administrator" as a business constraint (BC-5). (That the stored selling price
   is intended, OQ-1, was inferred here and then stated by the owner on 2026-10-11. That `RETURNED` sales count in the
   dashboard sales count, OQ-2, was inferred too; the owner answered on the same day that fully returned sales do not count, while partly returned ones still do.)
-- `README.md` says "Selling Price ... is recalculated while recipe materials, recipe quantities, advertising cost, or
-  Product markup are changed". The code recalculates and stores it only when the product is saved (FR-81). The README
+- `docs/user-guide.md` (in `README.md` until 2026-12-13) says "Selling Price ... is recalculated while recipe materials, recipe quantities, advertising cost, or
+  Product markup are changed". The code recalculates and stores it only when the product is saved (FR-81). The guide
   and the code agree for the form preview; they differ in what happens after a raw material's average cost changes. See OQ-1: the owner confirmed the code's
-  behavior is the design, so the README sentence describes the form, not a live recompute of saved products.
+  behavior is the design, so that sentence describes the form, not a live recompute of saved products.
 - Dates: opening balances use the server's `LocalDate.now()`, while forms default to the browser's local date. They
   agree when the browser and server share a time zone, as in the local profile.
 - Raw material and product movement history carries no "performed by" field; with one user this loses nothing today.
@@ -395,7 +395,7 @@ follows the OQ-1 path: owner decision, then the requirement and its spec, then a
 | OQ-13 | Should the `Secure` cookie flag and HTTPS be required if the app is ever exposed beyond localhost (NFR-4)? | open | Out of scope: the baseline is local, HTTP only. Revisit before any remote deployment. | — |  |  |  |  | NFR-4 |  |
 | OQ-14 | Currency is a display assumption (UAH) and not stored. Is UAH-only acceptable? | open | Yes, UAH only. | — |  |  |  |  | NFR-22 |  |
 | OQ-15 | What accessibility target applies (for example WCAG 2.2 AA)? None is declared. | answered | WCAG 2.1 AA as an aspiration, with no gate until the owner confirms. | The templates carried labels and ARIA attributes and no gate existed. The first axe run found one rule failing on seven pages: colour contrast of secondary text, the rose accent and the outline success and warning buttons; each was fixed in the stylesheet. The application has no dark theme. | WCAG 2.1 AA, with axe run in the light and the dark colour scheme, failing on serious and critical violations (the recommended default made a gate, paraphrased from chat). | volodya4u | 2026-10-30 | Chat of 2026-10-30 (the Playwright plan), recorded in [#141](https://github.com/volodya4u/InventoryManagement/pull/141) and ADR-0011 | NFR-20 | `e2e/18-accessibility.spec.ts › every page passes the WCAG 2.1 AA rules in the light and the dark scheme with no serious or critical violation` |
-| OQ-16 | A return re-blends the product's average cost with the recorded sale cost (FR-121), so the average can drift after returns. The README says restored inventory "uses the weighted-average Product cost recorded at the time of that sale". Confirm both describe the same intent. | open | Yes: units come back at the recorded sale cost and the product average is re-blended. | — |  |  |  |  | FR-121 |  |
+| OQ-16 | A return re-blends the product's average cost with the recorded sale cost (FR-121), so the average can drift after returns. `docs/user-guide.md` says restored inventory "uses the weighted-average Product cost recorded at the time of that sale". Confirm both describe the same intent. | open | Yes: units come back at the recorded sale cost and the product average is re-blended. | — |  |  |  |  | FR-121 |  |
 
 ## Coverage gaps
 
