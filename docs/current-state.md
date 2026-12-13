@@ -5,8 +5,8 @@
 
 ## Last updated
 
-- **Date:** 2026-11-01 (Europe/Kyiv)
-- **Branch when written:** `codex/mvp-acceptance`, based on merged `origin/main` at `462ab04` (PR #159)
+- **Date:** 2026-12-13 (Europe/Kyiv)
+- **Branch when written:** `claude/add-mit-license`, based on merged `origin/main` at `e62657a` (PR #166)
 - **Active OpenSpec change:** none. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
@@ -17,10 +17,13 @@
   the open questions and risks, and decide how to address G6's missing visual-fidelity attestation. Enroll a hardware
   signing key in `quality/allowed-signers`, sign decisions for the seven historical correction dispositions and backfill
   their `approvalRef` values (risk R-16), or explicitly carry that risk; until then `correct --check` warns about them.
-  PR #158 merged the FR-150 fix, PR #159 merged the MT-28 rerun record, and this branch adds the FR-150 demo clip.
+  PR #158 merged the FR-150 fix, PR #159 merged the MT-28 rerun record, and PR #160 added the FR-150 demo clip.
   No agent task is open from the retro slice.
 - **Claims:**
-  - A fresh `node scripts/gate-status.mjs` run on this branch with the FR-150 clip reports G7 PASS and overall
+  - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
+    notices. The executable JAR does not carry its libraries' notices yet, so do not distribute it before that is done —
+    evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`
+  - The `node scripts/gate-status.mjs` run of 2026-11-01 (PR #160, with the FR-150 clip) reported G7 PASS and overall
     NOT-EARNED: G6's visual-fidelity check is unavailable, and the experimental process ratchet has no current
     process-health report. The owner signed Not accepted yet — evidence: `docs/qa/mvp-acceptance-report.md` (sections 5–6)
   - MT-27, MT-28 and MT-29 now pass; MT-28's original signed failure and its new tester-signed rerun remain visible, and
