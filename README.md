@@ -12,7 +12,7 @@ agents wrote much of it. This repository shows one way to check their work: the 
 compares those records with the pull request, and a person merges it.
 
 > **Status: early, and not accepted yet.** The application works and its checks run on every pull request. The owner has
-> not accepted the MVP: most manual test cases have not been run, and some product questions are still open. There is no
+> not accepted the MVP: most manual test cases have not been run, and most product questions are still open. There is no
 > release. The [acceptance report](docs/qa/mvp-acceptance-report.md) lists what is missing.
 
 ![Inventory overview page with cards for raw materials, products, stock units, sales and low stock](docs/qa/vision/dashboard-1280.png)
@@ -37,7 +37,7 @@ CI then checks the records against the exact files in the pull request, so a wri
 | --- | --- |
 | "The change was reviewed." | [`check-review.mjs`](scripts/check-review.mjs): a hook records the reviewer's verdict, and it counts only for the exact files it covered. |
 | "All checks pass." | [`dod.mjs`](scripts/dod.mjs) records the run. [`pr-evidence.mjs`](scripts/pr-evidence.mjs) checks that it covers the code being merged. |
-| "I wrote the test first." | [`test-run.mjs`](scripts/test-run.mjs) records the failing run and the passing run. [`pr-evidence.mjs`](scripts/pr-evidence.mjs) requires both, in that order, for each new acceptance criterion. |
+| "I wrote the test first." | [`test-run.mjs`](scripts/test-run.mjs) records the failing run and the passing run. [`pr-evidence.mjs`](scripts/pr-evidence.mjs) requires both, in that order, for each new acceptance criterion. Behaviour that already existed can use a recorded break run instead, and an approved waiver stays visible. |
 | "This test would catch a bug." | [`break-run.mjs`](scripts/break-run.mjs) records a deliberate break that turns the test red. A reviewer can repeat it with [`break-replay.mjs`](scripts/break-replay.mjs); CI does not. |
 | "The code matches the spec." | [`check-specs.mjs`](scripts/check-specs.mjs): every criterion names a test that exists and contains the text the spec quotes. |
 | "Every requirement is tested." | [`check-traceability.mjs`](scripts/check-traceability.mjs) links each functional requirement to its spec and tests in a [generated report](docs/qa/traceability-report.md). [`check-acceptance-methods.mjs`](scripts/check-acceptance-methods.mjs) fails a requirement that has neither a tagged test nor a visible [waiver](docs/qa/waivers/). |
@@ -64,14 +64,15 @@ The repository keeps its failures on record:
   full story.
 - **Some process gaps could not be repaired.** They are listed as [waived, not passed](docs/qa/historical-gaps.md).
 - **Most requirements were written after the code.** They describe behaviour that already existed, so their tests show what
-  the code does, not that the tests came first.
+  the code does, not that the tests came first. The [acceptance report](docs/qa/mvp-acceptance-report.md) says so too.
 
 Known limits:
 
 - The log is a plain file in the repository. The gates catch missing, stale and inconsistent records, but not a careful
   forgery. Approval signed with a hardware key is built ([ADR-0005](docs/adr/0005-evidence-integrity.md)) but not enabled.
-- The review and documentation gates understand only Claude Code's log, so work by other agents, such as Codex, cannot
-  pass them on its own.
+- Only Claude Code's hooks record a review and add the records to the committed [agent log](.agent-log/README.md). Work
+  done by hand or with another agent, such as Codex, cannot pass the evidence checks on its own;
+  [CONTRIBUTING.md](CONTRIBUTING.md#open-the-pull-request) explains what happens then.
 - Most gate scripts need only Node.js, but they expect this repository's layout. They are not packaged for reuse.
 
 ## Architecture
@@ -139,13 +140,17 @@ Run `pnpm install` in `frontend/` once before the frontend tests.
 | The Definition of done, as an evidence table | `node scripts/dod.mjs` |
 | Summary of what agents did | `node scripts/agent-log-summary.mjs` |
 
-The [development guide](docs/development.md) covers the frontend dev server and the browser tests. Contributors and agents
-follow the rules in [`AGENTS.md`](AGENTS.md), which also lists the Factory checks to run before a review.
+The [development guide](docs/development.md) covers the frontend dev server and the browser tests.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change. [`AGENTS.md`](AGENTS.md) has the full rules for people
+and agents, with the Factory checks to run before a review.
 
 ## Documentation
 
 | Read | For |
 | --- | --- |
+| [Contributing](CONTRIBUTING.md) | How to report a bug or propose a change |
+| [Security](SECURITY.md) | How to report a problem privately, and the known limits |
+| [Changelog](CHANGELOG.md) | What has been built so far |
 | [User guide](docs/user-guide.md) | Features, inventory concepts and how costs and prices are calculated |
 | [Agent harness](docs/agent-harness.md) | The main rules, hooks, scripts and gates, and how to connect the documentation servers |
 | [Current state](docs/current-state.md) | Where the project stands and what is open |
