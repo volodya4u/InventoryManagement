@@ -6,7 +6,7 @@
 ## Last updated
 
 - **Date:** 2026-12-13 (Europe/Kyiv)
-- **Branch when written:** `claude/add-mit-license`, based on merged `origin/main` at `e62657a` (PR #166)
+- **Branch when written:** `claude/readme-rewrite`, based on merged `origin/main` at `f666030` (PR #172)
 - **Active OpenSpec change:** none. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
@@ -101,14 +101,14 @@ node scripts/pr-evidence.mjs origin/main HEAD
 
 - Backend on http://localhost:8081, frontend dev server on http://localhost:4200; start commands are in `AGENTS.md`.
 - Local data is the SQLite file `flower-shop-local.db` in the project root; never commit it.
-- The first start with a new database needs `APP_ADMIN_INITIAL_PASSWORD` in the environment (see `README.md`). Never
+- The first start with a new database needs `APP_ADMIN_INITIAL_PASSWORD` in the environment (see `README.md`, "Run it"). Never
   write a value for it anywhere in the repository.
 - `.env*` files are blocked for agents by a hook; ask the owner to change them.
 
 ## Gotchas
 
 - The `protect-env` hook blocks a recursive `grep`; use the Grep tool or limit `grep` to named files.
-- The `angular-cli` MCP server can time out at session start (recorded in `README.md`, "Static vs dynamic context");
+- The `angular-cli` MCP server can time out at session start (recorded in `docs/agent-harness.md`, "Static vs dynamic context");
   the Angular 22 facts agents need most are also in `.claude/rules/frontend.md`.
 - `correct.mjs --check` reads a pinned baseline commit from git history to tell the seven legacy approvals from new
   ones; a shallow clone lacks it and would fail them instead of warning, so CI jobs that run it need `fetch-depth: 0`.

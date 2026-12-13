@@ -106,7 +106,7 @@ Returned units SHALL go back into product stock, and the product's `averageUnitC
 (currentQuantity x currentAverage + returnedQuantity x recorded sale unit cost) / newQuantity, rounded to 4 decimals
 half-up (FR-121).
 
-> GAP: whether this matches the README's wording about restoring at the recorded sale cost is unclear (see docs/requirements.md OQ-16).
+> GAP: whether this matches the user guide's wording about restoring at the recorded sale cost is unclear (see docs/requirements.md OQ-16).
 
 #### Scenario: Partial return re-blends
 - **GIVEN** product stock and a returned quantity with a recorded sale unit cost differing from the current average

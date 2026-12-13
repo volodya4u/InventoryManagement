@@ -18,7 +18,7 @@ session timeout cannot be waited out in a test.
   copy `flower-shop-local.db` somewhere safe, and run the plan against a new empty database (move the original away so the
   app creates a new one, then restore it afterwards). The case list assumes an empty database.
 - **Start the app:** `Start OnlineStore.cmd`, or `mvn "-Dskip.frontend=true" spring-boot:run` plus `pnpm start` in `frontend/`
-  (README). The script needs `target\inventory-0.1.0-SNAPSHOT.jar` already built (`mvn package`), Chrome at
+  (`docs/development.md`). The script needs `target\inventory-0.1.0-SNAPSHOT.jar` already built (`mvn package`), Chrome at
   `C:\Program Files\Google\Chrome\Application\chrome.exe`, and `APP_ADMIN_INITIAL_PASSWORD` set in the environment it is
   started from. Open `http://localhost:8081` (or `http://localhost:4200` for the development server).
 - **Form checks come first.** Where the form blocks an input, the server rule behind it is checked by the automated tests,
