@@ -5,8 +5,8 @@
 
 ## Last updated
 
-- **Date:** 2026-12-13 (Europe/Kyiv)
-- **Branch when written:** `claude/readme-rewrite`, based on merged `origin/main` at `f666030` (PR #172)
+- **Date:** 2026-12-14 (Europe/Kyiv)
+- **Branch when written:** `claude/community-files`, based on merged `origin/main` at `66bf155` (PR #173)
 - **Active OpenSpec change:** none. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
@@ -23,6 +23,12 @@
   - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
     notices. The executable JAR does not carry its libraries' notices yet, so do not distribute it before that is done —
     evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`
+  - An outside contributor's pull request stays red on `check` (its description must report an approving review) and on
+    `pr-evidence` (only Claude Code's hooks put the records in the agent log); one that changes `frontend/src` is also red
+    on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
+    a branch here and runs the loop — evidence: `CONTRIBUTING.md`, ADR-0012
+  - Security problems are reported through GitHub's private vulnerability reporting, turned on in December 2026 with the
+    owner's approval — evidence: `SECURITY.md`, the repository's Security tab
   - The `node scripts/gate-status.mjs` run of 2026-11-01 (PR #160, with the FR-150 clip) reported G7 PASS and overall
     NOT-EARNED: G6's visual-fidelity check is unavailable, and the experimental process ratchet has no current
     process-health report. The owner signed Not accepted yet — evidence: `docs/qa/mvp-acceptance-report.md` (sections 5–6)

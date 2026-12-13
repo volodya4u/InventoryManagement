@@ -1,0 +1,65 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found a security problem? Please do not report it here. Use the [private report form](https://github.com/volodya4u/InventoryManagement/security/advisories/new) instead.
+
+        Some behaviour that looks like a bug is a decision or an [open question](https://github.com/volodya4u/InventoryManagement/blob/main/docs/requirements.md#open-questions).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Application
+        - Documentation
+        - Agent harness (scripts, hooks, gates)
+        - Build or CI
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a new database if you can. Use made-up data.
+      placeholder: |
+        1. Sign in
+        2. Open Products
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the exact error message, if there is one.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The output of `git rev-parse --short HEAD`. There are no releases yet.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and Java version, if they matter.
+      placeholder: Windows 11, Chrome, Java 21
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Before you submit
+      options:
+        - label: This report contains no passwords, real customer or shop data, or database files.
+          required: true
