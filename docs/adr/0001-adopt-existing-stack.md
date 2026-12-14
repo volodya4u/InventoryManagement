@@ -38,6 +38,7 @@ We adopt what is there. The stack is not migrated, and the factory adapts to it 
   *Correction 2026-10-28:* no `.codex/` was ever committed to this repository (`git log --all -- .codex` is empty), so
   the repo has no Codex adapter, not one of its own. No adapter is added; `docs/current-state.md` lists what is not
   installed.
+  *Changed 2026-12-14:* ADR-0013 adds one for Codex.
 - The copied check scripts are pure Node but were written for a JS app, so two were adapted to this layout: `check-traceability.mjs` and
   `check-acceptance-methods.mjs` now also scan `frontend/src` and count `*Test.java` / `*Tests.java` as tests when they look for
   `@trace <id>` tags (without that, no JUnit or Angular test could ever be traced). `quality/telemetry.config.json` declares

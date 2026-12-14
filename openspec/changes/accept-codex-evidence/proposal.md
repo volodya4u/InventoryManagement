@@ -63,6 +63,16 @@ This changes process gates and their tests, not product behavior. No requirement
    published source. Only a real session shows that the installed app sends the same ones. Until then the pull request
    says "not checked live", and the slice is not archived.
 
+## Changed after approval
+
+No criterion changed. While building it, three rules became stricter:
+
+- The guard hook is set to `onFailure: "block"`, which Codex's source supports. A guard that crashes or runs out of time
+  now blocks the call; the approved design listed that as a limit.
+- The reviewer's commands may not contain parentheses, `^`, `%NAME:...%` or characters outside ASCII. The reused guard was
+  written for Git Bash, and PowerShell or `cmd` would run or rewrite such text.
+- A session is recorded by the end of its id, because Codex ids begin with a clock and sessions close in time look alike.
+
 ## Impact
 
 New: two scripts, four test files, two files under `.codex/`, `docs/codex.md`, ADR-0013. Changed: the two gates above,

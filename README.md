@@ -70,9 +70,10 @@ Known limits:
 
 - The log is a plain file in the repository. The gates catch missing, stale and inconsistent records, but not a careful
   forgery. Approval signed with a hardware key is built ([ADR-0005](docs/adr/0005-evidence-integrity.md)) but not enabled.
-- Only Claude Code's hooks record a review and add the records to the committed [agent log](.agent-log/README.md). Work
-  done by hand or with another agent, such as Codex, cannot pass the evidence checks on its own;
-  [CONTRIBUTING.md](CONTRIBUTING.md#open-the-pull-request) explains what happens then.
+- Only the hooks of Claude Code and Codex record a review and add the records to the committed
+  [agent log](.agent-log/README.md). Work done by hand or with another agent cannot pass the evidence checks on its own;
+  [CONTRIBUTING.md](CONTRIBUTING.md#open-the-pull-request) explains what happens then. [Codex support](docs/codex.md) is
+  new: it was tested with simulated events, not yet in a real session.
 - Most gate scripts need only Node.js, but they expect this repository's layout. They are not packaged for reuse.
 
 ## Architecture
@@ -92,7 +93,7 @@ The Angular build is packaged into the Spring Boot JAR, so the whole application
 | `frontend/` | Angular application, unit-tested with Vitest |
 | `e2e/` | Playwright tests for Chromium, Firefox and WebKit, with accessibility checks |
 | `openspec/`, `docs/specs/` | Specs: current behaviour and approved changes |
-| `scripts/`, `.claude/`, `.agents/` | Agent harness: gates, hooks, the reviewer and skills |
+| `scripts/`, `.claude/`, `.codex/`, `.agents/` | Agent harness: gates, hooks, the reviewer and skills |
 | `evals/` | Tests of the agent instructions themselves, such as reviews of planted defects |
 
 ## Run it
@@ -153,6 +154,7 @@ and agents, with the Factory checks to run before a review.
 | [Changelog](CHANGELOG.md) | What has been built so far |
 | [User guide](docs/user-guide.md) | Features, inventory concepts and how costs and prices are calculated |
 | [Agent harness](docs/agent-harness.md) | The main rules, hooks, scripts and gates, and how to connect the documentation servers |
+| [Working with Codex](docs/codex.md) | Setting up Codex, asking it for a review, and the limits |
 | [Current state](docs/current-state.md) | Where the project stands and what is open |
 | [Requirements](docs/requirements.md) | Numbered requirements and the owner's decisions |
 | [Decision records](docs/adr/) | Why the process and tools are the way they are |

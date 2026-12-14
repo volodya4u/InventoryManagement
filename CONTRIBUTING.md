@@ -62,7 +62,7 @@ Fill in the pull request template. If you did not run the repository's `reviewer
 | `build-and-test`, `e2e` | These should pass. If one fails, please look at why. |
 | `factory-gates` | This should pass, unless you changed anything in `frontend/src` other than unit tests. Then the accessibility and screenshot reports are out of date, and the maintainer makes them again. |
 | `check` | This fails, because the description must report an approving review. |
-| `pr-evidence` | This fails, because it needs the review and other records in the agent log, and only Claude Code's hooks put them there. |
+| `pr-evidence` | This fails, because it needs the review and other records in the agent log, and only the hooks of Claude Code and Codex put them there. |
 
 If the maintainer accepts your change, they copy your commits to a branch here, with you still as the author, and run the
 missing parts there. Please do not write that evidence yourself: no lines in `.agent-log/`, no approving verdict for a
@@ -71,7 +71,8 @@ review that did not run, and no results in `docs/qa/a11y-report.json` or `docs/q
 ## If you use a coding agent
 
 That is welcome. Tell the agent to follow [`AGENTS.md`](AGENTS.md) and this page, say in the pull request which tool you
-used, and read the result before you submit it. You are responsible for what you send.
+used, and read the result before you submit it. You are responsible for what you send. If it is Codex, read
+[docs/codex.md](docs/codex.md) before you trust this repository's hooks.
 
 ## License
 

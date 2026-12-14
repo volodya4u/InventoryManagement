@@ -35,7 +35,8 @@ under the same `agent_id`, and that counts, as it does for Claude.
 
 **Two scripts, because they fail in opposite ways.** The recorder never stops the session: on any error it exits 0, and
 the missing record fails the gate later. The guard blocks when it cannot read its input. Codex blocks a call only on
-exit code 2 with a reason on stderr and lets it run after any other failure, so the guard turns its own errors into that.
+exit code 2 with a reason on stderr and lets it run after any other failure, unless the hook is set to `onFailure: "block"`.
+The guard does both: it turns its own errors into exit code 2, and the setting covers a crash or a timeout.
 
 **What the guard checks:**
 
@@ -43,7 +44,8 @@ exit code 2 with a reason on stderr and lets it run after any other failure, so 
   would inherit, and the call does not say which form it came from.
 - The reviewer may run only shell commands that the existing `reviewer-bash-guard.mjs` allows. Codex has no search tool
   that a hook can see, so plain `git grep` on tracked files is also allowed, with a short list of allowed options. Edits,
-  MCP calls and further subagents are blocked.
+  MCP calls and further subagents are blocked. The existing guard was written for Git Bash, but Codex on Windows runs
+  PowerShell or `cmd`, where parentheses can run a command and curly quotes or `^` can hide an option. Those are blocked too.
 - Secrets: `protect-env.mjs` runs unchanged on each command and on each path in a patch. It leaves a plainly named
   `.env` to Claude's deny rules, which Codex does not have, so the guard blocks that itself. A commit message that
   has to mention the file goes through `git commit -F`.
@@ -52,12 +54,14 @@ exit code 2 with a reason on stderr and lets it run after any other failure, so 
 `cmd`, PowerShell and `sh`, from a subfolder of a path with Cyrillic letters: the script ran each time and kept its input.
 Exit code 2 came back from `cmd`, the default on Windows, and from `sh`. Plain PowerShell turned it into 1, which Codex's
 source corrects for. A `for /f` command in `cmd` was tried too and rejected: it garbled the Cyrillic path and failed.
+When the branch is older than the scripts, the command does nothing, so the hooks do not break work on old branches.
 
 ## Limits that stay
 
 - The log can still be forged by someone who writes consistent lines. Codex's form needs three such lines, Claude's two, so
   neither is proof. The owner's signed tag (ADR-0005) is what a forged log cannot replace.
-- Hooks are a guardrail. A hook that times out lets the call run, and Codex's hosted web search never reaches one.
+- Hooks are a guardrail. The guard checks text, so it does not know every way to read a file, and Codex's hosted web search
+  never reaches a hook.
 - `AGENTS.md`, which Codex reads, still names only Claude Code's reviewer. The refusal messages and the gate's message
   point to `docs/codex.md`. A line in `AGENTS.md` waits for the next change that re-runs the paid evals.
 - `node scripts/push-branch.mjs` still pushes only `claude/*` branches.
