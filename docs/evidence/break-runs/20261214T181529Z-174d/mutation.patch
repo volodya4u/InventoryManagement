@@ -1,0 +1,13 @@
+diff --git a/scripts/check-review.mjs b/scripts/check-review.mjs
+index 6828a96..8d45893 100644
+--- a/scripts/check-review.mjs
++++ b/scripts/check-review.mjs
+@@ -46,7 +46,7 @@ function codexProblem(entries, e) {
+   const start = before.findLastIndex((x) => x.event === "SubagentStart" && x.agent === "reviewer" && e.agent_id && x.agent_id === e.agent_id);
+   if (e.agent !== "reviewer" || start < 0) return "it has no SubagentStart line of the same reviewer before it";
+   const asked = before.slice(0, start).findLast((x) => x.event === "PreToolUse" && x.tool === "spawn_agent" && x.subagent_type === "reviewer");
+-  return asked?.fresh === true ? null : "the log does not show that its reviewer started without the author's conversation (fork_turns: \"none\")";
++  return asked ? null : "the log does not show that its reviewer started without the author's conversation (fork_turns: \"none\")";
+ }
+ 
+ function hookRecorded(entries) {
