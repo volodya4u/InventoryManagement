@@ -40,6 +40,9 @@ The project also adds the hook entries and a reviewer file for each tool it uses
 **CI runs the base branch's copy of the folder**, settings included, so a pull request cannot loosen the gate that judges it.
 It can still edit the workflow file that starts the gate. The guide has to say so.
 
+The pull request that first adds the folder has no base copy to be judged by. CI then runs the copy in that pull request, and the
+report says so, because a person has to read that change with more care.
+
 ## Where it lives
 
 | Option | Why or why not |
@@ -61,8 +64,7 @@ commit that ported the crash-course demo (`63d04f5`).
   `codex-log.mjs` instead. The log's format comes from the demo, so the new repository credits it and carries its notice.
 - No file that `THIRD_PARTY_NOTICES.md` lists moves. Improvements to those files are better offered to their author, each with
   the owner's approval.
-- The files are imported without their git history, because many commits here carry an address other than GitHub's
-  noreply one. The first commit names the commit they came from.
+- The files are imported without their git history. The first commit names the commit they came from.
 
 ## How this repository uses it later
 
@@ -71,8 +73,10 @@ commit that ported the crash-course demo (`63d04f5`).
 - `scripts/check-factory-integrity.mjs` locks `scripts/check-*.mjs`. Code that moves out of those files would leave the lock, so
   the lock must cover the new folder too. That script is locked itself, so the change needs the owner's approval.
 - The hooks in `.claude/hooks/` stay as they are. `log-action.mjs` loads `scripts/dod-fingerprint.mjs` by its path.
-- The fingerprint of ordinary files must stay the same, because `scripts/check-trajectory.mjs` compares old verdicts with
-  fingerprints it computes again from history.
+- Old verdicts must stay valid. `scripts/check-trajectory.mjs` computes the fingerprints of past merges again and compares them
+  with the recorded ones. This repository tracks `.agent-log/README.md` and two executable files in `.githooks/`, so once the
+  fingerprint counts file modes and that folder, as slice 1 asks, the past fingerprints change too. The fix here therefore has to
+  keep the old rule for verdicts recorded before it.
 - The new repository keeps its Codex guide at `docs/codex.md`, because a test here expects the Review gate's message to name it.
 
 ## Slices
@@ -90,7 +94,8 @@ commit that ported the crash-course demo (`63d04f5`).
 
 - An approval recorded by either tool passes, and any later change to the files fails it. That includes a symlink, a submodule
   pointer, a file mode, and any file in `.agent-log/` other than the log.
-- The five criteria in `proposal.md` hold.
+- The five criteria in `proposal.md` hold. The messages are reworded, so a test also checks that the gate still asks for a review of the
+  final files.
 - It works with only Claude Code or only Codex set up, and with another reviewer name.
 - The tests pass on Windows, Linux and macOS, with no dependency to install.
 
@@ -98,7 +103,8 @@ commit that ported the crash-course demo (`63d04f5`).
 
 - A run that failed, is missing or covers older code fails the gate.
 - A project with no configured check never passes.
-- A pull request that edits the copied folder is judged by the base branch's copy, and the report says that the folder changed.
+- A pull request that edits the copied folder is judged by the base branch's copy, and the report says that the folder changed. The
+  pull request that first adds the folder is judged by its own copy, and the report says that too.
 
 **Slice 3**
 
