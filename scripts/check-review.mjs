@@ -4,6 +4,8 @@
 // fingerprint of the files it saw). This checks the agent-log lines this branch added over its base: the last recorded
 // verdict must be APPROVE, and it must cover the files as they are now, so a review of an earlier diff or a hand-written
 // line naming the reviewer (the PR #52 bypass) does not pass.
+// A review made in Codex is recorded by scripts/codex-log.mjs in a form of its own and counts by the rule in
+// codexProblem below; the verdict, the blocking count and the files are then checked the same way for both.
 // Usage (from the repo root): node scripts/check-review.mjs [base-ref]   (base-ref default: origin/main)
 // scripts/pr-evidence.mjs runs the same check in CI against the head commit of the pull request.
 import { execFileSync } from "node:child_process";
@@ -31,11 +33,26 @@ export function reviewerRan(lines) {
 const TOOL_USE_ID = /^toolu_[A-Za-z0-9]+$/;
 const fromReviewer = (e) =>
   (e.tool === "SubagentHandback" && e.agent === "reviewer") || ((e.tool === "Agent" || e.tool === "Task") && e.subagent_type === "reviewer");
-const hasVerdict = (e) => e.event === "PostToolUse" && (e.verdict === "APPROVE" || e.verdict === "CHANGES REQUESTED");
+const fromCodex = (e) => e.source === "codex" && e.event === "SubagentStop";
+const hasVerdict = (e) => (e.event === "PostToolUse" || fromCodex(e)) && (e.verdict === "APPROVE" || e.verdict === "CHANGES REQUESTED");
+
+// Why a verdict line from Codex's recorder does not count, or null when it does. Codex gives the reviewer's report to a
+// hook when the subagent stops, with the subagent's id and no tool call id. So the line needs that reviewer's own
+// SubagentStart line before it; and because a Codex subagent inherits the whole conversation unless told otherwise, the
+// last reviewer start the session proposed before that must be a fresh one (scripts/codex-guard.mjs blocks any other,
+// but this does not rely on the guard having run). Like Claude's lines, these can be forged with care (ADR-0005).
+function codexProblem(entries, e) {
+  const before = entries.slice(0, entries.indexOf(e)).filter((x) => x.source === "codex" && x.session === e.session);
+  const start = before.findLastIndex((x) => x.event === "SubagentStart" && x.agent === "reviewer" && e.agent_id && x.agent_id === e.agent_id);
+  if (e.agent !== "reviewer" || start < 0) return "it has no SubagentStart line of the same reviewer before it";
+  const asked = before.slice(0, start).findLast((x) => x.event === "PreToolUse" && x.tool === "spawn_agent" && x.subagent_type === "reviewer");
+  return asked?.fresh === true ? null : "the log does not show that its reviewer started without the author's conversation (fork_turns: \"none\")";
+}
 
 function hookRecorded(entries) {
   const proposed = new Set(entries.filter((e) => e.event === "PreToolUse" && e.id).map((e) => `${e.id}\0${e.tool}`));
-  return (e) => TOOL_USE_ID.test(String(e.id ?? "")) && proposed.has(`${e.id}\0${e.tool}`) && fromReviewer(e);
+  return (e) =>
+    fromCodex(e) ? codexProblem(entries, e) === null : TOOL_USE_ID.test(String(e.id ?? "")) && proposed.has(`${e.id}\0${e.tool}`) && fromReviewer(e);
 }
 
 // Verdict lines that do not count because no hook recorded them for the reviewer.
@@ -72,7 +89,15 @@ export function reviewVerdicts(lines) {
 export function reviewProblems(lines, tree) {
   const verdicts = reviewVerdicts(lines);
   if (!verdicts.length) {
-    const ignored = ignoredVerdicts(lines).length;
+    const entries = lines.flatMap(parse);
+    const ignored = ignoredVerdicts(entries).length;
+    const codex = ignoredVerdicts(entries).filter(fromCodex);
+    if (codex.length) {
+      return [
+        `The agent log has no reviewer verdict that counts: ignored ${codex.length} verdict(s) recorded in Codex, because ${codexProblem(entries, codex.at(-1))}. ` +
+          "Run the `reviewer` agent again on the final diff as docs/codex.md describes, then commit so the log folds in.",
+      ];
+    }
     if (ignored) {
       return [
         `The agent log has no reviewer verdict that counts: ignored ${ignored} verdict line(s) that no hook recorded for the ` +
@@ -83,9 +108,9 @@ export function reviewProblems(lines, tree) {
     return [
       reviewerRan(lines)
         ? "The reviewer ran on this branch, but no verdict was recorded: its report must end in a `## Review: APPROVE` " +
-          "or `## Review: CHANGES REQUESTED` line (.claude/agents/reviewer.md). Run it again on the final diff."
+          "or `## Review: CHANGES REQUESTED` line (.claude/agents/reviewer.md; in Codex, docs/codex.md). Run it again on the final diff."
         : "No reviewer verdict in the agent log added on this branch. Run the `reviewer` subagent on the final diff " +
-          "(AGENTS.md), then commit so the log folds in.",
+          "(AGENTS.md; in Codex, docs/codex.md), then commit so the log folds in.",
     ];
   }
   const last = verdicts.at(-1);

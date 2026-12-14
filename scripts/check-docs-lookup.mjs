@@ -9,8 +9,8 @@
 //   - The hook (.claude/hooks/log-action.mjs, off-limits) records a tool call's name, not its query, so the gate
 //     proves a docs lookup ran on the branch, not which library it was about.
 //   - The order is not checked: a lookup after the import still counts.
-//   - Only Claude Code's own tool calls are logged, so for another agent (e.g. Codex) the gate fails by design, as
-//     the Review gate does; such a branch records the lookup some other way or a human waives it.
+//   - Only the tool calls of Claude Code and Codex are logged (scripts/codex-log.mjs records Codex's), so for another
+//     agent the gate fails by design, as the Review gate does; a human waives it for such a branch.
 // Usage (from the repo root): node scripts/check-docs-lookup.mjs <base-ref> [head-ref]   (base default head: HEAD)
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
@@ -90,10 +90,12 @@ export function knownImports(root, ref) {
 }
 
 const DOCS_TOOL = /^mcp__(context7__query-docs|angular-cli__search_documentation)$/;
+// Codex gives a hook the same tools with every other character as "_", and only its own recorder's lines count by that name.
+const CODEX_DOCS_TOOL = /^mcp__(context7__query_docs|angular_cli__search_documentation)$/;
 const packageOf = (key) => key.replace(/^(java|ts):/, "");
 
 // The docs lookups a branch recorded: executed calls (PostToolUse, exit 0), not proposals or failures.
-export const docsLookupCount = (toolLines) => toolLines.filter((e) => e.event === "PostToolUse" && e.exit === 0 && DOCS_TOOL.test(e.tool)).length;
+export const docsLookupCount = (toolLines) => toolLines.filter((e) => e.event === "PostToolUse" && e.exit === 0 && (DOCS_TOOL.test(e.tool) || (e.source === "codex" && CODEX_DOCS_TOOL.test(e.tool)))).length;
 
 // What is missing for the gate to hold: [] when no library is new, or when a new library's import is paired with at
 // least one recorded docs lookup (either tool satisfies any new import). Otherwise one message naming the packages.
