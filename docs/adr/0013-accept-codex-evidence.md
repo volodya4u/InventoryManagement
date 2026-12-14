@@ -32,7 +32,7 @@ This replaces the sentence "No adapter is added" in ADR-0001 for Codex. Cursor a
 
 - One tool can now review the other's work, which is a more independent check than a reviewer that runs on the author's own model.
 - There are two copies of the report parser and of the reviewer's instructions. A test compares each pair.
-- The event fields come from Codex's published source, release `rust-v0.177.4`. A later release can change them. Records would then be missing
+- The event fields come from Codex's published source, release `rust-v0.177.4`, and a live session on 2026-12-14 sent the same ones. A later release can change them. Records would then be missing
   and the gates red, not wrongly green.
 - A Codex subagent has its parent's permissions, so the reviewer is read-only only because the guard says so.
 - The log is as easy to forge as before. The owner's signed approval (ADR-0005) remains the answer to that.

@@ -2,8 +2,8 @@
 
 Codex can do the work here, and its tool calls and reviews are recorded for the same evidence checks as Claude Code's.
 
-> **Not checked live yet.** The hooks follow the source of Codex release 0.177.4 and were tested with simulated events.
-> No real Codex session has been recorded so far. If a check finds no record of your work, please report it.
+> **Checked live** on 2026-12-14 with Codex 0.177.4 in the Windows desktop app: [what was tried and what was not](evidence/codex/2026-12-14-live-check.md).
+> The CLI, macOS and Linux have not been tried. If a check finds no record of your work, please report it.
 
 ## Set it up
 
