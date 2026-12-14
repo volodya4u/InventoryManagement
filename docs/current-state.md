@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/codex-live-check`, based on merged `origin/main` at `3537bc4` (PR #176)
-- **Active OpenSpec change:** `openspec/changes/accept-codex-evidence/`. PR #176 merged it, and the owner's live check on 2026-12-14 led to the corrections on this branch; its tasks 9 and 10 say what is left. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/archive-codex-evidence`, based on merged `origin/main` at `a009c05` (PR #177)
+- **Active OpenSpec change:** none on this branch. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -28,7 +28,8 @@
     on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
     a branch here and runs the loop — evidence: `CONTRIBUTING.md`, ADR-0012
   - Codex's tool calls and reviews are recorded and accepted by the evidence gates, in a form of their own. One
-    real session in the Windows app has confirmed it — evidence: `docs/evidence/codex/2026-12-14-live-check.md`,
+    real session in the Windows app has confirmed it, except the block of a reviewer that would see the conversation,
+    which only the tests cover — evidence: `docs/evidence/codex/2026-12-14-live-check.md`,
     `docs/codex.md`, ADR-0013, `scripts/codex-*.test.mjs`
   - Security problems are reported through GitHub's private vulnerability reporting, turned on in December 2026 with the
     owner's approval — evidence: `SECURITY.md`, the repository's Security tab
