@@ -29,7 +29,7 @@ import { join } from "node:path";
 import { addedLogLines, reviewProblems, reviewVerdicts } from "./check-review.mjs";
 import { docsLookupCount, docsLookupProblems, newImportKeys } from "./check-docs-lookup.mjs";
 import { parseSpec, prSpecProblems, tableCells, validateSpecs } from "./check-specs.mjs";
-import { codeFingerprintAt, treeFingerprintAt } from "./dod-fingerprint.mjs";
+import { codeFingerprintAt, earlierRuleAt, treeFingerprintAt } from "./dod-fingerprint.mjs";
 import { INPUT_PATHS, RECORD_PATH, inputsFingerprint, recordProblems } from "./eval-record.mjs";
 import { humanApprovalGate, signedApproval } from "./signed-approval.mjs";
 import { isTestPath, sha256 } from "./break-run.mjs";
@@ -500,11 +500,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // New library imports vs main's tip, and the docs lookups the branch recorded (shown even when none is required).
   const newKeys = newImportKeys(root, base, head);
   const docsLookups = docsLookupCount(tools);
+  // An approval on a head commit that holds an earlier fingerprint script counts by that script's narrower rule, which is
+  // right for history only (scripts/dod-fingerprint.mjs). An open pull request has to bring the current one in.
+  const earlierRule = earlierRuleAt(root, head)
+    ? [
+        "The head commit holds an earlier scripts/dod-fingerprint.mjs, whose review fingerprint misses symlinks, submodules, " +
+          "file modes and files next to the agent log. Merge main into the branch, then run the reviewer on the result.",
+      ]
+    : [];
   const sessions = new Set(tools.map((e) => e.session).filter(Boolean)).size;
   const modes = {};
   for (const e of tools) if (e.mode) modes[e.mode] = (modes[e.mode] ?? 0) + 1;
   const gates = [
-    { name: "Review", applies: true, problems: reviewProblems(lines, headTree), detail: `the reviewer's last verdict is APPROVE on the head commit's files (${reviews.length} round(s))` },
+    { name: "Review", applies: true, problems: [...earlierRule, ...reviewProblems(lines, headTree)], detail: `the reviewer's last verdict is APPROVE on the head commit's files (${reviews.length} round(s))` },
     humanApprovalRow(signedApproval(root, { base, head })),
     {
       name: "Definition of done",

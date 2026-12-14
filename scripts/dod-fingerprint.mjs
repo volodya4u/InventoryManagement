@@ -94,16 +94,15 @@ function storedEntries(root) {
     const tracked = new Set(git(root, ["ls-files", "-z"]).split("\0"));
     return entries.filter(({ path }) => tracked.has(path) || !TOOL_OUTPUT.test(path));
   } finally {
-    // Windows can hold a new file for a moment (a virus scanner, say); a failed clean-up must not cost the fingerprint.
+    // Windows can hold a new file for a moment (a virus scanner, say), and a failed clean-up costs the fingerprint: retry.
     rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 
 // Until December 2026 the review fingerprint left out every mode, symlink and submodule, and all of .agent-log/.
-// check-trajectory.mjs still compares the approvals recorded then with the trees in history, and a branch approved then
-// is checked by this version in CI. A tree holds the script that fingerprinted it, so these earlier versions of this file
-// (git blob ids) mark the trees that keep the earlier rule. The list is closed. Putting one back after an approval
-// changes this file's blob id, and so the fingerprint.
+// check-trajectory.mjs still compares the approvals recorded then with the trees in history. A tree holds the script that
+// fingerprinted it, so these earlier versions of this file (git blob ids) mark the trees that keep the earlier rule. The
+// list is closed, and only history may use it: pr-evidence.mjs refuses an open pull request that still holds one.
 const THIS_FILE = "scripts/dod-fingerprint.mjs";
 const EARLIER_VERSIONS = new Set([
   "856d138e2e33c3653417e59f3d6afcacfa889a72",
@@ -111,11 +110,11 @@ const EARLIER_VERSIONS = new Set([
   "673f479102230a29ad222dbb489b510c8da889a0",
 ]);
 const EARLIER_NOT_REVIEWED = /^\.agent-log\/|^target\/dod\//;
+const holdsEarlierVersion = (entries) => entries.some(({ path, blob }) => path === THIS_FILE && EARLIER_VERSIONS.has(blob));
 
 // An ordinary file counts by its path and blob id alone; any other entry by its mode too.
 function reviewed(entries) {
-  const earlier = entries.some(({ path, blob }) => path === THIS_FILE && EARLIER_VERSIONS.has(blob));
-  if (earlier) return digest(regularFiles(entries, EARLIER_NOT_REVIEWED));
+  if (holdsEarlierVersion(entries)) return digest(regularFiles(entries, EARLIER_NOT_REVIEWED));
   return digest(entries.filter((e) => !isLog(e)).map(({ mode, path, blob }) => [path, mode === ORDINARY ? blob : `${blob}\0${mode}`]));
 }
 
@@ -129,5 +128,6 @@ export const codeFingerprint = (root) => digest(workingTree(root, NOT_CODE));
 export const codeFingerprintAt = (root, rev) => digest(committedTree(root, rev, NOT_CODE));
 export const treeFingerprint = (root) => reviewed(storedEntries(root));
 export const treeFingerprintAt = (root, rev) => reviewed(treeEntries(root, rev));
+export const earlierRuleAt = (root, rev) => holdsEarlierVersion(treeEntries(root, rev));
 
 export const markerPath = (root) => join(root, "target", "dod", "last-green.json");
