@@ -41,8 +41,11 @@ the earlier rule, any other tree by the new one.
 
 - Nothing is exempt in a new tree.
 - Putting an earlier version back after an approval changes that file's blob id, so the fingerprint changes.
-- CI runs the pull request's merge with `main`, so a branch reviewed before this change is checked by the new script. Its tree
-  holds the earlier version, so its approval still matches.
+- The earlier rule is only for history. CI runs the pull request's merge with `main`, so a branch cut before this change is
+  checked by the new scripts while its own tree still holds the earlier one. Its approval would match under the earlier rule, gaps
+  included, so `scripts/pr-evidence.mjs` refuses such a head commit and asks for a merge of `main`. That brings the new script into
+  the tree, and the next review is recorded and checked by the new rule. `scripts/check-review.mjs` does not ask this, because
+  `scripts/check-trajectory.mjs` uses it for past merges, where the earlier rule is right.
 - The list is closed. A later edit of the script needs no entry, unless it changes what is hashed again.
 
 Two simpler ways were rejected. Treating `.githooks/*` as executable by convention covers the modes, but the README would need
@@ -52,7 +55,6 @@ the task asked to close.
 ## Limits
 
 - A branch that edits the script can weaken its own check, as ADR-0005 says. The reviewer sees that edit in the diff.
-- A branch cut before this change holds the earlier script, so it keeps the earlier rule, gaps included, until it merges `main`.
 - An edit that git does not notice (same length, with the file's old time put back) is not in the fingerprint, and not in the
   commit either. If git notices it later, the commit changes, and so does the fingerprint.
 - The code fingerprint keeps its own rule.
@@ -76,5 +78,6 @@ the `tree` values of the verdicts in `.agent-log/actions.jsonl`.
 - The 130 commits hold `.agent-log/README.md` but not the script, so no verdict could carry their fingerprint, and none does.
 - The other 74 recorded fingerprints match no commit under either script. They belong to files that changed again before a
   commit, such as a review that asked for changes.
-- The comparison ran before the first review. The only later edit of the script makes the clean-up of the temporary folder retry.
+- The comparison ran before the first review. Later edits of the script do not touch what is hashed: the clean-up of the temporary
+  folder retries, comments changed, and `earlierRuleAt` says whether a commit holds an earlier version.
 - `docs/qa/trajectory-report.md`, where `scripts/check-trajectory.mjs` recomputes each archived slice, did not change.

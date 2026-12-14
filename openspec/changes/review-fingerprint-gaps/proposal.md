@@ -19,7 +19,7 @@ was found while planning how to package the evidence gates for other repositorie
 
 ## What changes
 
-Only `scripts/dod-fingerprint.mjs` and its test:
+In `scripts/dod-fingerprint.mjs`:
 
 - **Every entry of the tree counts, except one**: `.agent-log/actions.jsonl` as an ordinary file. An ordinary file is hashed
   exactly as before; an executable file, a symlink and a submodule are hashed with their mode too.
@@ -27,6 +27,11 @@ Only `scripts/dod-fingerprint.mjs` and its test:
   index, so the working tree and the commit that stores it agree by construction.
 - **The tools' own untracked output stays out**: the log buffer and `target/dod/`. It counts once a commit stores it.
 - **A tree reviewed under the earlier rule keeps it.** The copy of the script inside the tree tells which rule applies.
+
+In `scripts/pr-evidence.mjs`:
+
+- **An open pull request cannot use the earlier rule.** When its head commit still holds an earlier version of the script, the
+  Review gate fails and asks for a merge of `main`.
 
 `design.md` explains each choice. The code fingerprint (what `scripts/dod.mjs` verifies) and the evals inputs do not change.
 This is process tooling: no requirement row, baseline spec, API, page or stored data changes.
@@ -50,6 +55,7 @@ Criteria 1 to 4 are checked for a commit and for the working tree that the commi
 | 5 | Given an approved tree, when a commit stores the buffer or a file under `target/dod/`, or turns the log into a symlink, then the review fingerprint changes | `scripts/dod-fingerprint.test.mjs` › "tool output counts once a commit stores it" |
 | 6 | Given a tree that holds an earlier version of the script, when its review fingerprint is computed, then it is the one the earlier rule gave | `scripts/dod-fingerprint.test.mjs` › "a tree reviewed under the earlier rule keeps its fingerprint" |
 | 7 | Given the head commits of the merged pull requests 178, 179 and 180, when their review fingerprints are computed, then each is the tree of an approval recorded in the agent log | `scripts/dod-fingerprint.test.mjs` › "the recorded approvals of merged pull requests still match" |
+| 8 | Given a pull request whose head commit holds an earlier version of the script and a matching approval, when the evidence report runs, then the Review gate fails and asks for a merge of `main` | `scripts/pr-evidence.test.mjs` › "review: a head commit that holds an earlier fingerprint script fails, even with a matching approval" |
 
 Criterion 7 needs the repository's history. The CI job that runs the harness tests has a shallow clone, so the test is
 skipped there. It runs, and is recorded, on a full clone. `scripts/check-trajectory.mjs` also recomputes the approval of each
@@ -59,10 +65,11 @@ archived slice, in `scripts/dod.mjs` and in the pre-commit hook, not in CI.
 
 - The approved plan said that CI repeats criterion 7 through `scripts/check-trajectory.mjs`. It does not: no workflow runs
   that script. The paragraph above says where it runs.
-- A limit the plan did not state: a branch cut before this change holds the earlier script, so it keeps the earlier rule, gaps
-  included, until it merges `main`. Nothing in its diff shows that. `design.md` and ADR-0005 say so too.
+- The plan did not say that a branch cut before this change would keep the earlier rule, gaps included, until it merges `main`,
+  and nothing in its diff shows that. Asked about it on 2026-12-14, after the pull request was opened, the owner decided in chat
+  that the gate refuses such a branch. Criterion 8 and the part about `scripts/pr-evidence.mjs` were added for that.
 
 ## Impact
 
-Changed: `scripts/dod-fingerprint.mjs` and its test, ADR-0003 and ADR-0005, `docs/agent-harness.md`, `docs/current-state.md` and the
+Changed: `scripts/dod-fingerprint.mjs` and `scripts/pr-evidence.mjs` with their tests, ADR-0003 and ADR-0005, `docs/agent-harness.md`, `docs/current-state.md` and the
 autonomy log. No locked file changes, so `factory-lock.json` stays as it is. No evals run, because no file they depend on changes.
