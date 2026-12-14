@@ -11,7 +11,7 @@ Codex can do the work here, and its tool calls and reviews are recorded for the 
    permissions.
 2. Open the repository in Codex and trust the project. Codex then asks you to review the hooks and runs none of them until you trust them. It asks
    again when `.codex/hooks.json` changes, but **not** when one of the scripts does, so read changes to them too.
-3. For documentation lookups, add the two servers from `.mcp.json` to your own `.codex/config.toml`. Do not commit that file.
+3. For documentation lookups, add the two servers from `.mcp.json` to your own `.codex/config.toml`. Git ignores that file, so it stays yours.
 
    ```toml
    [mcp_servers.angular-cli]
@@ -43,7 +43,7 @@ To check the result, run `node scripts/check-review.mjs origin/main`, or `node s
 
 ## What the guard blocks
 
-`scripts/codex-guard.mjs` runs before each tool call and blocks:
+`scripts/codex-guard.mjs` runs before each tool call that Codex shows to hooks, and blocks:
 
 - a command, patch or file argument that names a `.env` file, and the known ways to read one without naming it (`.env.example` is allowed).
   If a commit message has to mention the file, write it to a file and use `git commit -F`;
@@ -58,14 +58,15 @@ verdict, the number of blocking findings, the first three findings and a fingerp
 paths are not recorded. The log is committed, so it is public: do not put secrets in a command.
 
 Codex does not tell hooks whether a command succeeded, so its exit status is recorded as `unreported`. The checks do not need it:
-`scripts/dod.mjs` and `scripts/test-run.mjs` record their own results. A patch or lookup that fails reaches no hook at all, so the
-report lists it as proposed but never executed.
+`scripts/dod.mjs` and `scripts/test-run.mjs` record their own results. Codex does not tell hooks about a failed patch or lookup, so the report
+lists it as proposed but never executed. A lookup whose result has an unknown form is `unreported` too, and does not count as a docs lookup.
 
 ## Limits
 
 - Text checks are not a sandbox. A command can still read a secrets file in a way the guard does not know, such as `Get-Content *` in
   PowerShell or a script that opens the file. The same is true of Claude Code's hooks.
-- Codex's own web search does not reach the hooks, so it is neither recorded nor blocked.
+- Codex's own web search does not reach the hooks, so it is neither recorded nor blocked. The same is true of text that
+  Codex types into a command that is still running, such as a shell it opened.
 - Someone who writes consistent lines by hand can still forge the log ([ADR-0005](adr/0005-evidence-integrity.md)).
 - `node scripts/push-branch.mjs` pushes only `claude/*` branches. Push others yourself.
 

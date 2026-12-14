@@ -60,8 +60,8 @@ When the branch is older than the scripts, the command does nothing, so the hook
 
 - The log can still be forged by someone who writes consistent lines. Codex's form needs three such lines, Claude's two, so
   neither is proof. The owner's signed tag (ADR-0005) is what a forged log cannot replace.
-- Hooks are a guardrail. The guard checks text, so it does not know every way to read a file, and Codex's hosted web search
-  never reaches a hook.
+- Hooks are a guardrail. The guard checks text, so it does not know every way to read a file. Codex's hosted web search,
+  and text it types into a command that is still running, never reach a hook.
 - `AGENTS.md`, which Codex reads, still names only Claude Code's reviewer. The refusal messages and the gate's message
   point to `docs/codex.md`. A line in `AGENTS.md` waits for the next change that re-runs the paid evals.
 - `node scripts/push-branch.mjs` still pushes only `claude/*` branches.

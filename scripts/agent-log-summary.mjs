@@ -30,10 +30,9 @@ const entries = sources
     }
   });
 // Tool calls come from the hooks; the loop records (DodRun from dod.mjs, TestRun from test-run.mjs) share the log but
-// are not tool calls, so they are counted apart. The reviewer's verdict is not its own event: the hook records it on
-// the reviewer's PostToolUse line — its SubagentHandback hand-back, or the Agent call's response in the foreground —
-// so it is counted with reviewVerdicts (which also collapses the one review a foreground run records twice), not as a
-// SubagentStop record.
+// are not tool calls, so they are counted apart. A verdict is counted with reviewVerdicts, the gate's own rule, from every
+// line: Claude's is on the reviewer's PostToolUse line — its SubagentHandback hand-back, or the Agent call's response in
+// the foreground, where one review is recorded twice and counted once — and Codex's is on its SubagentStop line.
 const TOOL_EVENTS = new Set(["PreToolUse", "PostToolUse", "PostToolUseFailure"]);
 const lines = entries.filter((e) => TOOL_EVENTS.has(e.event));
 const records = entries.filter((e) => !TOOL_EVENTS.has(e.event));
@@ -76,7 +75,7 @@ for (const e of lines) if (e.mode) modes[e.mode] = (modes[e.mode] ?? 0) + 1;
 console.log(`Permission modes: ${Object.entries(modes).map(([mode, n]) => `${mode} ${n}`).join(", ") || "-"}`);
 const dod = records.filter((e) => e.event === "DodRun");
 const runs = records.filter((e) => e.event === "TestRun");
-const verdicts = reviewVerdicts(lines);
+const verdicts = reviewVerdicts(entries);
 if (dod.length || runs.length || verdicts.length) {
   console.log(
     `Loop records: ${dod.length} dod run(s), ${dod.filter((e) => e.exit === 0).length} green; ` +

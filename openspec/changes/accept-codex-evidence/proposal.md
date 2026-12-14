@@ -65,20 +65,22 @@ This changes process gates and their tests, not product behavior. No requirement
 
 ## Changed after approval
 
-No criterion changed. While building it, and after its security review, five rules became stricter:
+No criterion changed. While building it, and after its security review and first code review, these rules became stricter:
 
 - The guard hook is set to `onFailure: "block"`, which Codex's source supports. A guard that crashes or runs out of time
   now blocks the call; the approved design listed that as a limit.
-- The reviewer's commands may not contain parentheses, `^`, `%NAME:...%` or characters outside ASCII. The reused guard was
-  written for Git Bash, and PowerShell or `cmd` would run or rewrite such text.
+- The reviewer's commands may not contain parentheses, `^`, `%NAME:...%`, a word that starts with `%NAME%` or characters
+  outside ASCII. The reused guard was written for Git Bash, and PowerShell or `cmd` would run or rewrite such text.
 - Every word of the reviewer's `git grep` is checked, also after `--`. The security review found that
   `git grep -e -- -O<program>` ran a program, because git takes the first `--` there as the search text.
 - A Codex review made while the checkout holds an untracked file covers no files, because that reviewer reads through git
-  and cannot open such a file.
+  and cannot open such a file. `.gitignore` now lists `/.codex/config.toml`, the personal file the guide asks for, or every
+  review by someone who follows the guide would be refused.
+- A docs lookup whose result does not look like one is recorded as `unreported`, not as a success.
 - A session is recorded by the end of its id, because Codex ids begin with a clock and sessions close in time look alike.
 
 ## Impact
 
-New: two scripts, four test files, two files under `.codex/`, `docs/codex.md`, ADR-0013. Changed: the two gates above,
+New: two scripts, four test files, two files under `.codex/`, `docs/codex.md`, ADR-0013. Changed: the two gates above, `.gitignore`,
 `scripts/pr-evidence.mjs`, `scripts/agent-log-summary.mjs`, `factory-lock.json` and the documents listed. No evals run,
 because no file they depend on changes. `/security-review` runs, because the change adds a guard.

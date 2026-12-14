@@ -59,10 +59,11 @@ export function reviewOf(text) {
   return { verdict: last[1], blocking: blocking.length, findings };
 }
 
-// Codex sends PostToolUse for a patch or a subagent start only when it worked, and an MCP result carries an error flag.
-// For a command, and for any tool not known here, the outcome is unknown, so it is never called a success.
+// Codex sends PostToolUse for a patch or a subagent start only when it worked, and an MCP result is a list of content
+// with an error flag. For a command, for any tool not known here and for a result that looks different, the outcome is
+// unknown, so it is never called a success.
 function exitOf(tool, response) {
-  if (tool.startsWith("mcp__")) return response?.isError ? "error" : 0;
+  if (tool.startsWith("mcp__")) return response?.isError ? "error" : Array.isArray(response?.content) ? 0 : "unreported";
   return tool === "apply_patch" || tool === "spawn_agent" ? 0 : "unreported";
 }
 

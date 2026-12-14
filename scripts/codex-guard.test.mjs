@@ -62,7 +62,7 @@ test("a reviewer that would inherit the conversation is blocked", async () => {
 test("the Codex reviewer can only read through git", async () => {
   const shell = (command) => event("Bash", { command }, asReviewer);
   await check([
-    ...["git status", "git diff main...HEAD", "git log --oneline main..HEAD", "git log --format=%h -S startsFresh", "git show HEAD:AGENTS.md", "git show :scripts/new.mjs"].map((c) => [shell(c), 0]),
+    ...["git status", "git diff main...HEAD", "git log --oneline main..HEAD", "git log --format=%h -S startsFresh", 'git log --format="%h%x09%an %s"', "git show HEAD:AGENTS.md", "git show :scripts/new.mjs"].map((c) => [shell(c), 0]),
     ...["git grep -n startsFresh", "git grep -nF -C 3 'two words' -- scripts docs", "git grep --cached -il todo"].map((c) => [shell(c), 0]),
     ...["node scripts/dod.mjs", "cat README.md", "git commit -m x", "git checkout .", "git status; rm x", "git log --output=x", "git diff --no-index a b", "git show HEAD:.env"].map((c) => [shell(c), 2]),
     // git grep: only the listed options, so none that runs a program or reads what git does not track
@@ -70,7 +70,7 @@ test("the Codex reviewer can only read through git", async () => {
     // git takes the word after -e as the pattern, even "--", and then goes on reading options
     ...["git grep -e -- -Orm", 'git grep -e -- "-Onode scripts/any.mjs"', "git grep -e -- --open-files-in-pager=rm", 'git grep -e "a -- b" -Orm', "git grep -e -- --untracked", "git grep -e -- -fnames", "git grep x -- -Orm"].map((c) => [shell(c), 2]),
     // What Git Bash reads as text, but PowerShell or cmd runs or rewrites
-    ...["git log (Remove-Item x)", "git grep x (Remove-Item y)", "git log “--output=x”", "git log --out^put=x", "git log --% --stat", "git log --out%OS:~0,0%put=x"].map((c) => [shell(c), 2]),
+    ...["git log (Remove-Item x)", "git grep x (Remove-Item y)", "git log “--output=x”", "git log --out^put=x", "git log --% --stat", "git log --out%OS:~0,0%put=x", "git diff %USERPROFILE%/notes.txt README.md", 'git diff "%TMP%/x" README.md'].map((c) => [shell(c), 2]),
     ...[["apply_patch", { command: "*** Begin Patch\n*** Add File: a\n+b\n*** End Patch" }], ["spawn_agent", { agent_type: "worker", fork_turns: "none" }], ["mcp__context7__query_docs", {}], ["write_stdin", { session_id: 1, chars: "x" }], ["anything_else", {}]].map(([tool, input]) => [event(tool, input, asReviewer), 2, /read/]),
     // The same calls are the author's to make.
     ...["node scripts/dod.mjs", "git commit -m x", "git log (Get-Date)"].map((c) => [event("Bash", { command: c }), 0]),
@@ -96,5 +96,7 @@ test("a Codex command or patch that names a secrets file is blocked", async () =
     [event("view_image", { path: name }), 2, /\.env/],
     [event("read_file", { file_path: join(tmp, name) }), 2, /\.env/],
     [event("view_image", { path: "docs/a.png" }), 0],
+    [event("write_stdin", { session_id: 1, chars: `cat ${name}\n` }), 2, /\.env/], // typed into a shell that is already open
+    [event("write_stdin", { session_id: 1, chars: "q" }), 0],
   ]);
 });

@@ -118,4 +118,8 @@ test("unreported exit statuses are counted apart", () => {
   assert.equal(summary.status, 0, summary.stderr);
   assert.match(summary.stdout, /5 executed, 0 proposed but not executed, 1 failed, 2 with an unreported exit status/);
   assert.doesNotMatch(summary.stdout, /exit=unreported/);
+  // A Codex review is not a tool call, but the summary counts it like any other review.
+  writeFileSync(log, [spawn("t1"), started("t2"), stopped("t3")].map((l) => `${JSON.stringify(l)}\n`).join(""));
+  const reviewed = spawnSync(process.execPath, [join(process.cwd(), "scripts", "agent-log-summary.mjs"), log], { encoding: "utf8" });
+  assert.match(reviewed.stdout, /1 reviewer verdict\(s\)/);
 });

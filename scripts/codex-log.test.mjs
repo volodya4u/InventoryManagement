@@ -15,15 +15,14 @@ after(() => rmSync(tmp, { recursive: true, force: true }));
 
 const git = (cwd, ...args) => execFileSync("git", ["-C", cwd, "-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 let n = 0;
-// A repository with the two files the hooks look for: the marker agent-log-lib.mjs resolves the log's root by, and the
-// fingerprint module Claude's recorder imports from the project.
+// A repository with this one's .gitignore and the two files the hooks look for: the marker agent-log-lib.mjs resolves the
+// log's root by, and the fingerprint module Claude's recorder imports from the project.
 const repo = () => {
   const root = join(tmp, `repo-${++n}`);
-  for (const file of [".claude/hooks/log-action.mjs", "scripts/dod-fingerprint.mjs"]) {
+  for (const file of [".claude/hooks/log-action.mjs", "scripts/dod-fingerprint.mjs", ".gitignore"]) {
     mkdirSync(join(root, file, ".."), { recursive: true });
     copyFileSync(join(here, file), join(root, file));
   }
-  writeFileSync(join(root, ".gitignore"), ".agent-log/pending.jsonl*\n");
   git(root, "init", "-q");
   git(root, "add", "-A");
   git(root, "commit", "-q", "-m", "start");
@@ -100,6 +99,11 @@ test("a Codex command is recorded with an unreported exit status, never as a suc
   codex(tool(root, "PostToolUse", "mcp__context7__query_docs", {}, { tool_response: { content: [] } }));
   codex(tool(root, "PostToolUse", "mcp__context7__query_docs", {}, { tool_response: { content: [], isError: true } }));
   assert.deepEqual(read(root, "pending.jsonl").slice(-2).map((e) => e.exit), [0, "error"]);
+  // A result that does not look like one is not called a success.
+  for (const tool_response of [undefined, null, "text", {}, { content: "text" }]) {
+    codex(tool(root, "PostToolUse", "mcp__context7__query_docs", {}, { tool_response }));
+    assert.equal(read(root, "pending.jsonl").at(-1).exit, "unreported", JSON.stringify(tool_response));
+  }
   const patch = "*** Begin Patch\n*** Update File: frontend/a.ts\n@@\n-x\n+y\n*** Add File: docs/b.md\n+hi\n*** End Patch";
   codex(tool(root, "PostToolUse", "apply_patch", { command: patch }, { tool_response: "Done" }));
   const edit = read(root, "pending.jsonl").at(-1);
@@ -154,6 +158,11 @@ test("both recorders read the same report the same way", () => {
   git(partial, "add", "new.mjs");
   codex(stop(partial, REPORT));
   assert.match(read(partial, "pending.jsonl")[1].tree ?? "", /^[0-9a-f]{64}$/, "staged, so it was there to read");
+  // The personal Codex settings docs/codex.md asks for are ignored, so they do not spoil the review.
+  mkdirSync(join(partial, ".codex"));
+  writeFileSync(join(partial, ".codex", "config.toml"), "# mine\n");
+  codex(stop(partial, REPORT));
+  assert.equal(read(partial, "pending.jsonl")[2].tree, read(partial, "pending.jsonl")[1].tree, "the same files as before");
   // Only the reviewer's report is a review.
   const root = repo();
   codex(stop(root, REPORT, { agent_type: "worker" }));

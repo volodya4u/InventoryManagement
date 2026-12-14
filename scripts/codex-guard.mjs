@@ -35,15 +35,16 @@ const named = (text) =>
   );
 
 // Outside Git Bash: ( ) runs a command in PowerShell, ^ and %NAME:...% rewrite a word in cmd, --% stops PowerShell's
-// parsing, and PowerShell takes curly quotes for quotes.
-const OTHER_SHELLS = /[^\x20-\x7e]|[()^]|--%|%\w+:/;
+// parsing, and PowerShell takes curly quotes for quotes. A word that starts with %NAME% can be a folder outside the
+// repository in cmd (%USERPROFILE%/...).
+const OTHER_SHELLS = /[^\x20-\x7e]|[()^]|--%|%\w+:|(?:^|\s)["']*%\w+%/;
 // git grep searches tracked files only. These options keep it so; -O and --open-files-in-pager run a program, and
 // --untracked, --no-index and -f read other files.
 const GREP_OPTION = /^(-[niwlcFEh]+|-[ABC]\d*|-e|--cached)$/;
 
 function reviewerCommand(command, cwd) {
   const only = "The reviewer can only read, through one plain git diff, log, show, status or grep command.";
-  if (OTHER_SHELLS.test(command)) block(`${only} Parentheses, ^, %NAME:...% and characters outside ASCII are not allowed.`);
+  if (OTHER_SHELLS.test(command)) block(`${only} Parentheses, ^, %NAME:...%, a word that starts with %NAME% and characters outside ASCII are not allowed.`);
   const grep = /^git grep(?=\s)/.test(command);
   if (grep) {
     // Every word, not only those before "--": git takes the word after -e as the pattern, even "--", and then goes on
@@ -79,6 +80,8 @@ export function check(ev) {
     }
     ask(ENV_GUARD, { tool_name: "Bash", cwd: ev.cwd, tool_input: { command: input.command } });
   }
+  // Text typed into a shell that is already open. Codex 0.177.4 does not show it to hooks; a later release may.
+  if (typeof input.chars === "string" && named(input.chars)) block("this text names a .env file, which holds secrets.");
   const files = tool === "apply_patch" ? patchPaths(input.command) : [input.path, input.file_path].filter((p) => typeof p === "string");
   // protect-env.mjs refuses only names that hold ".env", so other files need no process of their own.
   for (const file of files.filter((name) => /\.env/i.test(name))) ask(ENV_GUARD, { tool_name: "Write", cwd: ev.cwd, tool_input: { file_path: file } });
