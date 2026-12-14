@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Summarize .agent-log/actions.jsonl (written by the Claude Code hooks) per tool:
+// Summarize .agent-log/actions.jsonl (written by the Claude Code and Codex hooks) per tool:
 //   proposed  = PreToolUse lines ("the agent asked to do X")
 //   executed  = PostToolUse + PostToolUseFailure lines ("X actually ran")
 //   blocked   = proposed lines with no matching executed line (same id) — denied by a hook, a rule or the human
-//   failed    = executed lines with a non-zero exit
+//   failed    = executed lines with a non-zero exit; "unreported" ones are counted apart, as Codex does not tell its
+//               hooks a command's exit code (scripts/codex-log.mjs)
 // Usage: node scripts/agent-log-summary.mjs [path/to/actions.jsonl]   (run from the repo root)
 // Reads the committed log and, next to it, the pending buffer the hooks fold in on `git commit`, so this session's
 // not-yet-committed actions show too.
@@ -29,10 +30,9 @@ const entries = sources
     }
   });
 // Tool calls come from the hooks; the loop records (DodRun from dod.mjs, TestRun from test-run.mjs) share the log but
-// are not tool calls, so they are counted apart. The reviewer's verdict is not its own event: the hook records it on
-// the reviewer's PostToolUse line — its SubagentHandback hand-back, or the Agent call's response in the foreground —
-// so it is counted with reviewVerdicts (which also collapses the one review a foreground run records twice), not as a
-// SubagentStop record.
+// are not tool calls, so they are counted apart. A verdict is counted with reviewVerdicts, the gate's own rule, from every
+// line: Claude's is on the reviewer's PostToolUse line — its SubagentHandback hand-back, or the Agent call's response in
+// the foreground, where one review is recorded twice and counted once — and Codex's is on its SubagentStop line.
 const TOOL_EVENTS = new Set(["PreToolUse", "PostToolUse", "PostToolUseFailure"]);
 const lines = entries.filter((e) => TOOL_EVENTS.has(e.event));
 const records = entries.filter((e) => !TOOL_EVENTS.has(e.event));
@@ -41,6 +41,7 @@ const executedIds = new Set(lines.filter((e) => e.event !== "PreToolUse" && e.id
 const byTool = {};
 const blocked = [];
 const failed = [];
+let unreported = 0;
 for (const e of lines) {
   const s = (byTool[e.tool] ??= { proposed: 0, executed: 0, blocked: 0, failed: 0, ms: 0, files: new Set() });
   if (e.event === "PreToolUse") {
@@ -52,12 +53,13 @@ for (const e of lines) {
   } else {
     s.executed++;
     s.ms += e.ms ?? 0;
-    if (e.exit !== 0) {
+    if (e.exit === "unreported") unreported++;
+    else if (e.exit !== 0) {
       s.failed++;
       failed.push(e);
     }
   }
-  if (e.path) s.files.add(e.path);
+  for (const path of e.paths ?? (e.path ? [e.path] : [])) s.files.add(path);
 }
 const rows = Object.entries(byTool)
   .sort((a, b) => b[1].proposed + b[1].executed - (a[1].proposed + a[1].executed))
@@ -66,14 +68,14 @@ const rows = Object.entries(byTool)
 const sessions = new Set(lines.map((e) => e.session).filter(Boolean));
 const executedTotal = lines.filter((e) => e.event !== "PreToolUse").length;
 console.log(
-  `Agent actions: ${executedTotal} executed, ${blocked.length} proposed but not executed, ${failed.length} failed — ${sessions.size} session(s), ${lines[0]?.ts ?? "-"} .. ${lines.at(-1)?.ts ?? "-"}`,
+  `Agent actions: ${executedTotal} executed, ${blocked.length} proposed but not executed, ${failed.length} failed${unreported ? `, ${unreported} with an unreported exit status` : ""} — ${sessions.size} session(s), ${lines[0]?.ts ?? "-"} .. ${lines.at(-1)?.ts ?? "-"}`,
 );
 const modes = {};
 for (const e of lines) if (e.mode) modes[e.mode] = (modes[e.mode] ?? 0) + 1;
 console.log(`Permission modes: ${Object.entries(modes).map(([mode, n]) => `${mode} ${n}`).join(", ") || "-"}`);
 const dod = records.filter((e) => e.event === "DodRun");
 const runs = records.filter((e) => e.event === "TestRun");
-const verdicts = reviewVerdicts(lines);
+const verdicts = reviewVerdicts(entries);
 if (dod.length || runs.length || verdicts.length) {
   console.log(
     `Loop records: ${dod.length} dod run(s), ${dod.filter((e) => e.exit === 0).length} green; ` +

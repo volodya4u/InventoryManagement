@@ -37,7 +37,7 @@ import { isTestPath, sha256 } from "./break-run.mjs";
 const TOOL_EVENTS = new Set(["PreToolUse", "PostToolUse", "PostToolUseFailure"]);
 // Work that steers or bounds the agent, or a feature with a spec: always worth a row in the autonomy log.
 const SIGNIFICANT =
-  /^(\.claude\/|\.agents\/|\.github\/|scripts\/|evals\/|docs\/specs\/|\.mcp\.json$|AGENTS\.md$|CLAUDE\.md$|pom\.xml$|frontend\/package\.json$|frontend\/pnpm-lock\.yaml$|src\/main\/resources\/(schema\.sql|application[^/]*\.yml)$|src\/main\/java\/.*\/(auth\/|SecurityConfig\.java$|InventorySchemaMigration\.java$))/;
+  /^(\.claude\/|\.codex\/|\.agents\/|\.github\/|scripts\/|evals\/|docs\/specs\/|\.mcp\.json$|AGENTS\.md$|CLAUDE\.md$|pom\.xml$|frontend\/package\.json$|frontend\/pnpm-lock\.yaml$|src\/main\/resources\/(schema\.sql|application[^/]*\.yml)$|src\/main\/java\/.*\/(auth\/|SecurityConfig\.java$|InventorySchemaMigration\.java$))/;
 
 export const significant = (path) => SIGNIFICANT.test(path);
 const byTime = (a, b) => String(a.ts).localeCompare(String(b.ts));
@@ -334,6 +334,19 @@ export function humanApprovalRow(result, env = process.env) {
   return { name: "Human approval", ...humanApprovalGate(result, { ci: env.GITHUB_ACTIONS === "true" }) };
 }
 
+// How many tool calls ran, how many failed, and which recorder wrote the lines. Codex does not tell its hooks a command's
+// exit code (scripts/codex-log.mjs records "unreported"), so those calls are neither failed nor successful.
+export function activityCounts(tools) {
+  const executed = tools.filter((e) => e.event !== "PreToolUse");
+  const unreported = executed.filter((e) => e.exit === "unreported").length;
+  const recorders = {};
+  for (const e of tools) {
+    const name = e.source === "codex" ? "Codex" : "Claude Code";
+    recorders[name] = (recorders[name] ?? 0) + 1;
+  }
+  return { executed: executed.length, failed: executed.filter((e) => e.exit !== 0).length - unreported, unreported, recorders };
+}
+
 // Proposals that never ran. A `git commit` is the exception that proves nothing: its own result folds into the next
 // commit, so the last commit of a branch always looks unexecuted.
 export function blockedActions(lines) {
@@ -402,11 +415,13 @@ export function report({ base, head, gates, dodRuns, testRuns, reviews, evals, h
     for (const r of reviews) out.push(`| ${time(r.ts)} | ${r.verdict} | ${r.blocking ?? "?"} | ${cell((r.findings ?? []).join("; ")) || "-"} | ${r.tree === headTree ? "yes" : "no"} |`);
   } else out.push("No reviewer verdict recorded on this branch.");
   const modes = Object.entries(activity.modes).map(([mode, n]) => `${mode} ${n}`).join(", ") || "-";
+  const recorders = Object.entries(activity.recorders ?? {}).sort().map(([name, n]) => `${name}'s hooks (${n} lines)`).join(" and ");
   out.push(
     "",
     "### Agent activity on this branch",
     "",
-    `${activity.sessions} session(s); permission modes: ${modes}; ${activity.executed} tool calls executed, ${activity.failed} failed, ` +
+    `${activity.sessions} session(s)${recorders ? `, recorded by ${recorders}` : ""}; permission modes: ${modes}; ${activity.executed} tool calls executed, ${activity.failed} failed, ` +
+      (activity.unreported ? `${activity.unreported} with an exit status Codex does not report, ` : "") +
       `${activity.blocked.filter((b) => !b.commit).length} proposed but never executed; docs lookups: ${activity.docsLookups ?? 0}.`,
   );
   for (const b of activity.blocked) {
@@ -539,8 +554,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       activity: {
         sessions,
         modes,
-        executed: tools.filter((e) => e.event !== "PreToolUse").length,
-        failed: tools.filter((e) => e.event !== "PreToolUse" && e.exit !== 0).length,
+        ...activityCounts(tools),
         blocked: blockedActions(tools),
         docsLookups,
       },

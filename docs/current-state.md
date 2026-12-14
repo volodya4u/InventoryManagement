@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/community-files`, based on merged `origin/main` at `66bf155` (PR #173)
-- **Active OpenSpec change:** none. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/codex-evidence`, based on merged `origin/main` at `64f6abb` (PR #175)
+- **Active OpenSpec change:** `openspec/changes/accept-codex-evidence/`. It is built and tested with simulated events, and stays active until the owner's live check in the Codex app (its task 9). The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -24,9 +24,11 @@
     notices. The executable JAR does not carry its libraries' notices yet, so do not distribute it before that is done —
     evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`
   - An outside contributor's pull request stays red on `check` (its description must report an approving review) and on
-    `pr-evidence` (only Claude Code's hooks put the records in the agent log); one that changes `frontend/src` is also red
+    `pr-evidence` (only the hooks of Claude Code and Codex put the records in the agent log); one that changes `frontend/src` is also red
     on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
     a branch here and runs the loop — evidence: `CONTRIBUTING.md`, ADR-0012
+  - Codex's tool calls and reviews are recorded and accepted by the evidence gates, in a form of their own. No real Codex
+    session has confirmed it yet — evidence: `docs/codex.md`, ADR-0013, `scripts/codex-*.test.mjs`
   - Security problems are reported through GitHub's private vulnerability reporting, turned on in December 2026 with the
     owner's approval — evidence: `SECURITY.md`, the repository's Security tab
   - The `node scripts/gate-status.mjs` run of 2026-11-01 (PR #160, with the FR-150 clip) reported G7 PASS and overall
@@ -82,7 +84,7 @@ JavaScript-app scripts, "parity, automations, `qa-verify`".
 - The factory's agents and workflows: the plugin provides them, and the repository uses its own `reviewer` agent.
 - A lessons block in `AGENTS.md` (`BEGIN-FACTORY-LESSONS` in the plugin): ADR-0001 says any such block needs the
   owner's approval; it also changes `AGENTS.md`, so the evals must be re-run.
-- Adapters for Cursor, Copilot and Codex: none are committed.
+- Adapters for Cursor and Copilot: none are committed. Codex has one since ADR-0013 (`docs/codex.md`).
 - A root `package.json` exists only for the browser tests (`@playwright/test`, `@axe-core/playwright`, `playwright.config.ts`, `e2e/`; the CI
   `e2e` job runs them). The gate scripts and the harness under `scripts/` still run with plain `node`, and `dod.mjs`
   does not run the browser tests.

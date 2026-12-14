@@ -1,0 +1,55 @@
+{
+  "description": "Records Codex's work for the evidence gates and guards secrets and the reviewer. Read docs/codex.md before you trust these hooks.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'scripts/codex-guard.mjs');if(require('node:fs').existsSync(p))import(require('node:url').pathToFileURL(p).href).then(function(m){return m.main()})\"",
+            "timeout": 20,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'scripts/codex-log.mjs');if(require('node:fs').existsSync(p))import(require('node:url').pathToFileURL(p).href).then(function(m){return m.main()})\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'scripts/codex-log.mjs');if(require('node:fs').existsSync(p))import(require('node:url').pathToFileURL(p).href).then(function(m){return m.main()})\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'scripts/codex-log.mjs');if(require('node:fs').existsSync(p))import(require('node:url').pathToFileURL(p).href).then(function(m){return m.main()})\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const p=require('node:path').join(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'scripts/codex-log.mjs');if(require('node:fs').existsSync(p))import(require('node:url').pathToFileURL(p).href).then(function(m){return m.main()})\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

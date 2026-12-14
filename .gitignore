@@ -21,6 +21,9 @@ node_modules/
 !.env.example
 CLAUDE.local.md
 .claude/settings.local.json
+.claude/worktrees/
+# your own Codex settings (docs/codex.md); .codex/hooks.json and .codex/agents/ are shared
+/.codex/config.toml
 
 # written by a manual run of scripts/check-acceptance-methods.mjs; nothing checks or refreshes it (ADR-0003)
 trace/acceptance-contracts.json
