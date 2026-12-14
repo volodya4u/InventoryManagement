@@ -2548,6 +2548,10 @@
     {
       "check": "active-changes",
       "msg": "active change \"accept-codex-evidence\" is not archived"
+    },
+    {
+      "check": "active-changes",
+      "msg": "active change \"jar-license-texts\" is not archived"
     }
   ]
 }
