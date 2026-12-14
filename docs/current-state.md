@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/codex-evidence`, based on merged `origin/main` at `64f6abb` (PR #175)
-- **Active OpenSpec change:** `openspec/changes/accept-codex-evidence/`. It is built, and the owner checked it live in the Codex app on 2026-12-14; its tasks 9 and 10 say what is left. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/codex-live-check`, based on merged `origin/main` at `3537bc4` (PR #176)
+- **Active OpenSpec change:** `openspec/changes/accept-codex-evidence/`. PR #176 merged it, and the owner's live check on 2026-12-14 led to the corrections on this branch; its tasks 9 and 10 say what is left. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
