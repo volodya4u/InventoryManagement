@@ -152,5 +152,5 @@ THE SOFTWARE.
 ## Dependencies
 
 Libraries installed by Maven and pnpm are not copied into this repository and keep their own licenses. The executable JAR
-carries their license texts: most are inside the libraries themselves, and the rest are in `META-INF/licenses/` of the
-application, starting with [LIBRARIES.md](src/main/resources/META-INF/licenses/LIBRARIES.md).
+still carries their licenses: most Java libraries hold their own text, or a note naming the license, and everything else is in
+`META-INF/licenses/`, starting with [LIBRARIES.md](src/main/resources/META-INF/licenses/LIBRARIES.md).

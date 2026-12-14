@@ -36,6 +36,13 @@ No requirement row, baseline spec, API, page or stored data changes.
 | 2 | Given the application's files as they are packaged, when the license folder is read, then it holds the repository's `LICENSE` and `THIRD_PARTY_NOTICES.md` unchanged | `JarLicenseTextsTest` › `projectLicenseAndNoticesArePackaged` |
 | 3 | Given the Angular build is packaged, when the license folder is read, then it holds the license list of that build | `JarLicenseTextsTest` › `angularBuildIsPackagedWithItsLicenseList` |
 | 4 | Given a library the application is packaged with, when it carries no license text of its own, then `LIBRARIES.md` names it with a license whose text is in the same folder | `JarLicenseTextsTest` › `everyPackagedLibraryHasALicenseText` |
+| 5 | Given a package in the frontend's `dependencies` whose code is in the pages, when the Angular build is packaged, then Angular's license list or `LIBRARIES.md` names it | `JarLicenseTextsTest` › `everyFrontendPackageHasALicenseText` |
+
+## Changed after approval
+
+- Criterion 5 and Bootstrap's license text are new. The first review found that Bootstrap's styles are in the pages, while
+  Angular's list covers JavaScript only. Normalize.css, where Bootstrap's base styles come from, is credited too. This adds one
+  text file and needs no further edit to `pom.xml`. The owner decides by merging.
 
 ## Impact
 

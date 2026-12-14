@@ -22,6 +22,7 @@ Nothing has been released yet, so this section describes everything built since 
 - Recording of Codex's work and reviews for the same checks, described in [docs/codex.md](docs/codex.md). It has been
   tried in one real session, in the Windows desktop app.
 - The MIT license, third-party notices, and guides for contributing and reporting security problems.
-- License texts for the application and its libraries inside the executable JAR, in `META-INF/licenses/`.
+- License texts inside the executable JAR, in `META-INF/licenses/`: the application's own, and those of the libraries that do not
+  hold one.
 
 [Unreleased]: https://github.com/volodya4u/InventoryManagement/commits/main

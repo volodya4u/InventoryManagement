@@ -21,8 +21,8 @@
   No agent task is open from the retro slice.
 - **Claims:**
   - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
-    notices. The executable JAR carries those notices and its libraries' license texts in `META-INF/licenses/`. Whether to
-    release it is still the owner's decision — evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `JarLicenseTextsTest`
+    notices. The executable JAR carries those notices in `META-INF/licenses/`, with the license texts of the libraries that do not
+    hold their own. Whether to release it is still the owner's decision — evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `JarLicenseTextsTest`
   - An outside contributor's pull request stays red on `check` (its description must report an approving review) and on
     `pr-evidence` (only the hooks of Claude Code and Codex put the records in the agent log); one that changes `frontend/src` is also red
     on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
