@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { pathToFileURL } from "node:url";
 
@@ -125,6 +125,10 @@ test("a Codex record holds no prompt, output or transcript path", () => {
   const allowed = new Set(["ts", "event", "source", "id", "session", "mode", "tool", "cmd", "path", "paths", "agent", "agent_id", "subagent_type", "fresh", "exit", "verdict", "blocking", "findings", "tree"]);
   for (const line of lines) for (const key of Object.keys(line)) assert.ok(allowed.has(key), `unexpected field ${key}`);
   assert.deepEqual([lines[0].subagent_type, lines[0].fresh], ["reviewer", true]);
+  // A call that says both is not called fresh.
+  const unclear = repo();
+  codex(tool(unclear, "PreToolUse", "spawn_agent", { agent_type: "reviewer", fork_turns: "none", fork_context: true }));
+  assert.equal(read(unclear, "pending.jsonl")[0].fresh, false);
   // What it cannot read it does not record, and it never stops the session.
   for (const bad of ["not json", "null", "{}", JSON.stringify({ ...common(root), hook_event_name: "Stop" })]) assert.equal(codex(bad).status, 0);
   assert.equal(read(root, "pending.jsonl").length, 6);
@@ -158,11 +162,18 @@ test("both recorders read the same report the same way", () => {
   git(partial, "add", "new.mjs");
   codex(stop(partial, REPORT));
   assert.match(read(partial, "pending.jsonl")[1].tree ?? "", /^[0-9a-f]{64}$/, "staged, so it was there to read");
-  // The personal Codex settings docs/codex.md asks for are ignored, so they do not spoil the review.
-  mkdirSync(join(partial, ".codex"));
-  writeFileSync(join(partial, ".codex", "config.toml"), "# mine\n");
+  // The personal Codex settings docs/codex.md asks for, and worktrees Claude Code makes, are ignored, so they do not
+  // spoil the review.
+  for (const file of [".codex/config.toml", ".claude/worktrees/x/a.txt"]) {
+    mkdirSync(dirname(join(partial, file)), { recursive: true });
+    writeFileSync(join(partial, file), "# mine\n");
+  }
   codex(stop(partial, REPORT));
   assert.equal(read(partial, "pending.jsonl")[2].tree, read(partial, "pending.jsonl")[1].tree, "the same files as before");
+  // The verdict is kept when the files cannot be read: a lost CHANGES REQUESTED would let an older APPROVE decide.
+  writeFileSync(join(partial, ".git", "index"), "broken");
+  codex(stop(partial, REPORT));
+  assert.deepEqual([read(partial, "pending.jsonl")[3]?.verdict, read(partial, "pending.jsonl")[3]?.tree], ["CHANGES REQUESTED", undefined]);
   // Only the reviewer's report is a review.
   const root = repo();
   codex(stop(root, REPORT, { agent_type: "worker" }));

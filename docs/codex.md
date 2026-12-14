@@ -47,13 +47,13 @@ To check the result, run `node scripts/check-review.mjs origin/main`, or `node s
 
 - a command, patch or file argument that names a `.env` file, and the known ways to read one without naming it (`.env.example` is allowed).
   If a commit message has to mention the file, write it to a file and use `git commit -F`;
-- a `reviewer` that would see your conversation;
+- the start of a `reviewer`, unless the call clearly says that it will not see your conversation;
 - everything the reviewer tries except one plain `git status`, `diff`, `log`, `show` or `grep` command;
 - any call it cannot read. If the guard itself breaks or takes too long, Codex blocks the call.
 
 ## What is recorded
 
-Each line in the log has `"source": "codex"`. It holds the time, the tool, the start of the command or the changed paths, and for a review its
+Each line in the log has `"source": "codex"`, and `session` is the end of the session id. It holds the time, the tool, the start of the command or the changed paths, and for a review its
 verdict, the number of blocking findings, the first three findings and a fingerprint of the reviewed files. Prompts, tool output and transcript
 paths are not recorded. The log is committed, so it is public: do not put secrets in a command.
 

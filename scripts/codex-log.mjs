@@ -28,9 +28,10 @@ export async function readStdin() {
 }
 
 // Does this spawn_agent call start the subagent without the author's conversation? Only when it says so: the current
-// tool inherits it unless fork_turns is "none", an older one only when fork_context is true, and a call that names
-// neither does not tell which tool it came from.
-export const startsFresh = (input) => input?.fork_turns === "none" || (input?.fork_turns === undefined && input?.fork_context === false);
+// tool inherits it unless fork_turns is "none", an older one only when fork_context is true. A call that names
+// neither does not tell which tool it came from, and one where they disagree is not trusted.
+export const startsFresh = (input) =>
+  (input?.fork_turns === "none" && (input.fork_context ?? false) === false) || (input?.fork_turns === undefined && input?.fork_context === false);
 
 // The files an apply_patch call touches, as the patch names them. Codex accepts spaces before a header line.
 export const patchPaths = (patch) =>
@@ -83,8 +84,16 @@ function toolFields(ev) {
 }
 
 // Codex's reviewer reads through git, which shows an untracked file's name but not its text. A fingerprint would say the
-// review covered such a file, so there is none while one exists, and check-review.mjs then asks for a new review.
-const untracked = (root) => execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard"], { encoding: "utf8" }).trim() !== "";
+// review covered such a file, so there is none while one exists, and check-review.mjs then asks for a new review. The same
+// when git fails: the verdict is kept, because a lost CHANGES REQUESTED would let an older APPROVE decide.
+function reviewedTree(root) {
+  try {
+    const untracked = execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    return untracked.trim() ? {} : { tree: treeFingerprint(root) };
+  } catch {
+    return {};
+  }
+}
 
 // The log line for an event, or null for one that is not recorded.
 export function entryOf(ev, root) {
@@ -102,7 +111,7 @@ export function entryOf(ev, root) {
     ...(toolEvent ? toolFields(ev) : {}),
     ...(ev.agent_type ? { agent: String(ev.agent_type) } : {}),
     ...(ev.agent_id ? { agent_id: String(ev.agent_id) } : {}),
-    ...(review ? { ...review, ...(untracked(root) ? {} : { tree: treeFingerprint(root) }) } : {}),
+    ...(review ? { ...review, ...reviewedTree(root) } : {}),
   };
 }
 

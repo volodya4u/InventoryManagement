@@ -28,16 +28,16 @@ function ask(guard, event) {
 }
 
 // `.env` or `.env.<name>` as a whole name, in the text as written and again without the quotes and escapes a shell drops.
-// A letter before the dot makes it another word (process.env), unless it is a short option (curl -T.env).
+// A letter before the dot makes it another word (process.env), unless it is a short option (curl -sT.env).
 const named = (text) =>
   [text, text.replace(/["'`^\\]/g, "")].some((t) =>
-    [...t.matchAll(/(?:(?<![\w)\]])|(?<=(?:^|\s)-\w))\.env((?:\.[\w-]+)*)(?![\w-])/gi)].some((m) => m[1].toLowerCase() !== ".example"),
+    [...t.matchAll(/(?:(?<![\w)\]])|(?<=(?:^|\s)-\w{1,3}))\.env((?:\.[\w-]+)*)(?![\w-])/gi)].some((m) => m[1].toLowerCase() !== ".example"),
   );
 
 // Outside Git Bash: ( ) runs a command in PowerShell, ^ and %NAME:...% rewrite a word in cmd, --% stops PowerShell's
 // parsing, and PowerShell takes curly quotes for quotes. A word that starts with %NAME% can be a folder outside the
 // repository in cmd (%USERPROFILE%/...).
-const OTHER_SHELLS = /[^\x20-\x7e]|[()^]|--%|%\w+:|(?:^|\s)["']*%\w+%/;
+const OTHER_SHELLS = /[^\x20-\x7e]|[()^]|--%|%[^%\s]+:|(?:^|\s)["']*%\w+%/;
 // git grep searches tracked files only. These options keep it so; -O and --open-files-in-pager run a program, and
 // --untracked, --no-index and -f read other files.
 const GREP_OPTION = /^(-[niwlcFEh]+|-[ABC]\d*|-e|--cached)$/;
@@ -67,7 +67,7 @@ export function check(ev) {
   if ((isShell || tool === "apply_patch") && (typeof input.command !== "string" || !input.command.trim())) unreadable();
 
   if (tool === "spawn_agent" && input.agent_type === "reviewer" && !startsFresh(input)) {
-    block('a reviewer must not see the author\'s conversation. Start it with fork_turns: "none" (docs/codex.md).');
+    block('a reviewer must not see the author\'s conversation. Start it with fork_turns: "none" and without fork_context: true (docs/codex.md).');
   }
   if (ev.agent_type === "reviewer") {
     if (!isShell) block(`the reviewer can only read, through plain git commands. It cannot use ${tool}.`);
