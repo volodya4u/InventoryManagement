@@ -35,7 +35,8 @@ of `check-acceptance-methods.mjs` did.
   `scripts/hooks-pre-commit.mjs`), before it takes the code fingerprint. It is a "Generated reports" row in the evidence
   table and fails the run if a generator fails, as the hook would refuse the commit. A green dod run therefore verifies
   the files the commit will store, and the reviewer, who runs after dod, reads the same files.
-- The fingerprints themselves are unchanged.
+- The fingerprints themselves are unchanged. (*Update 2026-12-14: the tree fingerprint now also covers modes, symlinks, submodules
+  and `.agent-log/` apart from the log itself; see the follow-up to slice 3, step A in ADR-0005.*)
 
 ## Alternatives considered
 
