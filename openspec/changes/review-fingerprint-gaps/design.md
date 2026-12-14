@@ -21,7 +21,8 @@ So git does it. The script copies the index to a temporary folder, runs `git add
 object store changes.
 
 - **The copy keeps the index's timestamp.** Git compares it with a file's own to notice an edit made in the same second as
-  the last `git add`. With a newer timestamp, such an edit of the same length would be missed.
+  the last `git add`. With a newer timestamp, such an edit of the same length can be missed. Copying a file keeps its time on Windows and resets
+  it on Linux. Tried with git 2.43 on Ubuntu: without the time, 3 of 6 such edits were missed; with it, none.
 - **Untracked tool output is left out afterwards.** `git add` refuses an exclusion that names an ignored file, so the script
   drops the buffer and `target/dod/` from the result, unless the index already held them.
 - **An untracked nested repository with no commit makes `git add` fail.** The hook then records the verdict without a
@@ -50,8 +51,28 @@ the task asked to close.
 ## Limits
 
 - A branch that edits the script can weaken its own check, as ADR-0005 says. The reviewer sees that edit in the diff.
+- A branch cut before this change holds the earlier script, so it keeps the earlier rule, gaps included, until it merges `main`.
+- An edit that git does not notice (same length, with the file's old time put back) is not in the fingerprint, and not in the
+  commit either. If git notices it later, the commit changes, and so does the fingerprint.
 - The code fingerprint keeps its own rule.
 
 ## Result on this repository's history
 
-To be filled in by task 4.
+The script from `main` (`673f479`) and the new one (`f4e29c8`) were compared on 2026-12-14 in a full clone with every local and
+remote branch. A one-off script ran both `treeFingerprintAt` functions on each commit of `git rev-list --all`, and looked up the results among
+the `tree` values of the verdicts in `.agent-log/actions.jsonl`.
+
+| | Count |
+| - | - |
+| Commits | 709 |
+| Same fingerprint from both | 579 |
+| Different, and the tree holds the script | 0 |
+| Different, and the tree is older than the script | 130 |
+| Different fingerprints recorded with a verdict | 229 |
+| Of these, found on a commit by the old script | 155 |
+| Of these, found on a commit by the new script | the same 155 |
+
+- The 130 commits hold `.agent-log/README.md` but not the script, so no verdict could carry their fingerprint, and none does.
+- The other 74 recorded fingerprints match no commit under either script. They belong to files that changed again before a
+  commit, such as a review that asked for changes.
+- `docs/qa/trajectory-report.md`, where `scripts/check-trajectory.mjs` recomputes each archived slice, did not change.

@@ -1,6 +1,6 @@
 # ADR-0005: Evidence integrity — no misleading passes
 
-- **Status:** Accepted (all six slices: 1-4 and 6 here, 5 in #89; with a follow-up to slice 2)
+- **Status:** Accepted (all six slices: 1-4 and 6 here, 5 in #89; with a follow-up to slice 2 and one to slice 3, step A)
 - **Date:** 2026-10-20
 - **Deciders:** volodya4u (user), Claude
 
@@ -105,6 +105,21 @@ Three gaps that the review of #92 left open are now closed:
   prove a review happened. A careful author can still write both lines by hand. Only a record outside the branch that
   the author cannot write can prove it: a key the agent cannot use, or a workflow that runs from the base branch.
   `scripts/check-review.mjs` is locked, so the lock is re-sealed with its notes kept.
+
+## Follow-up to slice 3, step A (review-fingerprint-gaps, 2026-12-14)
+
+The fingerprint that ties an approval to the reviewed files did not change when a later commit added a symlink, added or
+moved a submodule pointer, changed a file's mode, or touched anything under `.agent-log/`. Now it does:
+
+- **Every entry of the tree counts**, with its mode when it is not an ordinary file. Only `.agent-log/actions.jsonl` stays out,
+  and only as an ordinary file, because every commit appends to it.
+- **Git reads the working tree**, with `git add -A` on a temporary copy of the index. The working tree and the commit that
+  stores it therefore agree, on Windows too, where the mode of a file is known only to the index.
+- **An earlier tree keeps the earlier rule.** The tree holds the script that fingerprinted it, so the three earlier versions of
+  `scripts/dod-fingerprint.mjs` mark the trees it applies to. Recorded approvals still match, and nothing is exempt in a new tree.
+- **Limit.** A branch cut before this change keeps the earlier rule, gaps included, until it merges `main`.
+
+`openspec/changes/review-fingerprint-gaps/` (later under `archive/`) has the reasons and the comparison over this repository's history.
 
 ## Decision (slice 3, step B: review-signed-approval)
 

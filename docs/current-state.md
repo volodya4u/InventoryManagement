@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/archive-jar-licenses`, based on merged `origin/main` at `da80f56` (PR #179)
-- **Active OpenSpec change:** none on this branch. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/reverent-golick-bb440b`, based on merged `origin/main` at `dc2053e` (PR #180)
+- **Active OpenSpec change:** `openspec/changes/review-fingerprint-gaps/`: the fingerprint behind the Review gate covers symlinks, submodule pointers, file modes and `.agent-log/` apart from the log. Archive it once its pull request is merged. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -20,6 +20,8 @@
   PR #158 merged the FR-150 fix, PR #159 merged the MT-28 rerun record, and PR #160 added the FR-150 demo clip.
   No agent task is open from the retro slice.
 - **Claims:**
+  - An approval no longer covers a later commit that adds a symlink or a submodule, changes a file's mode or touches `.agent-log/`
+    beyond the log. Approvals recorded before the change still match — evidence: `scripts/dod-fingerprint.test.mjs`, ADR-0005 (follow-up to slice 3, step A)
   - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
     notices. The executable JAR carries those notices in `META-INF/licenses/`, with the license texts of the libraries that do not
     hold their own. Whether to release it is still the owner's decision — evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `JarLicenseTextsTest`
