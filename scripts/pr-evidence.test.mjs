@@ -1,6 +1,12 @@
 // Unit tests for the gates and the report in scripts/pr-evidence.mjs. Run: node --test scripts/pr-evidence.test.mjs
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { treeFingerprintAt } from "./dod-fingerprint.mjs";
 import {
   acceptanceFiles,
   autonomyProblems,
@@ -468,4 +474,42 @@ test("the report shows the Human approval row after Review: FAIL in CI without a
   assert.match(table(humanApprovalRow(missing, { GITHUB_ACTIONS: "false" })), /\| Human approval \| ➖ N\/A: /);
   assert.match(table(humanApprovalRow(valid, { GITHUB_ACTIONS: "true" })), /\| Human approval \| ✅ PASS: approve\/abc signed by owner@example\.com \|/);
   assert.match(table(humanApprovalRow({ state: "invalid", tag: "approve/abc", reason: "no signature found", ignored: [] }, {})), /\| Human approval \| ❌ FAIL: approve\/abc is not a valid signed approval: no signature found\. \|/);
+});
+
+// The Review row of the real command for a pull request whose commits hold the given version (blob id) of the fingerprint
+// script, with a hook-recorded approval that matches the head commit. Only the log's blob exists: the command reads the
+// ids of the others.
+function reviewRow(script) {
+  const root = mkdtempSync(join(tmpdir(), "pr-evidence-"));
+  try {
+    const git = (input, ...args) =>
+      execFileSync("git", ["-C", root, "-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { encoding: "utf8", input }).trim();
+    git("", "init", "-q");
+    const commit = (log, ...parent) => {
+      const blob = git(log, "hash-object", "-w", "--stdin");
+      git("", "read-tree", "--empty");
+      git("", "update-index", "--add", "--cacheinfo", `100644,${blob},.agent-log/actions.jsonl`);
+      git("", "update-index", "--add", "--cacheinfo", `100644,${script},scripts/dod-fingerprint.mjs`);
+      return git("", "commit-tree", "-m", "commit", ...parent, git("", "write-tree", "--missing-ok"));
+    };
+    const base = commit("");
+    const call = { session: "s", tool: "SubagentHandback", agent: "reviewer", id: "toolu_01abc" };
+    const approval = { ts: "2026-12-14T10:00:01.000Z", event: "PostToolUse", ...call, verdict: "APPROVE", blocking: 0, tree: treeFingerprintAt(root, base), exit: 0 };
+    const log = [{ ts: "2026-12-14T10:00:00.000Z", event: "PreToolUse", ...call }, approval].map((e) => `${JSON.stringify(e)}\n`).join("");
+    const head = commit(log, "-p", base);
+    const command = join(dirname(fileURLToPath(import.meta.url)), "pr-evidence.mjs");
+    const { stdout, stderr } = spawnSync(process.execPath, [command, base, head], { cwd: root, encoding: "utf8" });
+    return stdout.split("\n").find((line) => line.startsWith("| Review |")) ?? `no Review row: ${stderr}`;
+  } finally {
+    rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+}
+
+test("review: a head commit that holds an earlier fingerprint script fails, even with a matching approval", () => {
+  assert.match(reviewRow("4".repeat(40)), /PASS/, "the approval itself counts");
+  for (const earlier of ["856d138e2e33c3653417e59f3d6afcacfa889a72", "8b8cb3c977e6d12d95963cf1d862847b307a828c", "673f479102230a29ad222dbb489b510c8da889a0"]) {
+    const row = reviewRow(earlier);
+    assert.match(row, /FAIL/, `version ${earlier} must not pass`);
+    assert.match(row, /[Mm]erge main/);
+  }
 });

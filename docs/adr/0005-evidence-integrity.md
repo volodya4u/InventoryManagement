@@ -117,7 +117,8 @@ moved a submodule pointer, changed a file's mode, or touched anything under `.ag
   stores it therefore agree, on Windows too, where the mode of a file is known only to the index.
 - **An earlier tree keeps the earlier rule.** The tree holds the script that fingerprinted it, so the three earlier versions of
   `scripts/dod-fingerprint.mjs` mark the trees it applies to. Recorded approvals still match, and nothing is exempt in a new tree.
-- **Limit.** A branch cut before this change keeps the earlier rule, gaps included, until it merges `main`.
+- **An open pull request cannot use the earlier rule.** `pr-evidence` fails its Review row while the head commit holds an
+  earlier version of the script, and asks for a merge of `main` and a new review. The owner decided this on 2026-12-14.
 
 `openspec/changes/review-fingerprint-gaps/` (later under `archive/`) has the reasons and the comparison over this repository's history.
 
