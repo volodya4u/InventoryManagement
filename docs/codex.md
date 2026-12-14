@@ -29,7 +29,8 @@ In a linked git worktree, Codex takes the hooks from the main checkout. Keep tha
 
 `AGENTS.md` applies as it is. Three things are different in Codex:
 
-- **Stage everything before the review**, new files included. The reviewer reads through git and cannot see an untracked file.
+- **Stage everything before the review**, new files included. The reviewer reads through git and cannot open an untracked file, so a
+  review made while one exists does not count.
 - **Start the review without your conversation.** Ask for something like this:
 
   > Start the `reviewer` agent with `fork_turns` set to `none`. Base: `main`. Goal: one sentence. Spec: the path, if there is one.

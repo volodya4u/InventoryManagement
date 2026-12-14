@@ -126,6 +126,9 @@ export function reviewProblems(lines, tree) {
   if (last.blocking !== 0) {
     return [`The reviewer's last verdict is APPROVE but lists ${last.blocking} blocking finding(s): fix or answer them, then run the reviewer again.`];
   }
+  if (!last.tree && fromCodex(last)) {
+    return ["The reviewer's last APPROVE in Codex covers no files: the checkout held untracked files, which that reviewer cannot read. Stage them, run the reviewer again, then commit."];
+  }
   if (!last.tree || last.tree !== tree) {
     return ["Files changed after the reviewer's last APPROVE (its recorded tree differs): run the reviewer again on the final diff, then commit."];
   }

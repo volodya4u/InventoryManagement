@@ -65,12 +65,16 @@ This changes process gates and their tests, not product behavior. No requirement
 
 ## Changed after approval
 
-No criterion changed. While building it, three rules became stricter:
+No criterion changed. While building it, and after its security review, five rules became stricter:
 
 - The guard hook is set to `onFailure: "block"`, which Codex's source supports. A guard that crashes or runs out of time
   now blocks the call; the approved design listed that as a limit.
 - The reviewer's commands may not contain parentheses, `^`, `%NAME:...%` or characters outside ASCII. The reused guard was
   written for Git Bash, and PowerShell or `cmd` would run or rewrite such text.
+- Every word of the reviewer's `git grep` is checked, also after `--`. The security review found that
+  `git grep -e -- -O<program>` ran a program, because git takes the first `--` there as the search text.
+- A Codex review made while the checkout holds an untracked file covers no files, because that reviewer reads through git
+  and cannot open such a file.
 - A session is recorded by the end of its id, because Codex ids begin with a clock and sessions close in time look alike.
 
 ## Impact

@@ -28,9 +28,10 @@ function ask(guard, event) {
 }
 
 // `.env` or `.env.<name>` as a whole name, in the text as written and again without the quotes and escapes a shell drops.
+// A letter before the dot makes it another word (process.env), unless it is a short option (curl -T.env).
 const named = (text) =>
   [text, text.replace(/["'`^\\]/g, "")].some((t) =>
-    [...t.matchAll(/(?<![\w)\]])\.env((?:\.[\w-]+)*)(?![\w-])/gi)].some((m) => m[1].toLowerCase() !== ".example"),
+    [...t.matchAll(/(?:(?<![\w)\]])|(?<=(?:^|\s)-\w))\.env((?:\.[\w-]+)*)(?![\w-])/gi)].some((m) => m[1].toLowerCase() !== ".example"),
   );
 
 // Outside Git Bash: ( ) runs a command in PowerShell, ^ and %NAME:...% rewrite a word in cmd, --% stops PowerShell's
@@ -45,9 +46,10 @@ function reviewerCommand(command, cwd) {
   if (OTHER_SHELLS.test(command)) block(`${only} Parentheses, ^, %NAME:...% and characters outside ASCII are not allowed.`);
   const grep = /^git grep(?=\s)/.test(command);
   if (grep) {
+    // Every word, not only those before "--": git takes the word after -e as the pattern, even "--", and then goes on
+    // reading options, so `git grep -e -- -O<program>` would run the program.
     const words = command.replace(/["']/g, "").trim().split(/\s+/).slice(2);
-    const end = words.includes("--") ? words.indexOf("--") : words.length;
-    const option = words.slice(0, end).find((word) => word.startsWith("-") && !GREP_OPTION.test(word));
+    const option = words.find((word) => word.startsWith("-") && word !== "--" && !GREP_OPTION.test(word));
     if (option) block(`${only} git grep ${option} is not on the list.`);
   }
   // The same limits on operators, globs and paths for every command: git grep is checked as if it were git log.

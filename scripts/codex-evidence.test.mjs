@@ -34,6 +34,8 @@ test("a fresh Codex reviewer's approval of the final files passes", () => {
   assert.match(problems([spawn("t1"), started("t2"), stopped("t3", "CHANGES REQUESTED", { blocking: 2 })]), /CHANGES REQUESTED \(2 blocking\)/);
   assert.match(problems([spawn("t1"), started("t2"), stopped("t3", "APPROVE", { blocking: 1 })]), /lists 1 blocking/);
   assert.match(problems([spawn("t1"), started("t2"), stopped("t3", "APPROVE", { tree: "earlier" })]), /Files changed after/);
+  // The recorder leaves the files out when some were untracked, so the reviewer could not read them.
+  assert.match(problems([spawn("t1"), started("t2"), stopped("t3", "APPROVE", { tree: undefined })]), /untracked files.*Stage them/);
   // The same reviewer, asked again after a fix, reports again without a new start.
   assert.equal(problems([spawn("t1"), started("t2"), stopped("t3", "CHANGES REQUESTED", { blocking: 1, tree: "earlier" }), stopped("t4")]), "");
   // A start the guard blocked for inheriting does not spoil the fresh one that followed.

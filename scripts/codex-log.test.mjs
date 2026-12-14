@@ -146,6 +146,14 @@ test("both recorders read the same report the same way", () => {
     const review = ({ verdict, blocking, findings, tree }) => ({ verdict, blocking, findings, tree });
     assert.deepEqual(review(b), review(a), report.slice(0, 60));
   }
+  // Codex's reviewer reads through git, so it cannot have read an untracked file: such a review covers no files.
+  const partial = repo();
+  writeFileSync(join(partial, "new.mjs"), "// not staged\n");
+  codex(stop(partial, REPORT));
+  assert.deepEqual([read(partial, "pending.jsonl")[0].verdict, "tree" in read(partial, "pending.jsonl")[0]], ["CHANGES REQUESTED", false]);
+  git(partial, "add", "new.mjs");
+  codex(stop(partial, REPORT));
+  assert.match(read(partial, "pending.jsonl")[1].tree ?? "", /^[0-9a-f]{64}$/, "staged, so it was there to read");
   // Only the reviewer's report is a review.
   const root = repo();
   codex(stop(root, REPORT, { agent_type: "worker" }));

@@ -5,13 +5,13 @@
 //   PreToolUse     -> { ts, event, source, id, session, mode, tool, cmd | path | paths, agent?, agent_id?, subagent_type?, fresh? }
 //   PostToolUse    -> { ..., exit: 0 | "error" | "unreported" }
 //   SubagentStart  -> { ts, event, source, session, mode, agent, agent_id }
-//   SubagentStop   -> { ..., verdict, blocking, findings, tree } when the `reviewer` agent's last message is its report
+//   SubagentStop   -> { ..., verdict, blocking, findings, tree? } when the `reviewer` agent's last message is its report
 // `unreported`: Codex sends PostToolUse for a command that failed too, and gives a hook its output but not its exit code.
 // The evidence gates do not need it: dod.mjs and test-run.mjs record their own exit codes.
 // Prompts, tool output and transcript paths are never recorded. Any error -> exit 0, nothing recorded, and the gates
 // (scripts/check-review.mjs, scripts/pr-evidence.mjs) then fail for want of a record.
 // Field names are those of Codex's published source, release rust-v0.177.4 (openspec change accept-codex-evidence).
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -81,6 +81,10 @@ function toolFields(ev) {
   };
 }
 
+// Codex's reviewer reads through git, which shows an untracked file's name but not its text. A fingerprint would say the
+// review covered such a file, so there is none while one exists, and check-review.mjs then asks for a new review.
+const untracked = (root) => execFileSync("git", ["-C", root, "ls-files", "--others", "--exclude-standard"], { encoding: "utf8" }).trim() !== "";
+
 // The log line for an event, or null for one that is not recorded.
 export function entryOf(ev, root) {
   const event = ev?.hook_event_name;
@@ -97,7 +101,7 @@ export function entryOf(ev, root) {
     ...(toolEvent ? toolFields(ev) : {}),
     ...(ev.agent_type ? { agent: String(ev.agent_type) } : {}),
     ...(ev.agent_id ? { agent_id: String(ev.agent_id) } : {}),
-    ...(review ? { ...review, tree: treeFingerprint(root) } : {}),
+    ...(review ? { ...review, ...(untracked(root) ? {} : { tree: treeFingerprint(root) }) } : {}),
   };
 }
 
