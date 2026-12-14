@@ -22,7 +22,8 @@ object store changes.
 
 - **The copy keeps the index's timestamp.** Git compares it with a file's own to notice an edit made in the same second as
   the last `git add`. With a newer timestamp, such an edit of the same length can be missed. Copying a file keeps its time on Windows and resets
-  it on Linux. Tried with git 2.43 on Ubuntu: without the time, 3 of 6 such edits were missed; with it, none.
+  it on Linux. Tried with git 2.43 on Ubuntu: without the time, 3 of 6 such edits were missed; with it, none. The test sets
+  `core.trustctime` to false, because git could otherwise notice the edit by the file's change time and hide a lost timestamp.
 - **Untracked tool output is left out afterwards.** `git add` refuses an exclusion that names an ignored file, so the script
   drops the buffer and `target/dod/` from the result, unless the index already held them.
 - **An untracked nested repository with no commit makes `git add` fail.** The hook then records the verdict without a
@@ -75,4 +76,5 @@ the `tree` values of the verdicts in `.agent-log/actions.jsonl`.
 - The 130 commits hold `.agent-log/README.md` but not the script, so no verdict could carry their fingerprint, and none does.
 - The other 74 recorded fingerprints match no commit under either script. They belong to files that changed again before a
   commit, such as a review that asked for changes.
+- The comparison ran before the first review. The only later edit of the script makes the clean-up of the temporary folder retry.
 - `docs/qa/trajectory-report.md`, where `scripts/check-trajectory.mjs` recomputes each archived slice, did not change.

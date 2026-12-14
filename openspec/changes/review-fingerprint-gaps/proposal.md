@@ -59,6 +59,8 @@ archived slice, in `scripts/dod.mjs` and in the pre-commit hook, not in CI.
 
 - The approved plan said that CI repeats criterion 7 through `scripts/check-trajectory.mjs`. It does not: no workflow runs
   that script. The paragraph above says where it runs.
+- A limit the plan did not state: a branch cut before this change holds the earlier script, so it keeps the earlier rule, gaps
+  included, until it merges `main`. Nothing in its diff shows that. `design.md` and ADR-0005 say so too.
 
 ## Impact
 

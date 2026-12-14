@@ -94,7 +94,8 @@ function storedEntries(root) {
     const tracked = new Set(git(root, ["ls-files", "-z"]).split("\0"));
     return entries.filter(({ path }) => tracked.has(path) || !TOOL_OUTPUT.test(path));
   } finally {
-    rmSync(tmp, { recursive: true, force: true });
+    // Windows can hold a new file for a moment (a virus scanner, say); a failed clean-up must not cost the fingerprint.
+    rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 

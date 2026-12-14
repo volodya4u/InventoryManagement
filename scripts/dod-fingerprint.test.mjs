@@ -273,6 +273,7 @@ test("reading the working tree changes neither the index nor the object store", 
 // Guards the index's time on its copy. Windows keeps it on every copy, so only a run on Linux or macOS can fail here.
 test("an edit of the same length in the same second as the last git add is seen", () => {
   const root = repo("same-second");
+  git(root, "config", "core.trustctime", "false"); // else git may notice the edit by the file's change time
   const file = join(root, "src", "App.java");
   const second = new Date(Date.now() - 60_000);
   const write = (text) => {
