@@ -2548,10 +2548,6 @@
     {
       "check": "active-changes",
       "msg": "active change \"package-evidence-gates\" is not archived"
-    },
-    {
-      "check": "active-changes",
-      "msg": "active change \"review-fingerprint-gaps\" is not archived"
     }
   ]
 }
