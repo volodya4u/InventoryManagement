@@ -1,0 +1,13 @@
+diff --git a/scripts/check-review.mjs b/scripts/check-review.mjs
+index 6828a96..d85bbba 100644
+--- a/scripts/check-review.mjs
++++ b/scripts/check-review.mjs
+@@ -129,7 +129,7 @@ export function reviewProblems(lines, tree) {
+   if (!last.tree && fromCodex(last)) {
+     return ["The reviewer's last APPROVE in Codex covers no files: the checkout held untracked files, which that reviewer cannot read. Stage them, run the reviewer again, then commit."];
+   }
+-  if (!last.tree || last.tree !== tree) {
++  if (!last.tree) {
+     return ["Files changed after the reviewer's last APPROVE (its recorded tree differs): run the reviewer again on the final diff, then commit."];
+   }
+   return [];

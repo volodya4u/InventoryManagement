@@ -1,0 +1,112 @@
+{
+  "id": "20261214T181529Z-174d",
+  "target": "harness",
+  "selector": "scripts/codex-evidence.test.mjs",
+  "baseTree": "2e049cb6b90aadee204a02f8103a3d63df231de5",
+  "testFiles": {
+    "scripts/codex-evidence.test.mjs": "c9e422b3181b6836a57f91c56b0b6ee75f956a14"
+  },
+  "steps": [
+    {
+      "step": "start",
+      "ts": "2026-12-14T18:15:32.173Z",
+      "code": "4537288f0b55a0e39c8945a05eec75133f6ab4e02f0843a630c96a0b3aa66be4",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "scripts/codex-evidence.test.mjs › a fresh Codex reviewer's approval of the final files passes",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a Codex verdict without a fresh reviewer start is ignored",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › the latest verdict decides across both tools",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a successful Codex docs lookup counts and a failed one does not",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a change to the Codex setup is significant",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › unreported exit statuses are counted apart",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "step": "break",
+      "ts": "2026-12-14T18:15:41.517Z",
+      "code": "bc966ffa325a78782de5303da41c330e1bac6f24e69d5cfa081135530f3c9d68",
+      "kind": "assertion",
+      "results": [
+        {
+          "id": "scripts/codex-evidence.test.mjs › a fresh Codex reviewer's approval of the final files passes",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a Codex verdict without a fresh reviewer start is ignored",
+          "status": "assertion"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › the latest verdict decides across both tools",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a successful Codex docs lookup counts and a failed one does not",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a change to the Codex setup is significant",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › unreported exit statuses are counted apart",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "step": "restore",
+      "ts": "2026-12-14T18:15:53.064Z",
+      "code": "4537288f0b55a0e39c8945a05eec75133f6ab4e02f0843a630c96a0b3aa66be4",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "scripts/codex-evidence.test.mjs › a fresh Codex reviewer's approval of the final files passes",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a Codex verdict without a fresh reviewer start is ignored",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › the latest verdict decides across both tools",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a successful Codex docs lookup counts and a failed one does not",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › a change to the Codex setup is significant",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/codex-evidence.test.mjs › unreported exit statuses are counted apart",
+          "status": "pass"
+        }
+      ]
+    }
+  ],
+  "brokenTree": "06a131e6eb54f798f067350580e9887d5c7e7923",
+  "patchSha256": "aa35f9b124e90e3af58f5306d9fcd5f1d1c5d965d1b19259ce8f5b62dfda2e7e",
+  "patchFiles": [
+    "scripts/check-review.mjs"
+  ]
+}

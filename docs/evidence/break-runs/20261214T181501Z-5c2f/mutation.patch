@@ -1,0 +1,13 @@
+diff --git a/scripts/check-review.mjs b/scripts/check-review.mjs
+index 6828a96..b61d4af 100644
+--- a/scripts/check-review.mjs
++++ b/scripts/check-review.mjs
+@@ -123,7 +123,7 @@ export function reviewProblems(lines, tree) {
+   if (!Number.isInteger(last.blocking)) {
+     return ["The reviewer's last APPROVE has no blocking count (the hook records one from its `### Blocking` list): run the reviewer again on the final diff."];
+   }
+-  if (last.blocking !== 0) {
++  if (last.blocking < 0) {
+     return [`The reviewer's last verdict is APPROVE but lists ${last.blocking} blocking finding(s): fix or answer them, then run the reviewer again.`];
+   }
+   if (!last.tree && fromCodex(last)) {

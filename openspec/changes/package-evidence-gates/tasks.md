@@ -3,9 +3,9 @@
 ## Slice 0: this plan
 
 - [x] 1. Get the owner's approval of the plan.
-- [ ] 2. Record a controlled break for each criterion with `scripts/break-run.mjs`. Each one edits `scripts/check-review.mjs`, which the
+- [x] 2. Record a controlled break for each criterion with `scripts/break-run.mjs`. Each one edits `scripts/check-review.mjs`, which the
   owner allowed, and restores it. The locked file is the same before and after.
-- [ ] 3. Point `docs/current-state.md` at this change.
+- [x] 3. Point `docs/current-state.md` at this change.
 - [ ] 4. Run `node scripts/dod.mjs`, the Factory checks and the `reviewer` subagent, then commit, run
   `node scripts/pr-evidence.mjs origin/main HEAD` and open the pull request.
 
