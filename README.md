@@ -170,4 +170,5 @@ Course demo, both by Vyacheslav Koldovskyy, and on [OpenSpec](https://github.com
 
 This project's own work is under the [MIT License](LICENSE). Parts of the agent harness, the Factory gates, the
 OpenSpec workflows and the Angular workspace files come from other MIT-licensed projects;
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists those files with their authors' notices.
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists those files with their authors' notices. The executable JAR carries
+these texts in `META-INF/licenses/`, with the licenses of the libraries that do not hold their own.

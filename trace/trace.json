@@ -2544,5 +2544,10 @@
     }
   ],
   "failures": [],
-  "warnings": []
+  "warnings": [
+    {
+      "check": "active-changes",
+      "msg": "active change \"jar-license-texts\" is not archived"
+    }
+  ]
 }

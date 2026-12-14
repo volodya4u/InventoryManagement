@@ -151,5 +151,6 @@ THE SOFTWARE.
 
 ## Dependencies
 
-Libraries installed by Maven and pnpm are not copied into this repository and keep their own licenses. A distributed
-build, such as the executable JAR, must also carry the notices of the libraries inside it. The JAR does not do that yet.
+Libraries installed by Maven and pnpm are not copied into this repository and keep their own licenses. The executable JAR
+still carries their licenses: most Java libraries hold their own text, or a note naming the license, and everything else is in
+`META-INF/licenses/`, starting with [LIBRARIES.md](src/main/resources/META-INF/licenses/LIBRARIES.md).
