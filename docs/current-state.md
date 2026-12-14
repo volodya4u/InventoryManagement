@@ -21,7 +21,8 @@
   No agent task is open from the retro slice.
 - **Claims:**
   - An approval no longer covers a later commit that adds a symlink or a submodule, changes a file's mode or touches `.agent-log/`
-    beyond the log. Approvals recorded before the change still match — evidence: `scripts/dod-fingerprint.test.mjs`, ADR-0005 (follow-up to slice 3, step A)
+    beyond the log. Approvals of pull requests merged before the change still match; an open one that holds the earlier script must merge
+    `main` and be reviewed again — evidence: `scripts/dod-fingerprint.test.mjs`, `scripts/pr-evidence.test.mjs`, ADR-0005 (follow-up to slice 3, step A)
   - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
     notices. The executable JAR carries those notices in `META-INF/licenses/`, with the license texts of the libraries that do not
     hold their own. Whether to release it is still the owner's decision — evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `JarLicenseTextsTest`
