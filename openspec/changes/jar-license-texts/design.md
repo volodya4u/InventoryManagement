@@ -2,8 +2,9 @@
 
 ## Where the texts go
 
-`META-INF/licenses/` under the application's classes, so `BOOT-INF/classes/META-INF/licenses/` in the JAR. Spring Boot serves
-files only from `static/`, `public/`, `resources/` and `META-INF/resources/`, so the folder is not reachable from a browser.
+`META-INF/licenses/` under the application's classes. The Spring Boot plugin moves it to the top of the JAR, so it ends up in
+`META-INF/licenses/` there, where a person looks first. Spring Boot serves files only from `static/`, `public/`, `resources/`
+and `META-INF/resources/`, so the folder is not reachable from a browser.
 
 | File | Comes from |
 | ---- | ---------- |

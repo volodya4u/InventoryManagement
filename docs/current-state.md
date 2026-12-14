@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/codex-live-check`, based on merged `origin/main` at `3537bc4` (PR #176)
-- **Active OpenSpec change:** `openspec/changes/accept-codex-evidence/`. PR #176 merged it, and the owner's live check on 2026-12-14 led to the corrections on this branch; its tasks 9 and 10 say what is left. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/jar-licenses`, based on merged `origin/main` at `a009c05` (PR #177)
+- **Active OpenSpec changes:** `openspec/changes/jar-license-texts/`, built on this branch; archive it after the merge. `openspec/changes/accept-codex-evidence/`, merged in PR #176 and corrected in PR #177; it is archived once the owner answers its task 9 (one step of the live check is untested). The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -21,8 +21,8 @@
   No agent task is open from the retro slice.
 - **Claims:**
   - The project is licensed under MIT (the owner's choice, 2026-12-13), and files adapted from other projects keep their
-    notices. The executable JAR does not carry its libraries' notices yet, so do not distribute it before that is done —
-    evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`
+    notices. The executable JAR carries those notices and its libraries' license texts in `META-INF/licenses/`. Whether to
+    release it is still the owner's decision — evidence: `LICENSE`, `THIRD_PARTY_NOTICES.md`, `JarLicenseTextsTest`
   - An outside contributor's pull request stays red on `check` (its description must report an approving review) and on
     `pr-evidence` (only the hooks of Claude Code and Codex put the records in the agent log); one that changes `frontend/src` is also red
     on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
