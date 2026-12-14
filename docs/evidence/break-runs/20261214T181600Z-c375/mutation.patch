@@ -1,0 +1,13 @@
+diff --git a/scripts/check-review.mjs b/scripts/check-review.mjs
+index 6828a96..898d968 100644
+--- a/scripts/check-review.mjs
++++ b/scripts/check-review.mjs
+@@ -113,7 +113,7 @@ export function reviewProblems(lines, tree) {
+           "(AGENTS.md; in Codex, docs/codex.md), then commit so the log folds in.",
+     ];
+   }
+-  const last = verdicts.at(-1);
++  const last = verdicts.at(0);
+   if (last.verdict !== "APPROVE") {
+     return [
+       `The reviewer's last verdict is CHANGES REQUESTED (${last.blocking ?? "?"} blocking): fix or answer the ` +

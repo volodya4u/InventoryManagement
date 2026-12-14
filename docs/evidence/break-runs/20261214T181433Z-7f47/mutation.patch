@@ -1,0 +1,13 @@
+diff --git a/scripts/check-review.mjs b/scripts/check-review.mjs
+index 6828a96..911bfb5 100644
+--- a/scripts/check-review.mjs
++++ b/scripts/check-review.mjs
+@@ -52,7 +52,7 @@ function codexProblem(entries, e) {
+ function hookRecorded(entries) {
+   const proposed = new Set(entries.filter((e) => e.event === "PreToolUse" && e.id).map((e) => `${e.id}\0${e.tool}`));
+   return (e) =>
+-    fromCodex(e) ? codexProblem(entries, e) === null : TOOL_USE_ID.test(String(e.id ?? "")) && proposed.has(`${e.id}\0${e.tool}`) && fromReviewer(e);
++    fromCodex(e) ? codexProblem(entries, e) === null : TOOL_USE_ID.test(String(e.id ?? ""));
+ }
+ 
+ // Verdict lines that do not count because no hook recorded them for the reviewer.
