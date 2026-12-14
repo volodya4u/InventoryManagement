@@ -67,7 +67,7 @@ This changes process gates and their tests, not product behavior. No requirement
 
 ## Changed after approval
 
-No criterion changed. While building it, and after its security review and two code reviews, these rules became stricter:
+No criterion changed. While building it, and after its security review and two code reviews, these rules became stricter or more exact:
 
 - The guard hook is set to `onFailure: "block"`, which Codex's source supports. A guard that crashes or runs out of time
   now blocks the call; the approved design listed that as a limit.
@@ -81,6 +81,11 @@ No criterion changed. While building it, and after its security review and two c
   and cannot open such a file. `.gitignore` now lists `/.codex/config.toml`, the personal file the guide asks for, and
   `.claude/worktrees/`, or every review in a checkout that holds one of them would be refused.
 - A docs lookup whose result does not look like one is recorded as `unreported`, not as a success.
+- The first live session (2026-12-14, Codex 0.177.4 in the desktop app) showed two things no simulated event had. The hooks
+  were not trusted, so none ran; the guide now says where to trust them and how to see that they run. And the app's tool
+  for starting an agent reaches a hook as `collaborationspawn_agent`, so the guard and the recorder now know it by the end
+  of its name.
+- A patch's path is recorded as seen from the repository, and one outside it is left out, because the log is public.
 - A session is recorded by the end of its id, because Codex ids begin with a clock and sessions close in time look alike.
 
 ## Impact

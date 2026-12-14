@@ -10,7 +10,8 @@ commands named below. In Codex the hook that blocks everything else is `scripts/
 `.codex/hooks.json`. It also refuses parentheses, `^`, shell operators, globs and paths outside the repository.
 
 Run `git status` first. You cannot read an untracked file, so if it lists one, say so as a blocking finding and ask the
-author to stage it. `git show :<path>` shows the staged text; when a file also has unstaged changes, read `git diff` too.
+author to stage it. The change is usually staged and not committed yet, so read `git diff --cached` as well as the diffs named
+below. `git show :<path>` shows the staged text; when a file also has unstaged changes, read `git diff` too.
 
 Send the report as your last message. The hook reads the verdict from it.
 

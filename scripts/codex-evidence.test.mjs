@@ -107,8 +107,9 @@ test("unreported exit statuses are counted apart", () => {
   assert.deepEqual(evidence.activityCounts(lines), { executed: 5, failed: 1, unreported: 2, recorders: { "Claude Code": 4, Codex: 6 } });
   const text = evidence.report({
     base: "b", head: "h", gates: [], dodRuns: [], testRuns: [], reviews: [], headCode: "c", headTree: "t",
-    activity: { sessions: 1, modes: {}, blocked: [], ...evidence.activityCounts(lines) },
+    activity: { sessions: 1, modes: {}, blocked: [{ ts: "t", tool: "apply_patch", paths: ["docs/a.md", "docs/b.md"] }], ...evidence.activityCounts(lines) },
   });
+  assert.match(text, /apply_patch: `docs\/a\.md, docs\/b\.md`/, "a patch that never ran is listed with its files");
   assert.match(text, /5 tool calls executed, 1 failed, 2 with an exit status Codex does not report/);
   assert.match(text, /recorded by Claude Code's hooks \(4 lines\) and Codex's hooks \(6 lines\)/);
 
@@ -122,4 +123,7 @@ test("unreported exit statuses are counted apart", () => {
   writeFileSync(log, [spawn("t1"), started("t2"), stopped("t3")].map((l) => `${JSON.stringify(l)}\n`).join(""));
   const reviewed = spawnSync(process.execPath, [join(process.cwd(), "scripts", "agent-log-summary.mjs"), log], { encoding: "utf8" });
   assert.match(reviewed.stdout, /1 reviewer verdict\(s\)/);
+  writeFileSync(log, `${JSON.stringify({ ts: "t", source: "codex", event: "PreToolUse", id: "c9", tool: "apply_patch", paths: ["docs/a.md", "docs/b.md"] })}\n`);
+  const refused = spawnSync(process.execPath, [join(process.cwd(), "scripts", "agent-log-summary.mjs"), log], { encoding: "utf8" });
+  assert.match(refused.stdout, /apply_patch {2}docs\/a\.md, docs\/b\.md/);
 });

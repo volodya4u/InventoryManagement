@@ -58,6 +58,10 @@ test("a reviewer that would inherit the conversation is blocked", async () => {
     [start({ fork_turns: "none", fork_context: false }), 0],
     [start({}), 2, hint], // the current tool inherits unless told otherwise
     [event("spawn_agent", { agent_type: "worker", message: "build" }), 0], // any other subagent is free to inherit
+    // The name in the Codex app, seen in the live check: the group the tool is in, then the tool, with nothing between.
+    [event("collaborationspawn_agent", { task_name: "reviewer", agent_type: "reviewer", fork_turns: "all", message: "x" }), 2, hint],
+    [event("collaborationspawn_agent", { task_name: "reviewer", agent_type: "reviewer", message: "x" }), 2, hint],
+    [event("collaborationspawn_agent", { task_name: "reviewer", agent_type: "reviewer", fork_turns: "none", message: "x" }), 0],
   ]);
 });
 

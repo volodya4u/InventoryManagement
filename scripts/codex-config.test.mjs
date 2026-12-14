@@ -70,6 +70,7 @@ test("the Codex reviewer has the same instructions", () => {
   assert.match(blocks[0], /^developer_instructions = $/m);
   assert.ok(blocks[1].trim().endsWith(body), "copy the body of .claude/agents/reviewer.md to the end of .codex/agents/reviewer.toml, word for word");
   assert.equal(blocks[2].trim(), "", "nothing follows the instructions");
+  assert.match(toml, /git diff --cached/, "docs/codex.md says to stage first, and the shared text names no command that shows staged changes");
   // Before the copy, only what differs in Codex: no verdict and no heading a recorder would read.
   assert.doesNotMatch(blocks[1].slice(0, blocks[1].indexOf(body)), /^#/m);
 });

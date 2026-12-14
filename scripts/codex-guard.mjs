@@ -10,7 +10,7 @@
 // this hook cannot read or check blocks. Text checks are not a sandbox: see "Limits" in docs/codex.md.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { patchPaths, readStdin, startsFresh } from "./codex-log.mjs";
+import { isSpawn, patchPaths, readStdin, startsFresh } from "./codex-log.mjs";
 
 const ENV_GUARD = fileURLToPath(new URL("../.claude/hooks/protect-env.mjs", import.meta.url));
 const REVIEWER_GUARD = fileURLToPath(new URL("./reviewer-bash-guard.mjs", import.meta.url));
@@ -66,7 +66,7 @@ export function check(ev) {
   if (typeof input !== "object") unreadable();
   if ((isShell || tool === "apply_patch") && (typeof input.command !== "string" || !input.command.trim())) unreadable();
 
-  if (tool === "spawn_agent" && input.agent_type === "reviewer" && !startsFresh(input)) {
+  if (isSpawn(tool) && input.agent_type === "reviewer" && !startsFresh(input)) {
     block('a reviewer must not see the author\'s conversation. Start it with fork_turns: "none" and without fork_context: true (docs/codex.md).');
   }
   if (ev.agent_type === "reviewer") {

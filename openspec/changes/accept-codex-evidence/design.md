@@ -13,7 +13,8 @@ Read on 2026-12-14 from the [hooks](https://learn.chatgpt.com/docs/hooks) and
 | An MCP call's response carries an error flag. In a tool name, every character except letters, digits and `_` becomes `_`. | Source | The docs tools arrive as `mcp__context7__query_docs` and `mcp__angular_cli__search_documentation`. A call counts only when its result arrives without the flag. |
 | `SubagentStart` and `SubagentStop` carry `agent_id` and `agent_type`. The stop event also carries the agent's last message, but no tool call id. | Docs, source | The verdict is read from the stop event and paired with the start event by `agent_id`. |
 | A new subagent inherits the whole conversation unless it is started with `fork_turns: "none"`. An older form of the tool uses `fork_context` instead and does not inherit by default. | Source | Without this setting the review is not independent. The guard blocks such a start, and the gate does not trust the guard alone. |
-| A subagent has its parent's sandbox and permissions. | Docs | "Read-only" has to come from the guard. |
+| The name a hook gets for a grouped tool is the group and the tool name with nothing between. The desktop app has its agent tools in the group `collaboration`, which a setting can rename. | Source, live session | `collaborationspawn_agent` is recorded as `spawn_agent`, so the gate has one name to look for. |
+| A subagent has its parent's sandbox and permissions, and its own file cannot change that. | Docs | "Read-only" has to come from the guard. |
 | In a linked worktree, hooks come from the main checkout's `.codex/`. | Docs, source | The main checkout has to be up to date. The command finds the script in the worktree it runs in. |
 
 ## Decisions

@@ -425,7 +425,7 @@ export function report({ base, head, gates, dodRuns, testRuns, reviews, evals, h
       `${activity.blocked.filter((b) => !b.commit).length} proposed but never executed; docs lookups: ${activity.docsLookups ?? 0}.`,
   );
   for (const b of activity.blocked) {
-    out.push(`- ${time(b.ts)} ${b.tool}: \`${cell(b.cmd ?? b.path ?? b.pattern ?? "")}\`${b.commit ? " (a commit: its result folds into the next commit)" : ""}`);
+    out.push(`- ${time(b.ts)} ${b.tool}: \`${cell(b.cmd ?? b.path ?? b.paths?.join(", ") ?? b.pattern ?? "")}\`${b.commit ? " (a commit: its result folds into the next commit)" : ""}`);
   }
   return out.join("\n");
 }

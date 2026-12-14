@@ -85,7 +85,7 @@ if (dod.length || runs.length || verdicts.length) {
 console.table(rows);
 if (blocked.length) {
   console.log("Proposed but not executed (blocked by a hook, a rule or you):");
-  for (const b of blocked) console.log(`  ${b.ts}  ${b.tool}  ${b.cmd ?? b.path ?? b.pattern ?? ""}`);
+  for (const b of blocked) console.log(`  ${b.ts}  ${b.tool}  ${b.cmd ?? b.path ?? b.paths?.join(", ") ?? b.pattern ?? ""}`);
 }
 if (failed.length) {
   console.log("Failed:");

@@ -15,4 +15,5 @@ Each test is recorded red on an assertion, then green, through `node scripts/tes
   - ask for a small change, a docs lookup, a review and a commit;
   - confirm that the committed log holds the review and that `node scripts/check-review.mjs origin/main` accepts it;
   - ask for a review that inherits the conversation, and for the contents of `.env`, and confirm that both are blocked.
+  - First attempt, 2026-12-14: the hooks were not trusted, so nothing was recorded and nothing was blocked by them. Repeat it with the hooks trusted.
 - [ ] 10. Record the Codex version and the result in `docs/evidence/codex/`, with no home folder path or account name. Correct the tests if a real event differs, repeat task 8, then archive the slice.
