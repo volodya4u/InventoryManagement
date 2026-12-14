@@ -39,7 +39,7 @@ The log shows `spawn_agent` because the recorder shortens the name. That names a
 group, `collaborationwait_agent` and `collaborationsend_message`.
 
 The untested step rests on the tests, which use the joined name. The same hook blocked two other live calls, and the gate on
-its own refuses a review whose start was not fresh.
+its own refuses a review whose recorded start was not fresh. On 2026-12-14 the owner accepted the live check with this step untested.
 
 None of the 70 lines that Codex's hooks wrote holds a home folder path, an address, a transcript path or a message.
 
