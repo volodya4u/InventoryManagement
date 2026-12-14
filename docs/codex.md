@@ -25,7 +25,8 @@ Codex can do the work here, and its tool calls and reviews are recorded for the 
    bearer_token_env_var = "CONTEXT7_API_KEY"
    ```
 
-5. Check that the hooks run. Ask Codex to run `git status`, then look for the file `.agent-log/pending.jsonl`. If it is not there, go back to step 3.
+5. Check that the hooks run. Ask Codex to run `git status`, then open `.agent-log/pending.jsonl` and look for a new line with
+   `"source":"codex"`. If there is none, go back to step 3. The file alone proves nothing, because other tools write to it too.
 
 In a linked git worktree, Codex takes the hooks from the main checkout. Keep that checkout up to date, or nothing is recorded.
 

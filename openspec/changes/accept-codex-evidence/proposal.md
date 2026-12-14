@@ -82,10 +82,13 @@ No criterion changed. While building it, and after its security review and two c
   `.claude/worktrees/`, or every review in a checkout that holds one of them would be refused.
 - A docs lookup whose result does not look like one is recorded as `unreported`, not as a success.
 - The first live session (2026-12-14, Codex 0.177.4 in the desktop app) showed two things no simulated event had. The hooks
-  were not trusted, so none ran; the guide now says where to trust them and how to see that they run. And the app's tool
-  for starting an agent reaches a hook as `collaborationspawn_agent`, so the guard and the recorder now know it by the end
-  of its name.
+  were not trusted, so none ran; the guide now says where to trust them and how to see that they run. And the
+  app has its agent tools in a group, whose name a hook gets in front of the tool's: `collaborationwait_agent` was recorded
+  live, and by the same rule in Codex's source a start arrives as `collaborationspawn_agent`. The guard and the recorder now
+  know it by the end of its name. They also trim the agent's name as Codex does, so `"reviewer "` is the reviewer.
 - A patch's path is recorded as seen from the repository, and one outside it is left out, because the log is public.
+- The Codex reviewer is told to read `git diff --cached`, because the guide says to stage first. Both reports list the files of
+  a patch that never ran.
 - A session is recorded by the end of its id, because Codex ids begin with a clock and sessions close in time look alike.
 
 ## Impact

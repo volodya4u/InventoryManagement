@@ -30,6 +30,8 @@ export async function readStdin() {
 // A hook gets the name of a grouped tool with its group in front and nothing between, and the Codex app has its agent
 // tools in the group "collaboration", which a setting can rename: collaborationspawn_agent. An MCP tool is another one.
 export const isSpawn = (tool) => /spawn_agent$/.test(tool) && !tool.startsWith("mcp__");
+// The agent it starts. Codex trims the name, so "reviewer " starts the reviewer too.
+export const agentType = (input) => String(input?.agent_type ?? "").trim();
 
 // Does this spawn_agent call start the subagent without the author's conversation? Only when it says so: the current
 // tool inherits it unless fork_turns is "none", an older one only when fork_context is true. A call that names
@@ -73,10 +75,10 @@ function exitOf(tool, response) {
 }
 
 // A patch's path as seen from the repository. The log is public, so a path outside it, which would name a folder of the
-// person's computer, is left out.
+// person's computer, is left out. So is one with a colon (file:///C:/...), which no path inside it has.
 function inRepository(root, cwd, path) {
   const seen = relative(root, resolve(cwd ?? root, path)).replaceAll("\\", "/");
-  return /^\.\.(\/|$)/.test(seen) || isAbsolute(seen) ? "(outside the repository)" : seen;
+  return /^\.\.(\/|$)|:/.test(seen) || isAbsolute(seen) ? "(outside the repository)" : seen;
 }
 
 function toolFields(ev, root) {
@@ -89,7 +91,7 @@ function toolFields(ev, root) {
     tool,
     ...(tool === "Bash" ? { cmd: String(input.command ?? "").slice(0, 200) } : {}),
     ...(paths.length === 1 ? { path: paths[0] } : paths.length ? { paths: paths.slice(0, 20) } : {}),
-    ...(tool === "spawn_agent" && input.agent_type ? { subagent_type: String(input.agent_type) } : {}),
+    ...(tool === "spawn_agent" && agentType(input) ? { subagent_type: agentType(input) } : {}),
     ...(tool === "spawn_agent" ? { fresh: startsFresh(input) } : {}),
     ...(ev.hook_event_name === "PostToolUse" ? { exit: exitOf(tool, ev.tool_response) } : {}),
   };
