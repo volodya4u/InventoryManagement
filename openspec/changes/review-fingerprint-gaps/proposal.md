@@ -67,7 +67,8 @@ archived slice, in `scripts/dod.mjs` and in the pre-commit hook, not in CI.
   that script. The paragraph above says where it runs.
 - The plan did not say that a branch cut before this change would keep the earlier rule, gaps included, until it merges `main`,
   and nothing in its diff shows that. Asked about it on 2026-12-14, after the pull request was opened, the owner decided in chat
-  that the gate refuses such a branch. Criterion 8 and the part about `scripts/pr-evidence.mjs` were added for that.
+  that the gate refuses such a branch. Criterion 8 and the part about `scripts/pr-evidence.mjs` were added for that. Pull
+  request 182 was merged without them, so they follow in a pull request of their own.
 
 ## Impact
 

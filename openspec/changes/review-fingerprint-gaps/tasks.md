@@ -8,5 +8,5 @@ Each test is recorded red on an assertion, then green, through `node scripts/tes
 - [x] 4. Compare the earlier script with the new one over every commit and every recorded verdict, and write the result in `design.md`.
 - [x] 5. Documents: ADR-0005, ADR-0003, `docs/agent-harness.md`, `docs/current-state.md` and an autonomy-log row.
 - [x] 6. Run the Factory checks, `node scripts/dod.mjs` and the `reviewer` subagent, then commit, run `node scripts/pr-evidence.mjs origin/main HEAD` and open the pull request.
-  - Pull request 182 was opened with two approving reviews. Task 7 came after it.
-- [ ] 7. The owner's decision of 2026-12-14 (criterion 8): record the test red, make `scripts/pr-evidence.mjs` refuse a head commit that holds an earlier version of the script, record it green, update the documents, then repeat task 6 on the same pull request.
+  - Pull request 182 merged tasks 1 to 6 on 2026-12-14, after two approving reviews.
+- [ ] 7. The owner's decision of 2026-12-14 (criterion 8): record the test red, make `scripts/pr-evidence.mjs` refuse a head commit that holds an earlier version of the script, record it green, update the documents, then repeat task 6 in a pull request of its own, because 182 was merged before this was ready.
