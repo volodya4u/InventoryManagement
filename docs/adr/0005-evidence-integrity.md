@@ -120,7 +120,7 @@ moved a submodule pointer, changed a file's mode, or touched anything under `.ag
 - **An open pull request cannot use the earlier rule.** `pr-evidence` fails its Review row while the head commit holds an
   earlier version of the script, and asks for a merge of `main` and a new review. The owner decided this on 2026-12-14.
 
-`openspec/changes/review-fingerprint-gaps/` (later under `archive/`) has the reasons and the comparison over this repository's history.
+`openspec/changes/archive/2026-12-14-review-fingerprint-gaps/` has the reasons and the comparison over this repository's history.
 
 ## Decision (slice 3, step B: review-signed-approval)
 
