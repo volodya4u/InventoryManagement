@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-14 (Europe/Kyiv)
-- **Branch when written:** `claude/jar-licenses`, with `origin/main` merged in at `a1fc5ab` (PR #178)
-- **Active OpenSpec change:** `openspec/changes/jar-license-texts/`, built on this branch; archive it after the merge. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/archive-jar-licenses`, based on merged `origin/main` at `da80f56` (PR #179)
+- **Active OpenSpec change:** none on this branch. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the

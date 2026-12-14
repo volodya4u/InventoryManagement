@@ -308,6 +308,13 @@
       "trailerCommits": 15,
       "libDomains": [],
       "processComplete": true
+    },
+    {
+      "slice": "2026-12-14-jar-license-texts",
+      "reviewEvidence": "approved (agent log)",
+      "trailerCommits": 7,
+      "libDomains": [],
+      "processComplete": true
     }
   ],
   "overlaps": [],
