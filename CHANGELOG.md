@@ -19,8 +19,8 @@ Nothing has been released yet, so this section describes everything built since 
 - A monthly sales report with CSV export.
 - An overview page with stock and sales counts.
 - A process that records the work of coding agents and checks it in CI, described in the [README](README.md).
-- Recording of Codex's work and reviews for the same checks, described in [docs/codex.md](docs/codex.md). It has not been
-  tried in a real Codex session yet.
+- Recording of Codex's work and reviews for the same checks, described in [docs/codex.md](docs/codex.md). It has been
+  tried in one real session, in the Windows desktop app.
 - The MIT license, third-party notices, and guides for contributing and reporting security problems.
 
 [Unreleased]: https://github.com/volodya4u/InventoryManagement/commits/main

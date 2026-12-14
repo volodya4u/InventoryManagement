@@ -108,6 +108,12 @@ test("a Codex command is recorded with an unreported exit status, never as a suc
   codex(tool(root, "PostToolUse", "apply_patch", { command: patch }, { tool_response: "Done" }));
   const edit = read(root, "pending.jsonl").at(-1);
   assert.deepEqual([edit.exit, edit.paths], [0, ["frontend/a.ts", "docs/b.md"]]);
+  // The log is public: a path is written as seen from the repository, and one outside it is not written at all.
+  const header = (path) => ({ command: `*** Begin Patch\n*** Update File: ${path}\n@@\n-x\n+y\n*** End Patch` });
+  for (const [from, path, want] of [[root, join(root, "docs", "b.md"), "docs/b.md"], [cwd, "a.ts", "frontend/a.ts"], [root, join(tmp, "private-home", "x.md"), "(outside the repository)"], [root, "file:///C:/private-home/x.md", "(outside the repository)"]]) {
+    codex(tool(from, "PreToolUse", "apply_patch", header(path)));
+    assert.equal(read(root, "pending.jsonl").at(-1).path, want);
+  }
 });
 
 test("a Codex record holds no prompt, output or transcript path", () => {
@@ -129,6 +135,18 @@ test("a Codex record holds no prompt, output or transcript path", () => {
   const unclear = repo();
   codex(tool(unclear, "PreToolUse", "spawn_agent", { agent_type: "reviewer", fork_turns: "none", fork_context: true }));
   assert.equal(read(unclear, "pending.jsonl")[0].fresh, false);
+  // The Codex app puts the tool's group before its name. The gate looks for one name, so the log has one.
+  const app = { task_name: "reviewer", agent_type: "reviewer", fork_turns: "none", message: "SECRET-PROMPT" };
+  codex(tool(unclear, "PreToolUse", "collaborationspawn_agent", app));
+  codex(tool(unclear, "PostToolUse", "collaborationspawn_agent", app, { tool_response: "SECRET-OUTPUT" }));
+  codex(tool(unclear, "PreToolUse", "mcp__other__spawn_agent", app)); // another server's tool starts no Codex agent
+  codex(tool(unclear, "PreToolUse", "collaborationspawn_agent", { ...app, agent_type: " reviewer ", fork_turns: "all" })); // Codex trims the name
+  assert.deepEqual(read(unclear, "pending.jsonl").slice(1).map((e) => [e.tool, e.subagent_type, e.fresh, e.exit]), [
+    ["spawn_agent", "reviewer", true, undefined],
+    ["spawn_agent", "reviewer", true, 0],
+    ["mcp__other__spawn_agent", undefined, undefined, undefined],
+    ["spawn_agent", "reviewer", false, undefined],
+  ]);
   // What it cannot read it does not record, and it never stops the session.
   for (const bad of ["not json", "null", "{}", JSON.stringify({ ...common(root), hook_event_name: "Stop" })]) assert.equal(codex(bad).status, 0);
   assert.equal(read(root, "pending.jsonl").length, 6);

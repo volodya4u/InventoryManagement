@@ -73,7 +73,7 @@ Known limits:
 - Only the hooks of Claude Code and Codex record a review and add the records to the committed
   [agent log](.agent-log/README.md). Work done by hand or with another agent cannot pass the evidence checks on its own;
   [CONTRIBUTING.md](CONTRIBUTING.md#open-the-pull-request) explains what happens then. [Codex support](docs/codex.md) is
-  new: it was tested with simulated events, not yet in a real session.
+  new: it has been tried in one real session, in the Windows desktop app.
 - Most gate scripts need only Node.js, but they expect this repository's layout. They are not packaged for reuse.
 
 ## Architecture

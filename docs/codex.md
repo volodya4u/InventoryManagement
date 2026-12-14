@@ -2,16 +2,18 @@
 
 Codex can do the work here, and its tool calls and reviews are recorded for the same evidence checks as Claude Code's.
 
-> **Not checked live yet.** The hooks follow the source of Codex release 0.177.4 and were tested with simulated events.
-> No real Codex session has been recorded so far. If a check finds no record of your work, please report it.
+> **Checked live** on 2026-12-14 with Codex 0.177.4 in the Windows desktop app: [what was tried and what was not](evidence/codex/2026-12-14-live-check.md).
+> The CLI, macOS and Linux have not been tried. If a check finds no record of your work, please report it.
 
 ## Set it up
 
 1. Read `.codex/hooks.json`, `scripts/codex-log.mjs` and `scripts/codex-guard.mjs`. The hooks run on your computer with your
    permissions.
-2. Open the repository in Codex and trust the project. Codex then asks you to review the hooks and runs none of them until you trust them. It asks
-   again when `.codex/hooks.json` changes, but **not** when one of the scripts does, so read changes to them too.
-3. For documentation lookups, add the two servers from `.mcp.json` to your own `.codex/config.toml`. Git ignores that file, so it stays yours.
+2. Open the repository in Codex and trust the project.
+3. **Trust the hooks as well.** Trusting the project is not enough: until you trust them, Codex runs no hook, so nothing is recorded or
+   blocked, and it keeps working without them. In the desktop app, choose **Review hooks** at the message box, or open **Settings > Hooks**. In the
+   CLI, type `/hooks`. Codex asks again when `.codex/hooks.json` changes, but **not** when one of the scripts does, so read changes to them too.
+4. For documentation lookups, add the two servers from `.mcp.json` to your own `.codex/config.toml`. Git ignores that file, so it stays yours.
 
    ```toml
    [mcp_servers.angular-cli]
@@ -22,6 +24,9 @@ Codex can do the work here, and its tool calls and reviews are recorded for the 
    url = "https://mcp.context7.com/mcp"
    bearer_token_env_var = "CONTEXT7_API_KEY"
    ```
+
+5. Check that the hooks run. Ask Codex to run `git status`, then open `.agent-log/pending.jsonl` and look for a new line with
+   `"source":"codex"`. If there is none, go back to step 3. The file alone proves nothing, because other tools write to it too.
 
 In a linked git worktree, Codex takes the hooks from the main checkout. Keep that checkout up to date, or nothing is recorded.
 

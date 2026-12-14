@@ -13,7 +13,7 @@
 // Field names are those of Codex's published source, release rust-v0.177.4 (openspec change accept-codex-evidence).
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { commitCommand, logRoot, pendingLog } from "../.claude/hooks/agent-log-lib.mjs";
 import { treeFingerprint } from "./dod-fingerprint.mjs";
@@ -26,6 +26,12 @@ export async function readStdin() {
   for await (const chunk of process.stdin) raw += chunk;
   return raw;
 }
+
+// A hook gets the name of a grouped tool with its group in front and nothing between, and the Codex app has its agent
+// tools in the group "collaboration", which a setting can rename: collaborationspawn_agent. An MCP tool is another one.
+export const isSpawn = (tool) => /spawn_agent$/.test(tool) && !tool.startsWith("mcp__");
+// The agent it starts. Codex trims the name, so "reviewer " starts the reviewer too.
+export const agentType = (input) => String(input?.agent_type ?? "").trim();
 
 // Does this spawn_agent call start the subagent without the author's conversation? Only when it says so: the current
 // tool inherits it unless fork_turns is "none", an older one only when fork_context is true. A call that names
@@ -68,16 +74,24 @@ function exitOf(tool, response) {
   return tool === "apply_patch" || tool === "spawn_agent" ? 0 : "unreported";
 }
 
-function toolFields(ev) {
-  const tool = String(ev.tool_name ?? "unknown");
+// A patch's path as seen from the repository. The log is public, so a path outside it, which would name a folder of the
+// person's computer, is left out. So is one with a colon (file:///C:/...), which no path inside it has.
+function inRepository(root, cwd, path) {
+  const seen = relative(root, resolve(cwd ?? root, path)).replaceAll("\\", "/");
+  return /^\.\.(\/|$)|:/.test(seen) || isAbsolute(seen) ? "(outside the repository)" : seen;
+}
+
+function toolFields(ev, root) {
+  const name = String(ev.tool_name ?? "unknown");
+  const tool = isSpawn(name) ? "spawn_agent" : name;
   const input = ev.tool_input && typeof ev.tool_input === "object" ? ev.tool_input : {};
-  const paths = tool === "apply_patch" ? patchPaths(input.command) : [];
+  const paths = tool === "apply_patch" ? patchPaths(input.command).map((path) => inRepository(root, ev.cwd, path)) : [];
   return {
     id: ev.tool_use_id,
     tool,
     ...(tool === "Bash" ? { cmd: String(input.command ?? "").slice(0, 200) } : {}),
     ...(paths.length === 1 ? { path: paths[0] } : paths.length ? { paths: paths.slice(0, 20) } : {}),
-    ...(tool === "spawn_agent" && input.agent_type ? { subagent_type: String(input.agent_type) } : {}),
+    ...(tool === "spawn_agent" && agentType(input) ? { subagent_type: agentType(input) } : {}),
     ...(tool === "spawn_agent" ? { fresh: startsFresh(input) } : {}),
     ...(ev.hook_event_name === "PostToolUse" ? { exit: exitOf(tool, ev.tool_response) } : {}),
   };
@@ -108,7 +122,7 @@ export function entryOf(ev, root) {
     // The end of the id, not its start: a Codex id begins with a clock, so sessions close in time begin alike.
     session: String(ev.session_id ?? "").slice(-8),
     mode: ev.permission_mode,
-    ...(toolEvent ? toolFields(ev) : {}),
+    ...(toolEvent ? toolFields(ev, root) : {}),
     ...(ev.agent_type ? { agent: String(ev.agent_type) } : {}),
     ...(ev.agent_id ? { agent_id: String(ev.agent_id) } : {}),
     ...(review ? { ...review, ...reviewedTree(root) } : {}),
