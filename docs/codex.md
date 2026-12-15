@@ -3,6 +3,7 @@
 Codex can do the work here, and its tool calls and reviews are recorded for the same evidence checks as Claude Code's.
 
 > **Checked live** on 2026-12-14 with Codex 0.177.4 in the Windows desktop app: [what was tried and what was not](evidence/codex/2026-12-14-live-check.md).
+> On 2026-12-15 two pull requests made with Codex passed the evidence checks in CI: [what it showed and what it did not](evidence/codex/2026-12-15-records-in-ci.md).
 > The CLI, macOS and Linux have not been tried. If a check finds no record of your work, please report it.
 
 ## Set it up
@@ -42,7 +43,8 @@ In a linked git worktree, Codex takes the hooks from the main checkout. Keep tha
 
   By default, a Codex subagent sees everything you and Codex said before it started. Such a review is not independent, so it is blocked.
 - **Commit after the review.** A `git commit` that Codex runs moves the records into `.agent-log/actions.jsonl`. A commit you type yourself
-  leaves them behind until the next one Codex makes. Any edit after the review needs a new review.
+  leaves them behind until the next one Codex makes. Every commit an agent makes, Codex or Claude Code, also takes the waiting
+  records of every other session in that checkout or worktree, related to the work or not. Any edit after the review needs a new review.
 
 To check the result, run `node scripts/check-review.mjs origin/main`, or `node scripts/pr-evidence.mjs origin/main HEAD` for every check.
 
@@ -60,7 +62,8 @@ To check the result, run `node scripts/check-review.mjs origin/main`, or `node s
 
 Each line in the log has `"source": "codex"`, and `session` is the end of the session id. It holds the time, the tool, the start of the command or the changed paths, and for a review its
 verdict, the number of blocking findings, the first three findings and a fingerprint of the reviewed files. Prompts, tool output and transcript
-paths are not recorded. The log is committed, so it is public: do not put secrets in a command.
+paths are not recorded. The log is committed, so it is public, and the start of a command can show a path on your computer, such as your home folder. Do not
+put secrets in a command.
 
 Codex does not tell hooks whether a command succeeded, so its exit status is recorded as `unreported`. The checks do not need it:
 `scripts/dod.mjs` and `scripts/test-run.mjs` record their own results. Codex does not tell hooks about a failed patch or lookup, so the report

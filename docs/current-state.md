@@ -6,7 +6,7 @@
 ## Last updated
 
 - **Date:** 2026-12-15 (Europe/Kyiv)
-- **Branch when written:** `codex/archive-license-test-hardening`, based on `origin/main` at `6eede7c` (PR #185)
+- **Branch when written:** `claude/codex-ci-evidence`, based on merged `origin/main` at `120761a` (PR #186)
 - **Active OpenSpec change:** `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
@@ -35,8 +35,9 @@
     on `factory-gates` until the accessibility and vision reports are made again. The maintainer copies accepted commits to
     a branch here and runs the loop — evidence: `CONTRIBUTING.md`, ADR-0012
   - Codex's tool calls and reviews are recorded and accepted by the evidence gates, in a form of their own. One
-    real session in the Windows app has confirmed it, except the block of a reviewer that would see the conversation,
-    which only the tests cover — evidence: `docs/evidence/codex/2026-12-14-live-check.md`,
+    real session in the Windows app confirmed it, and two pull requests made with Codex (PR #185 and PR #186) then passed the gates in CI.
+    Only the tests cover the block of a reviewer that would see the conversation — evidence:
+    `docs/evidence/codex/2026-12-15-records-in-ci.md`, `docs/evidence/codex/2026-12-14-live-check.md`,
     `docs/codex.md`, ADR-0013, `scripts/codex-*.test.mjs`
   - Security problems are reported through GitHub's private vulnerability reporting, turned on in December 2026 with the
     owner's approval — evidence: `SECURITY.md`, the repository's Security tab

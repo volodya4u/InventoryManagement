@@ -20,7 +20,7 @@ Nothing has been released yet, so this section describes everything built since 
 - An overview page with stock and sales counts.
 - A process that records the work of coding agents and checks it in CI, described in the [README](README.md).
 - Recording of Codex's work and reviews for the same checks, described in [docs/codex.md](docs/codex.md). It has been
-  tried in one real session, in the Windows desktop app.
+  tried live in the Windows desktop app, and two pull requests made with Codex have passed the evidence checks in CI.
 - The MIT license, third-party notices, and guides for contributing and reporting security problems.
 - License texts inside the executable JAR, in `META-INF/licenses/`: the application's own, and those of the libraries that do not
   hold one.
