@@ -14,6 +14,10 @@ import java.util.Set;
 import java.util.jar.JarFile;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.xpath.XPathFactory;
+import javax.xml.xpath.XPathNodes;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
@@ -37,9 +41,20 @@ class JarLicenseTextsTest {
             Pattern.compile("(?m)^\\| `([^`]+)` \\| [^|]+ \\| \\[[^]]+]\\(([^)]+)\\) \\| <https://[^>]+> \\|\\r?$");
 
     @Test
-    void buildFileNamesTheProjectLicense() throws IOException {
-        var pom = Files.readString(Path.of("pom.xml"));
-        var names = Pattern.compile("<license>\\s*<name>([^<]*)</name>").matcher(pom).results().map(m -> m.group(1));
+    void buildFileNamesTheProjectLicense() throws Exception {
+        var factory = DocumentBuilderFactory.newDefaultNSInstance();
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+        var pom = factory.newDocumentBuilder().parse(new File("pom.xml"));
+
+        var xpath = XPathFactory.newDefaultInstance().newXPath();
+        var licenses = xpath.evaluateExpression(
+                "/*[local-name()='project']/*[local-name()='licenses']/*[local-name()='license']",
+                pom, XPathNodes.class);
+        var names = new ArrayList<String>();
+        for (var license : licenses) {
+            names.add(xpath.evaluate("*[local-name()='name']", license));
+        }
         assertThat(names).as("licenses in pom.xml; without one Maven inherits Spring Boot's").containsExactly("MIT License");
     }
 
