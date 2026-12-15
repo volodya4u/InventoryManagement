@@ -2547,10 +2547,6 @@
   "warnings": [
     {
       "check": "active-changes",
-      "msg": "active change \"license-test-hardening\" is not archived"
-    },
-    {
-      "check": "active-changes",
       "msg": "active change \"package-evidence-gates\" is not archived"
     }
   ]

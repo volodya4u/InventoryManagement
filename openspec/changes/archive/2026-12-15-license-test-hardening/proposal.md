@@ -6,7 +6,7 @@ Status: Approved by the owner in chat on 2026-12-15
 
 ## Why
 
-Criterion 1 of the [JAR license slice](../archive/2026-12-14-jar-license-texts/proposal.md) requires the POM to name
+Criterion 1 of the [JAR license slice](../2026-12-14-jar-license-texts/proposal.md) requires the POM to name
 exactly one license, the MIT License. The test looks for `<name>` immediately after `<license>`, so a second license
 with `<url>` first can slip through.
 

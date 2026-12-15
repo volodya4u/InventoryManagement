@@ -6,7 +6,7 @@
 ## Last updated
 
 - **Date:** 2026-12-15 (Europe/Kyiv)
-- **Branch when written:** `codex/license-test-hardening`, based on `origin/main` at `9b13904` (PR #184)
+- **Branch when written:** `codex/archive-license-test-hardening`, based on `origin/main` at `6eede7c` (PR #185)
 - **Active OpenSpec change:** `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
@@ -20,9 +20,9 @@
   PR #158 merged the FR-150 fix, PR #159 merged the MT-28 rerun record, and PR #160 added the FR-150 demo clip.
   No agent task is open from the retro slice.
 - **Claims:**
-  - The `license-test-hardening` change reads every project-level license from the POM. Adding a second license with
+  - PR #185 hardened the POM test to read every project-level license. Adding a second license with
     `<url>` before `<name>` fails the test's assertion, and restoring the POM makes it pass again.
-    [OpenSpec proposal](../openspec/changes/license-test-hardening/proposal.md) ·
+    [Archived OpenSpec proposal](../openspec/changes/archive/2026-12-15-license-test-hardening/proposal.md) ·
     [Recorded break run](evidence/break-runs/20261215T071524Z-7448/run.json)
   - An approval no longer covers a later commit that adds a symlink or a submodule, changes a file's mode or touches `.agent-log/`
     beyond the log. Approvals of pull requests merged before the change still match; an open one that holds the earlier script must merge

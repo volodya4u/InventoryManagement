@@ -13,8 +13,9 @@
 - [x] 2.1 Run `node scripts/dod.mjs` and the individual Factory checks in `AGENTS.md`. Confirm the checks pass and
   keep the generated reports.
 
-## Workflow follow-up
+## Delivery
 
-- Stage the slice, run the read-only reviewer with `fork_turns` set to `none`, and resolve blocking findings before
-  committing. Run `node scripts/pr-evidence.mjs origin/main HEAD` after the commit.
-- Push `codex/license-test-hardening` and open a draft pull request into `main`.
+- The independent reviewer approved the slice, and `node scripts/pr-evidence.mjs origin/main HEAD` passed.
+  [PR #185](https://github.com/volodya4u/InventoryManagement/pull/185) merged into `main` on 2026-12-15.
+- The test failed on the license assertion during the controlled break and passed after restoring `pom.xml`.
+  [Run record](../../../../docs/evidence/break-runs/20261215T071524Z-7448/run.json)
