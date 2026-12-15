@@ -1,0 +1,15 @@
+diff --git a/pom.xml b/pom.xml
+index 0ce637e..23f8585 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -21,6 +21,10 @@
+             <name>MIT License</name>
+             <url>https://github.com/volodya4u/InventoryManagement/blob/main/LICENSE</url>
+         </license>
++        <license>
++            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
++            <name>Apache License, Version 2.0</name>
++        </license>
+     </licenses>
+ 
+     <properties>

@@ -1,0 +1,52 @@
+{
+  "id": "20261215T071524Z-7448",
+  "target": "backend",
+  "selector": "JarLicenseTextsTest#buildFileNamesTheProjectLicense",
+  "baseTree": "01807f701e459db9d949d5e0484e1a8ff927e118",
+  "testFiles": {
+    "src/test/java/com/flowershop/inventory/JarLicenseTextsTest.java": "54c31c292fcc654e19fa66305d26dd204212614f"
+  },
+  "steps": [
+    {
+      "step": "start",
+      "ts": "2026-12-15T07:15:26.578Z",
+      "code": "5190d541dd7f0feec76d5620724826669c6a2256016d0e5ed33a6866767e350c",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "JarLicenseTextsTest#buildFileNamesTheProjectLicense",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "step": "break",
+      "ts": "2026-12-15T07:16:00.669Z",
+      "code": "b703da5f2f1004f03791bd6a22319ae542be66dbb4326fe487991282e2634d5a",
+      "kind": "assertion",
+      "results": [
+        {
+          "id": "JarLicenseTextsTest#buildFileNamesTheProjectLicense",
+          "status": "assertion"
+        }
+      ]
+    },
+    {
+      "step": "restore",
+      "ts": "2026-12-15T07:16:35.340Z",
+      "code": "5190d541dd7f0feec76d5620724826669c6a2256016d0e5ed33a6866767e350c",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "JarLicenseTextsTest#buildFileNamesTheProjectLicense",
+          "status": "pass"
+        }
+      ]
+    }
+  ],
+  "brokenTree": "a1849f4e605d0b7757b8d3361a404724fbe9503a",
+  "patchSha256": "18075661aee6dc0beec83cb132f078a526b80ef347eb1a07922c5f5ab984755b",
+  "patchFiles": [
+    "pom.xml"
+  ]
+}
