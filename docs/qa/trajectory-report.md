@@ -5,7 +5,7 @@ archived slice took: review evidence, `Slice:` trailers, and module scope.
 It does NOT verify test-first ordering or test integrity (not derivable from
 one-commit-per-slice history) — those are graded by the trajectory-eval workflow.
 
-Scope: 46 archived slice(s).
+Scope: 47 archived slice(s).
 Result: PASS, 2 waived
 
 | Slice | Review evidence | Trailer commits | design+tasks | lib domains touched |
@@ -56,6 +56,7 @@ Result: PASS, 2 waived
 | 2026-12-14-accept-codex-evidence | approved (agent log) | 15 | yes | - |
 | 2026-12-14-jar-license-texts | approved (agent log) | 7 | yes | - |
 | 2026-12-14-review-fingerprint-gaps | approved (agent log) | 12 | yes | - |
+| 2026-12-15-license-test-hardening | approved (agent log) | 1 | yes | - |
 
 ## Cross-slice module overlap
 

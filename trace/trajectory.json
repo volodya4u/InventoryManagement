@@ -322,6 +322,13 @@
       "trailerCommits": 12,
       "libDomains": [],
       "processComplete": true
+    },
+    {
+      "slice": "2026-12-15-license-test-hardening",
+      "reviewEvidence": "approved (agent log)",
+      "trailerCommits": 1,
+      "libDomains": [],
+      "processComplete": true
     }
   ],
   "overlaps": [],
