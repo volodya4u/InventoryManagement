@@ -1,0 +1,316 @@
+{
+  "id": "20261219T110544Z-4dd5",
+  "target": "harness",
+  "selector": "scripts/dod-checks.test.mjs",
+  "baseTree": "722c6014809d8ba313627995d513284cb323c3a1",
+  "testFiles": {
+    "scripts/dod-checks.test.mjs": "48f36995058e8b815840c72ce2aad758427a0e61"
+  },
+  "steps": [
+    {
+      "step": "start",
+      "ts": "2026-12-19T11:05:46.577Z",
+      "code": "abd42d0ba582438150f89dd0d6e4c485e241ab72e30a1ed9379ec27c92cb9924",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "scripts/dod-checks.test.mjs › a full Vitest run is green",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Vitest exiting 0 after running 1 of 8 spec files is red, as in #41",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a failed spec file still counts as run; the exit code reports the failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › no Vitest summary is red",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the ANSI-coloured summary Vitest prints in CI is parsed, not mistaken for no run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › spec files and Surefire test classes are found on disk",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Surefire reports from this run must cover every test class by name",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › node --test summaries from both reporters are read",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the MCP smoke check needs the server's list_projects answer",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the self-test needs at least one PASS line and no FAIL line",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a check fails on a non-zero exit, and on exit 0 with an incomplete run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the Exit column keeps the runner's own exit code when the verdict overrides it",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the hook-owned reports is green when every generator exits 0",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the reports fails when a generator fails, naming it and its exit code",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a generator that could not start, or no generator at all, is a failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › coverage verdict needs both sides to pass",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict needs a PASS on at least one case",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict quotes the script's reason when there is no result",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict passes only when every file passes linting",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict reports the problems ESLint found",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict names a compile failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict ignores compile-failure words outside a failed compiler goal",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict leaves another goal's failure to the test-class count",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "step": "break",
+      "ts": "2026-12-19T11:05:58.724Z",
+      "code": "1c51ebd1194c77bc6fb3d4b858464ee88cb256f5c159736c803f20003e91f818",
+      "kind": "assertion",
+      "results": [
+        {
+          "id": "scripts/dod-checks.test.mjs › a full Vitest run is green",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Vitest exiting 0 after running 1 of 8 spec files is red, as in #41",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a failed spec file still counts as run; the exit code reports the failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › no Vitest summary is red",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the ANSI-coloured summary Vitest prints in CI is parsed, not mistaken for no run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › spec files and Surefire test classes are found on disk",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Surefire reports from this run must cover every test class by name",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › node --test summaries from both reporters are read",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the MCP smoke check needs the server's list_projects answer",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the self-test needs at least one PASS line and no FAIL line",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a check fails on a non-zero exit, and on exit 0 with an incomplete run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the Exit column keeps the runner's own exit code when the verdict overrides it",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the hook-owned reports is green when every generator exits 0",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the reports fails when a generator fails, naming it and its exit code",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a generator that could not start, or no generator at all, is a failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › coverage verdict needs both sides to pass",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict needs a PASS on at least one case",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict quotes the script's reason when there is no result",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict passes only when every file passes linting",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict reports the problems ESLint found",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict names a compile failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict ignores compile-failure words outside a failed compiler goal",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict leaves another goal's failure to the test-class count",
+          "status": "assertion"
+        }
+      ]
+    },
+    {
+      "step": "restore",
+      "ts": "2026-12-19T11:06:12.414Z",
+      "code": "abd42d0ba582438150f89dd0d6e4c485e241ab72e30a1ed9379ec27c92cb9924",
+      "kind": "pass",
+      "results": [
+        {
+          "id": "scripts/dod-checks.test.mjs › a full Vitest run is green",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Vitest exiting 0 after running 1 of 8 spec files is red, as in #41",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a failed spec file still counts as run; the exit code reports the failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › no Vitest summary is red",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the ANSI-coloured summary Vitest prints in CI is parsed, not mistaken for no run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › spec files and Surefire test classes are found on disk",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › Surefire reports from this run must cover every test class by name",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › node --test summaries from both reporters are read",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the MCP smoke check needs the server's list_projects answer",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the self-test needs at least one PASS line and no FAIL line",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a check fails on a non-zero exit, and on exit 0 with an incomplete run",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › the Exit column keeps the runner's own exit code when the verdict overrides it",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the hook-owned reports is green when every generator exits 0",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › regenerating the reports fails when a generator fails, naming it and its exit code",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › a generator that could not start, or no generator at all, is a failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › coverage verdict needs both sides to pass",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict needs a PASS on at least one case",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › eval ratchet verdict quotes the script's reason when there is no result",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict passes only when every file passes linting",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › lint verdict reports the problems ESLint found",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict names a compile failure",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict ignores compile-failure words outside a failed compiler goal",
+          "status": "pass"
+        },
+        {
+          "id": "scripts/dod-checks.test.mjs › backend verdict leaves another goal's failure to the test-class count",
+          "status": "pass"
+        }
+      ]
+    }
+  ],
+  "brokenTree": "0abd64d4e5b6aa3dfe1642f537e4ea3d5cbb796a",
+  "patchSha256": "213f3b8c344067c96a4f4d44bf05e21099e5fea54d2bc12c2423ae63f6c4f73b",
+  "patchFiles": [
+    "scripts/dod-checks.mjs"
+  ]
+}

@@ -19,6 +19,13 @@ failed test run.
 The Error Prone runs of #188 left their Maven logs in `target/` (not committed). Over those logs the new check reports
 the same four compile failures as before, with the same counts and first diagnostic, and none for the two passing builds.
 
+## Criterion 2
+
+The second test is a passing assertion from the start, since the fix already leaves a Surefire failure to the
+test-class count. Its controlled break loosens `compilerGoalFailed` to any `Failed to execute goal` line: the test must
+then fail on its assertion, and the restore must bring back the exact code of the head commit. The run is committed
+under `docs/evidence/break-runs/` and replays with `node scripts/break-replay.mjs <run-id>`.
+
 ## Test fixture
 
 The warnings-only case of "backend verdict names a compile failure" had no goal line, which real Maven always prints

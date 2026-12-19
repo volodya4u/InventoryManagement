@@ -345,3 +345,24 @@ test("backend verdict ignores compile-failure words outside a failed compiler go
     result: "1 of 1 test classes, 3 tests, 0 failed",
   });
 });
+
+test("backend verdict leaves another goal's failure to the test-class count", async () => {
+  const checks = await import("./dod-checks.mjs");
+  const reports = join(tmp, "surefire-failed-reports");
+  mkdirSync(reports, { recursive: true });
+  const since = Date.now() - 1_000;
+  report(reports, "com.example.FlowTest", 3, 1);
+  // A test printed the words and then failed: Maven's goal line names Surefire, not the compiler.
+  const maven = [
+    "[INFO] --- surefire:3.5.4:test (default-test) @ inventory ---",
+    "14:02:11.512 [main] WARN  com.example.Compiler -- COMPILATION ERROR : expected by this test",
+    "[ERROR] Compilation failure: logged by a test, not by Maven",
+    "[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0",
+    "[INFO] BUILD FAILURE",
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project inventory: There are test failures.",
+  ].join("\n");
+  assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], maven), {
+    ok: true,
+    result: "1 of 1 test classes, 3 tests, 1 failed",
+  });
+});

@@ -5,6 +5,9 @@
 - [x] 1.1 Write the acceptance test, give the warnings-only fixture its goal line, and record the test red on an
   assertion through `node scripts/test-run.mjs harness scripts/dod-checks.test.mjs`.
 
+- [x] 1.2 Write the test for criterion 2 and show it red with a controlled break
+  (`node scripts/break-run.mjs start`, loosen the check by hand, `break`, `restore`).
+
 ## 2. Fix
 
 - [x] 2.1 Make `compileFailure` require Maven's failure line for the compiler goal, and record the test green.
