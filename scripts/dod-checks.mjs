@@ -78,10 +78,13 @@ export function surefireSummary(reportDir, since) {
 
 // A Maven run whose compiler failed (a javac or Error Prone error, or warnings under -Werror; ADR-0014): the distinct
 // diagnostics with a source position, since Maven repeats each error in the goal's failure message. Null when it compiled.
+// Only Maven's own failure line for the compiler goal (compile or testCompile) counts, so a passing build whose tests
+// print "COMPILATION ERROR" or "Compilation failure" is not reported as a failed compilation.
 const compilerDiagnostic = /^\[(ERROR|WARNING)\] (.+?\.java):\[(\d+),\d+\] (.*)$/;
+const compilerGoalFailed = /^\[ERROR\] Failed to execute goal \S*:maven-compiler-plugin:/m;
 export function compileFailure(output) {
   const plain = String(output ?? "").replace(ansiEscape, "");
-  if (!/COMPILATION ERROR|Compilation failure/.test(plain)) return null;
+  if (!compilerGoalFailed.test(plain)) return null;
   const seen = new Map();
   for (const line of plain.split(/\r?\n/)) {
     const m = compilerDiagnostic.exec(line.trim());

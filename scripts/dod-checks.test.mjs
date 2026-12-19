@@ -310,6 +310,8 @@ test("backend verdict names a compile failure", async () => {
     `[WARNING] ${source}:[48,3] [rawtypes] found raw type: List`,
     "[ERROR] COMPILATION ERROR : ",
     "[ERROR] warnings found and -Werror specified",
+    "[INFO] BUILD FAILURE",
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project inventory: Compilation failure",
   ].join("\n");
   assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], warningsOnly), {
     ok: false,
@@ -318,6 +320,27 @@ test("backend verdict names a compile failure", async () => {
   // Without a compile failure the verdict still counts the test classes, as before.
   report(reports, "com.example.FlowTest", 3, 0);
   assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], "[INFO] BUILD SUCCESS\n"), {
+    ok: true,
+    result: "1 of 1 test classes, 3 tests, 0 failed",
+  });
+});
+
+test("backend verdict ignores compile-failure words outside a failed compiler goal", async () => {
+  const checks = await import("./dod-checks.mjs");
+  const reports = join(tmp, "compile-words-reports");
+  mkdirSync(reports, { recursive: true });
+  const since = Date.now() - 1_000;
+  report(reports, "com.example.FlowTest", 3, 0);
+  // A passing build whose test logged a compiler message: the words appear, but no compiler goal failed.
+  const maven = [
+    "[INFO] --- surefire:3.5.4:test (default-test) @ inventory ---",
+    "[INFO] Running com.example.FlowTest",
+    "14:02:11.512 [main] WARN  com.example.Compiler -- COMPILATION ERROR : expected by this test",
+    "[ERROR] Compilation failure: logged by a test, not by Maven",
+    "[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0",
+    "[INFO] BUILD SUCCESS",
+  ].join("\n");
+  assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], maven), {
     ok: true,
     result: "1 of 1 test classes, 3 tests, 0 failed",
   });
