@@ -1,0 +1,13 @@
+diff --git a/scripts/dod-checks.mjs b/scripts/dod-checks.mjs
+index b40a179..cf4b1af 100644
+--- a/scripts/dod-checks.mjs
++++ b/scripts/dod-checks.mjs
+@@ -81,7 +81,7 @@ export function surefireSummary(reportDir, since) {
+ // Only Maven's own failure line for the compiler goal (compile or testCompile) counts, so a passing build whose tests
+ // print "COMPILATION ERROR" or "Compilation failure" is not reported as a failed compilation.
+ const compilerDiagnostic = /^\[(ERROR|WARNING)\] (.+?\.java):\[(\d+),\d+\] (.*)$/;
+-const compilerGoalFailed = /^\[ERROR\] Failed to execute goal \S*:maven-compiler-plugin:/m;
++const compilerGoalFailed = /^\[ERROR\] Failed to execute goal /m;
+ export function compileFailure(output) {
+   const plain = String(output ?? "").replace(ansiEscape, "");
+   if (!compilerGoalFailed.test(plain)) return null;
