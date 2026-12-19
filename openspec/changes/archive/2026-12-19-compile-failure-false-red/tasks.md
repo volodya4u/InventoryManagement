@@ -15,5 +15,12 @@
 ## 3. Verify and deliver
 
 - [x] 3.1 Add an autonomy-log row and update `docs/current-state.md`.
-- [ ] 3.2 Run `node scripts/dod.mjs` and each Factory check from `AGENTS.md` on its own, get a fresh read-only review,
+- [x] 3.2 Run `node scripts/dod.mjs` and each Factory check from `AGENTS.md` on its own, get a fresh read-only review,
   commit, check `node scripts/pr-evidence.mjs origin/main HEAD`, and open a pull request.
+
+## Delivery
+
+- The independent reviewer approved the slice in both rounds, and `node scripts/pr-evidence.mjs origin/main HEAD` passed.
+  [PR #194](https://github.com/volodya4u/InventoryManagement/pull/194) merged into `main` on 2026-12-19.
+- Criterion 2 failed on its assertion during the controlled break and passed after the check was restored.
+  [Run record](../../../../docs/evidence/break-runs/20261219T110544Z-4dd5/run.json)

@@ -2,7 +2,7 @@
 // ESLint for the Angular app (ADR-0014), run by `ng lint` over src/**/*.ts and src/**/*.html with no warning allowed.
 // The layout is the one `ng add angular-eslint` generates, with the type-checked typescript-eslint rules instead of the
 // plain ones. No stylistic preset: Prettier owns the formatting. A rule turned off below says why; the list is also in
-// openspec/changes/add-linters/design.md.
+// openspec/changes/archive/2026-12-19-add-linters/design.md.
 import eslint from '@eslint/js';
 import angular from 'angular-eslint';
 import { defineConfig } from 'eslint/config';

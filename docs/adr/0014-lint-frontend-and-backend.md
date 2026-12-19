@@ -23,7 +23,7 @@ them a fast, deterministic signal that the reviewer would otherwise have to catc
   `mvn verify`; no separate goal is needed. The JDK internals Error Prone uses are opened in `.mvn/jvm.config`.
 - **No baseline:** every finding in the existing code is fixed in the change that adds the linters. A rule, a lint
   category or a check that is turned off is turned off where it applies, with the reason next to it, and listed in
-  `openspec/changes/add-linters/design.md`.
+  `openspec/changes/archive/2026-12-19-add-linters/design.md`.
 - **Where it runs:** a "Frontend lint" row in `node scripts/dod.mjs` and a "Frontend lint" step in CI's `build-and-test`
   job. The backend's findings fail the existing "Backend build and tests" row and the "Build and test" step, and the row
   now names a failed compilation. No hook lints files while an agent edits them.
