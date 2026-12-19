@@ -30,5 +30,12 @@
 - [x] 4.2 Re-seal `factory-lock.json` for the `ci.yml` edit.
 - [x] 4.2a Bring `docs/qa/a11y-report.json` and `docs/qa/vision-report.json` up to date with the edited `frontend/src`,
   as the owner decides (`design.md`, "Changed after approval").
-- [ ] 4.3 Run `node scripts/dod.mjs` and each Factory check from `AGENTS.md` on its own, get a fresh read-only review
+- [x] 4.3 Run `node scripts/dod.mjs` and each Factory check from `AGENTS.md` on its own, get a fresh read-only review
   and a security review, commit, check `node scripts/pr-evidence.mjs origin/main HEAD`, and open a pull request.
+
+## Delivery
+
+- The independent reviewer and the security review approved the slice, and `node scripts/pr-evidence.mjs origin/main HEAD`
+  passed. [PR #188](https://github.com/volodya4u/InventoryManagement/pull/188) merged into `main` on 2026-12-19.
+- The compile-failure false red its reviewer flagged was fixed in the
+  [compile-failure-false-red slice](../2026-12-19-compile-failure-false-red/proposal.md).

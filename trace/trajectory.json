@@ -329,6 +329,20 @@
       "trailerCommits": 1,
       "libDomains": [],
       "processComplete": true
+    },
+    {
+      "slice": "2026-12-19-add-linters",
+      "reviewEvidence": "approved (agent log)",
+      "trailerCommits": 2,
+      "libDomains": [],
+      "processComplete": true
+    },
+    {
+      "slice": "2026-12-19-compile-failure-false-red",
+      "reviewEvidence": "approved (agent log)",
+      "trailerCommits": 3,
+      "libDomains": [],
+      "processComplete": true
     }
   ],
   "overlaps": [],

@@ -6,8 +6,8 @@
 ## Last updated
 
 - **Date:** 2026-12-19 (Europe/Kyiv)
-- **Branch when written:** `claude/compile-failure-build-line`, based on `origin/main` at `2ab44a8` (PR #188)
-- **Active OpenSpec changes:** `openspec/changes/add-linters/`: ESLint and Error Prone, merged in #188, waiting to be archived. `openspec/changes/compile-failure-false-red/`: the `dod.mjs` backend row reports a compile failure only when the compiler goal failed, on its branch until it merges. `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Branch when written:** `claude/archive-lint-slices`, based on `origin/main` at `9da6ed6` (PR #194)
+- **Active OpenSpec change:** `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The linters slice (PR #188) is archived under `openspec/changes/archive/2026-12-19-add-linters/`, and the compile-failure slice (PR #194) under `openspec/changes/archive/2026-12-19-compile-failure-false-red/`. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -22,8 +22,12 @@
 - **Claims:**
   - The frontend is linted by ESLint (`pnpm exec ng lint` in `frontend/`) and the backend by Error Prone and javac's
     lint warnings inside every compile, both with warnings as errors; `node scripts/dod.mjs` has a "Frontend lint" row
-    and CI a "Frontend lint" step. The rules turned off, and why, are in the slice's `design.md` — evidence:
+    and CI a "Frontend lint" step. The rules turned off, and why, are in the [archived slice's design](../openspec/changes/archive/2026-12-19-add-linters/design.md) — evidence:
     `scripts/lint-config.test.mjs`, `scripts/dod-checks.test.mjs`, `scripts/ci-workflow.test.mjs`, ADR-0014
+  - PR #194 made that backend row report a compile failure only when Maven's failure line for the compiler goal is
+    present, so a build whose tests print "COMPILATION ERROR" is judged by its test classes.
+    [Archived OpenSpec proposal](../openspec/changes/archive/2026-12-19-compile-failure-false-red/proposal.md) ·
+    [Recorded break run](evidence/break-runs/20261219T110544Z-4dd5/run.json)
   - PR #185 hardened the POM test to read every project-level license. Adding a second license with
     `<url>` before `<name>` fails the test's assertion, and restoring the POM makes it pass again.
     [Archived OpenSpec proposal](../openspec/changes/archive/2026-12-15-license-test-hardening/proposal.md) ·

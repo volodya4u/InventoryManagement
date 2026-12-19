@@ -361,6 +361,7 @@ test("backend verdict leaves another goal's failure to the test-class count", as
     "[INFO] BUILD FAILURE",
     "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project inventory: There are test failures.",
   ].join("\n");
+  // ok only says every class ran; Maven's non-zero exit turns the row red (checkExitCode).
   assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], maven), {
     ok: true,
     result: "1 of 1 test classes, 3 tests, 1 failed",
