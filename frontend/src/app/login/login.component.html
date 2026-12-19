@@ -28,6 +28,8 @@
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="mb-3">
             <label class="form-label" for="username">Username</label>
+            <!-- The sign-in page opens with the cursor in the username field. -->
+            <!-- eslint-disable @angular-eslint/template/no-autofocus -->
             <input
               id="username"
               class="form-control form-control-lg"
@@ -36,6 +38,7 @@
               autocomplete="username"
               autofocus
             />
+            <!-- eslint-enable @angular-eslint/template/no-autofocus -->
             @if (form.controls.username.touched && form.controls.username.invalid) {
               <div class="invalid-feedback d-block">Enter your username.</div>
             }

@@ -1,11 +1,14 @@
 import { HttpClient } from '@angular/common/http';
-import { DestroyRef, Injectable, signal } from '@angular/core';
+import { DestroyRef, Injectable, signal, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, finalize, switchMap, tap } from 'rxjs';
 import { AuthUser } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+
   readonly user = signal<AuthUser | null>(null);
   private readonly expiryKey = 'flower-shop.session-expiry';
   private expiryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -13,11 +16,9 @@ export class AuthService {
   private checkingSession = false;
   sessionVersion = 0;
 
-  constructor(
-    private readonly http: HttpClient,
-    private readonly router: Router,
-    destroyRef: DestroyRef,
-  ) {
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
     const storageChanged = (event: StorageEvent) => {
       if (event.key !== this.expiryKey || !this.user()) return;
       if (event.newValue === null) this.expireSession();

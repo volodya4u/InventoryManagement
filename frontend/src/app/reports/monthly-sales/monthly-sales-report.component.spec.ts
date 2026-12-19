@@ -185,7 +185,7 @@ describe('MonthlySalesReportComponent', () => {
   // @trace FR-145
   it('exports sales and returns as a UTF-8 CSV with escaped quotes', async () => {
     expectReport('2026-01').flush(report());
-    const createObjectUrl = vi.fn((_: Blob) => 'blob:monthly-sales');
+    const createObjectUrl = vi.fn<(blob: Blob) => string>(() => 'blob:monthly-sales');
     URL.createObjectURL = createObjectUrl;
     URL.revokeObjectURL = vi.fn();
     let downloadName = '';

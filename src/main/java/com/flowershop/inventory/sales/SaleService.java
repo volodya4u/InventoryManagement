@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -298,7 +299,7 @@ public class SaleService {
 
     private void validateReturnInput(
             SaleReturnItemInput input,
-            HashSet<Long> requestedItemIds) {
+            Set<Long> requestedItemIds) {
         if (input == null || input.saleItemId() == null || input.quantity() == null
                 || input.quantity().signum() <= 0
                 || input.quantity().stripTrailingZeros().scale() > 0) {
@@ -316,7 +317,7 @@ public class SaleService {
         }
     }
 
-    private void validateInput(SaleItemInput input, HashSet<Long> productIds) {
+    private void validateInput(SaleItemInput input, Set<Long> productIds) {
         if (input == null || input.productId() == null || input.quantity() == null
                 || input.unitPrice() == null || input.quantity().signum() <= 0
                 || input.unitPrice().signum() < 0

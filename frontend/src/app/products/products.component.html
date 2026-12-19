@@ -146,7 +146,11 @@
 </section>
 
 @if (dialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card product-dialog"
       role="dialog"
@@ -470,7 +474,11 @@
 }
 
 @if (productionDialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeProductionDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card production-dialog"
       role="dialog"
@@ -613,7 +621,11 @@
 }
 
 @if (stockOperationDialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeStockOperationDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card stock-operation-dialog"
       role="dialog"

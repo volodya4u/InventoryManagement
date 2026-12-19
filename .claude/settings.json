@@ -12,6 +12,7 @@
       "Bash(pnpm exec ng test *)",
       "Bash(pnpm test *)",
       "Bash(pnpm exec prettier --check .)",
+      "Bash(pnpm exec ng lint)",
       "Bash(node scripts/agent-log-summary.mjs *)",
       "Bash(node scripts/hooks-selftest.mjs)",
       "Bash(node scripts/dod.mjs)",

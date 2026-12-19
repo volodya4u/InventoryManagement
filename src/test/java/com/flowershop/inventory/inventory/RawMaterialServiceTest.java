@@ -15,6 +15,7 @@ import com.flowershop.inventory.image.ImagePayload;
 import com.flowershop.inventory.image.ImageValidator;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -45,7 +46,7 @@ class RawMaterialServiceTest {
                 .thenReturn(7L);
         when(repository.findById(7)).thenReturn(Optional.of(created));
 
-        var earliestOpeningDate = LocalDate.now();
+        var earliestOpeningDate = LocalDate.now(ZoneId.systemDefault());
         var result = service.create(
                 "  Rose  ",
                 "  Fresh  ",
@@ -54,7 +55,7 @@ class RawMaterialServiceTest {
                 new BigDecimal("1.23456"),
                 new BigDecimal("5"),
                 image);
-        var latestOpeningDate = LocalDate.now();
+        var latestOpeningDate = LocalDate.now(ZoneId.systemDefault());
 
         assertThat(result).isSameAs(created);
         var openingDate = ArgumentCaptor.forClass(LocalDate.class);
@@ -85,7 +86,7 @@ class RawMaterialServiceTest {
     void receivesStockUsingWeightedAverageCost() {
         var existing = material(4, "Ribbon", "10", "2.0000", true);
         var updated = material(4, "Ribbon", "15", "2.3333", true);
-        when(repository.findById(4)).thenReturn(Optional.of(existing), Optional.of(updated));
+        when(repository.findById(4)).thenReturn(Optional.of(existing)).thenReturn(Optional.of(updated));
         when(repository.updateStock(4, new BigDecimal("15"), new BigDecimal("2.3333")))
                 .thenReturn(1);
 

@@ -9,7 +9,7 @@
     768,
     1280
   ],
-  "sourceHash": "382e9d782cc8e9cd88e38eae780b8fe9419d32dfa1643f7277ff0f678ab50e47",
+  "sourceHash": "1ae5422bc027a75dd1fcf0cbe21d989775d0a040372c2cfd16e1f2412c82fe06",
   "shots": [
     {
       "id": "login-375",
@@ -21,7 +21,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px wide the login card fits inside the frame with even side margins. Nothing is clipped, and there is no horizontal overflow. The header (Flower Shop / Inventory Management), the 'Administrator Sign In' heading, the Username field showing 'admin', the Password field with its 'Show' toggle, the dark green 'Sign In' button and the footer text are all legible with good contrast. The smallest text is the muted gray footer 'Flower Shop Inventory · Local profile', which is small but still readable.",
+        "notes": "At 375 px the dark green header (logo, \"Flower Shop\", \"Inventory Management\") and the sign-in card both fit the width. The card has even side margins of about 16 px, and nothing is clipped, cut off, overlapping or pushing the page sideways. The heading \"Administrator Sign In\", the grey description, the Username field (holding \"admin\"), the Password field with its \"Show\" toggle and the full-width dark green \"Sign In\" button all have clear contrast and comfortable sizes. The small grey footer \"Flower Shop Inventory · Local profile\" on its light grey strip is the faintest text on the page, but it still looks legible by eye and is not a defect.",
         "judge": "project-factory:vision-judge"
       },
       "dark": {
@@ -30,7 +30,7 @@
         "vision": {
           "met": true,
           "readable": true,
-          "notes": "At 375px wide the card and the dark green header both fit with no clipping or horizontal overflow. The heading, the Username and Password labels, the 'Show' toggle, the green 'Sign In' button and the footer text are all legible, with good contrast on the cream card. The filename says 'dark', but only the header bar is dark and the page background and card are light. If this frame is meant to prove dark mode, it fails; it does not affect the fit and legibility check.",
+          "notes": "At 375 px the sign-in card sits inside even side margins with nothing cut off: the 'Local inventory system' eyebrow, the 'Administrator Sign In' heading, the description, the Username field (filled with 'admin'), the Password field with its 'Show' toggle, the full-width green 'Sign In' button and the 'Flower Shop Inventory · Local profile' footer all fit, and the page does not scroll sideways. Even with the dark preference emulated the page renders in its light theme, which is expected because the app declares no dark theme. The colours stay consistent, with dark text on the cream card and white text on the dark green header and button, so nothing is inverted or washed out. The smallest text is the grey footer line and the 'Inventory Management' subtitle in the header, and both are still readable at this size; I saw no defect.",
           "judge": "project-factory:vision-judge"
         }
       }
@@ -45,7 +45,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 768px-wide login page fits the screenshot. The header spans the full width and the sign-in card is centered with even margins. Nothing is clipped and there is no horizontal overflow. The text and controls are legible: the dark heading, labels, the 'admin' input, the white-on-green Sign In button and the 'Show' toggle all read clearly. The smallest text (the 'Flower Shop Inventory · Local profile' footer and the 'Inventory Management' header subtitle) is small but still has acceptable contrast.",
+        "notes": "At 768 px the sign-in card is centred with wide margins on both sides. The 'Administrator Sign In' heading, the description, the Username field (filled with 'admin'), the Password field with its 'Show' toggle, the green 'Sign In' button and the card footer all fit inside the card without clipping or overlap. The dark header bar ('Flower Shop' / 'Inventory Management') spans the full width, and nothing suggests the page scrolls sideways. All text is legible: the faintest pieces are the small grey footer line 'Flower Shop Inventory · Local profile' and the small 'Show' label, and both still look readable against their light backgrounds.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -59,7 +59,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 1280px the page fits with no clipping or horizontal overflow. The dark header, the centered sign-in card, the Username and Password fields, the green Sign In button and the footer all sit fully inside the frame. All text is legible: the dark heading and labels, the white button text on dark green, the gray subtitle, the small 'Inventory Management' text under the header, and the footer text 'Flower Shop Inventory · Local profile', which is small but still readable. No fix is needed.",
+        "notes": "At 1280 px the sign-in card is centred under the dark green 'Flower Shop / Inventory Management' header. Nothing is clipped, cut off or overlapping, and the page has no sideways overflow. All of the card is readable: the 'LOCAL INVENTORY SYSTEM' eyebrow, the 'Administrator Sign In' heading, the grey description, the Username field holding 'admin', the Password field with its 'Show' toggle, and the dark green 'Sign In' button with white text. The smallest text is the card footer 'Flower Shop Inventory · Local profile', small mid-grey on off-white; it is still legible by eye and is the only place where contrast comes close to the AA limit.",
         "judge": "project-factory:vision-judge"
       },
       "dark": {
@@ -68,7 +68,7 @@
         "vision": {
           "met": true,
           "readable": true,
-          "notes": "The 1280px page fits with no clipping or horizontal overflow. The dark header bar holds the logo, 'Flower Shop' and 'Inventory Management', and the sign-in card is centered with the title, username 'admin', a Password field with 'Show', and a green Sign In button. All text has adequate contrast. The footer 'Flower Shop Inventory · Local profile' is small but legible. The file is named 'dark', but only the header is dark and the body and card render light. That is a possible dark-mode mismatch, but it does not hurt fit or legibility.",
+          "notes": "At 1280 px the sign-in card is centred under the dark green header, which shows the 'Flower Shop' / 'Inventory Management' brand. Nothing is clipped, overlapping or overflowing sideways: the 'Administrator Sign In' heading, the description, the Username field (filled with 'admin'), the Password field with its 'Show' toggle, the full-width green 'Sign In' button and the 'Flower Shop Inventory · Local profile' footer all fit inside the card. Even with prefers-color-scheme: dark emulated, the whole page renders in its light theme, as expected because no dark theme is declared. Nothing is half-switched (the inputs stay white with dark text), so the contrast holds. The faintest text is the small gray footer line and the gray description, and both still look readable by eye at the WCAG-AA bar.",
           "judge": "project-factory:vision-judge"
         }
       }
@@ -83,7 +83,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px width the page fits with no horizontal overflow or clipping. The header (Flower Shop, Menu, admin/Sign Out), the five stat cards and the Getting Started card with its two buttons all sit inside the viewport with margins on both sides. All text has good contrast on the dark header and the pastel cards. The smallest text is the 'Administrator' caption and the card link labels, which are small but still legible.",
+        "notes": "At 375 px the header fits: the Flower Shop brand with its \"Inventory & Production\" subtitle, the Menu button, the admin/Administrator label and the Sign Out button. Nothing is clipped or overlapping. Below it, the Inventory Overview heading, the localhost chip and five full-width stat cards (Raw Material Types 4, Product Types 1, Finished Product Units 3, Sales 2, Low Stock 1) stack in one column with no sideways overflow, and the Getting Started card ends the page with full-width Add Raw Material and Add Product buttons. All text is easy to read: dark text on the pastel cards, white and light-grey text on the dark green header, and underlined links; the small grey \"Administrator\" label is the faintest text but still readable.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -97,7 +97,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 768px page fits the width. The header, the two-column card grid and the Getting Started panel all sit inside the margins, with no clipping or horizontal scrollbar. Text and controls have good contrast: dark text on light cards, white on the dark header, and the white-on-green 'Add Raw Material' button. The smallest text is the 11px 'Inventory & Production' subtitle and the card links, which are small but legible.",
+        "notes": "At 768 px the dashboard has a dark green header (Flower Shop logo, a centred Menu button, Sign Out on the right), the 'Inventory Overview' heading with the 'localhost · local profile' badge, and five stat cards in two columns: Raw Material Types 8, Product Types 2, Finished Product Units 6, Sales 4 and Low Stock 2, which sits alone in the left column. Below them is the Getting Started panel with the 'Add Raw Material' and 'Add Product' buttons. Nothing is clipped, cut off or overlapping, there is no sideways overflow, and the figures are painted in, not loading. The text is dark on light pastel cards and the links are underlined, so everything is legible. The only small point is the 'Inventory & Production' subtitle in the header, which is small and light on dark green but still easy to read.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -111,7 +111,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 1280px page fits the width with no clipping or horizontal overflow. The nav bar, the four stat cards, the Low Stock card and the Getting Started panel all sit inside the margins. Text is dark on light backgrounds and the white nav text is clear on dark green. The small 'Inventory & Production' subtitle and the card links are small but still legible. The Low Stock card wraps to a second row and leaves empty space beside it, which is a layout choice and not a defect.",
+        "notes": "At 1280 px the dark green header has everything on one row with nothing cut off: the Flower Shop logo, the nav links from Overview to Change Password with the Reports dropdown, the admin/Administrator label and the Sign Out button. The page has no sideways overflow. Four stat cards sit in one row (Raw Material Types 12, Product Types 3, Finished Product Units 9, Sales 6), Low Stock 3 wraps cleanly to a second row, and the Getting Started panel spans the full width with its Add Raw Material and Add Product buttons fully visible on the right. All text is legible: the dark headings and numbers stand out on the pastel cards, the grey subtitle on the beige background and the small light header text ('Inventory & Production', 'Administrator') on dark green both look acceptable by eye, and no element overlaps another or is clipped.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -125,7 +125,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 375px width. The header, title, and green 'Add Raw Material' button are fully visible with no page-level horizontal overflow. The table scrolls inside its card, which is allowed. A shadow on the right edge signals the scroll, and the 'AVERAGE U… C…' column is cut off there as expected. Text contrast is good: dark text on a cream background, a white 'Low stock' label on a red badge, and white text on the dark-green header. The small grey 'Inventory & Production' and 'Administrator' captions are slightly faint but still readable.",
+        "notes": "The page fits 375 px with no sideways page overflow. The dark green header (logo, Menu, admin/Administrator, Sign Out), the Raw Materials title, the subtitle and the full-width Add Raw Material button all sit inside the viewport, and the cream page background shows past the right edge of the table card. The table (Photo, Name, Unit, Stock) runs past its card. The Average Unit Cost column is cut off at the card's right edge, with a shadow showing it scrolls inside its own frame, which the criterion allows. Text is legible: dark-on-light body text, a white-on-red Low stock badge and light-on-dark header text. Minor issues that are not failures: each row is about 200 px tall, mostly empty, and the Total Raw Materials Stock Value footer shows only its label because the value is in the scrolled-off part.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -139,7 +139,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 768px width with no horizontal overflow or clipping. The header, title, 'Add Raw Material' button, table and total footer all sit inside the margins with a rounded card edge visible on both sides. All text is legible: column headers, names, 'Low stock' badges, values and the five action buttons per row. The yellow 'Adjust Stock' and green 'Receive Stock' outlines are slightly light but still readable. No fix needed.",
+        "notes": "At 768 px the raw materials page fits the width. The header (Flower Shop logo, Menu, Sign Out), the title with its \"+ Add Raw Material\" button, and the table card all stay inside the viewport, with no sideways overflow and nothing cut off on the right. The table fits by wrapping the headers (\"AVERAGE UNIT COST\" over three lines, \"STOCK VALUE\" over two) and stacking the five action buttons (Receive Stock, Write Off, Adjust Stock, Edit, Delete) in each row. Nothing overlaps or is clipped, the red \"Low stock\" badges are clear, and the footer \"Total Raw Materials Stock Value ₴6,214.00\" shows in full. Text and controls are legible; the only faint parts are the decorative grey letters (L, P, R) on the light photo tiles and the small grey column headers, and neither blocks reading. The stacked buttons make each row tall, which is a usability point rather than a layout defect.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -153,7 +153,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The Raw Materials page renders fully. It shows the nav bar, the title, the '+ Add Raw Material' button and a table of 12 rows with Photo, Name, Unit, Stock, Average Unit Cost, Stock Value and Actions columns. 'Low stock' red badges appear on the three Low Rose rows. The totals row reads 'Total Raw Materials Stock Value ₴9,321.00'. Each row has five stacked action buttons: Receive Stock (green), Write Off (red), Adjust Stock (amber), Edit (gray) and Delete (red). Their labels are small but clear, not clipped, and fit inside their outlined buttons. The Adjust Stock label is the faintest of them (amber text on a pale background), but it can still be read. Nothing overlaps.",
+        "notes": "At 1280 px the dark green nav bar fits in full, from the Flower Shop brand through Overview, Raw Materials, Products, Stock History, Sales, Reports and Change Password to admin and Sign Out. The table card stays inside the page with even side margins, and all seven columns fit with nothing clipped or overlapping, from PHOTO to the stacked Receive Stock / Write Off / Adjust Stock / Edit / Delete buttons. The page does not overflow sideways, and the Total Raw Materials Stock Value footer row (₴9,321.00) lines up under the STOCK VALUE column. The text is legible: dark names and figures on white, coloured button labels on white, and white 'Low stock' badges on red. The small details are fine but not roomy: the badges, the grey uppercase column headers and the 'Administrator' caption are all small type, and stacking the action buttons makes each row about 190 px tall, which is a density issue rather than a layout defect.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -167,7 +167,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px the page fits the viewport with no page-level horizontal overflow. The header, title, subtitle and full-width '+ Add Product' button are all in view. The products table is clipped at the right (the 'STO…' column), and a right-edge shadow shows it scrolls internally, which is allowed. Text is legible and has good contrast: dark text on a light background, white text on the dark green header, and the SKU chip is readable. The 'Total Products Stock Value' footer row shows no value in view. That is presumably because the value column is off-screen in the scrolling table, so it is not a clipping defect.",
+        "notes": "At 375 px the page fits. The dark green header ('Flower Shop', 'Menu', 'admin / Administrator', 'Sign Out'), the 'Finished Products' heading and subtitle, and the full-width '+ Add Product' button all sit inside even side margins, and nothing overflows the page sideways. The products table scrolls inside its own rounded card: the 'STO…' column header is cut off at the card's right edge under a fade shadow that shows more columns are there, and the stock value for 'Total Products Stock Value' sits in those off-screen columns. The criterion allows this. All the text is legible with enough contrast, including the dark recipe lines under 'Bouquet V375', the grey uppercase column headers and the 'BQ-V375' SKU chip. The only flaw is cosmetic: the 'PRODUCT AND RECIPE' column is narrow, so its header and recipe text wrap onto many lines while the SKU column has spare space.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -181,7 +181,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page itself fits within 768px with no page-level horizontal overflow. The header, title and Add Product button are within the viewport. The table stays inside its card, and the right-edge shadow marks additional columns as horizontally scrollable under NFR-18. Visible headers, values, recipe text and SKU chips are legible. The actions beyond the initial scroll position remain reachable by scrolling.",
+        "notes": "The header (Flower Shop logo, Menu, Sign Out), the 'Finished Products' title and the '+ Add Product' button all fit within 768 px, and the page does not overflow sideways. The products table sits in its own rounded frame with a scroll shadow on the right edge, so the per-row action buttons are cut off mid-label at that edge (only 'V' and 'Ac' show). That is the inside-the-frame scrolling the criterion allows, but a user has to scroll the table to reach the buttons. All visible text is legible with good contrast, including the small green recipe lines and the grey uppercase column headers. The Product column is squeezed to 2-3 words per line while the SKU column next to it has unused space, so narrowing the SKU column or moving actions into a menu would let the buttons fit without scrolling.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -195,7 +195,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 1280px width. The nav bar, the Finished Products table and the Add Product button are all fully visible, with no clipping and no page-level horizontal scrollbar. All columns (Photo through Actions) show completely. Text is legible: dark text on a light background, white text on the dark nav, and the small recipe lines are grey but still readable. The action buttons (Produce, Write Off, Adjust Stock, Edit, Delete) have clear outlined labels.",
+        "notes": "At 1280 px the Finished Products page fits: the nav bar (Overview through Change Password, admin and Sign Out), the title with the '+ Add Product' button, and all nine table columns from PHOTO to ACTIONS stay inside the rounded card with no sideways overflow. Nothing is clipped or overlapping in the three Bouquet rows (V1280, V375, V768). Each row's five action buttons (Produce, Write Off, Adjust Stock, Edit, Delete) stack cleanly, and the 'Total Products Stock Value ₴621.00' footer renders in full. All text is legible, including the small gray recipe lines and the red Write Off/Delete labels on white. The one weak spot is the gray 'B' initial in the photo placeholders, which is fairly faint on its light gray tile, but it is a decorative stand-in and not content.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -204,12 +204,12 @@
       "route": "sales",
       "width": 375,
       "file": "docs/qa/vision/sales-375.png",
-      "sha256": "b947fbd74c3e3598f631b35780c164c4609dbe1751238cf1398caebd1604f6a4",
+      "sha256": "97278198924afa4c0482ea24d659fe1386f90af5688bd46e2ac50716d03d0447",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px the page fits with no page-level horizontal overflow. The header, title, \"+ New Sale\" button and card all sit inside the viewport. The wide sales table scrolls inside its card, with a shadow on the right edge and \"Partially Retu…\" cut off, which is allowed. Text and controls are legible: the dark header has white text, and the table headers, sale numbers, dates and status pills all have adequate contrast. The empty strip at the bottom of the table card looks slightly odd but is not a failure.",
+        "notes": "The page fits 375 px with no sideways overflow. The dark green header, its Menu and Sign Out buttons, the Sales heading, the subtitle and the full-width '+ New Sale' button all stay inside the viewport. The sales table scrolls inside its own rounded frame: a shadow on the right edge shows there is more to scroll to, and the 'Partially Retu…' status badge is cut at that edge, so you have to scroll to see Status and the columns after it. All text is legible, including the small grey 'Administrator' on dark green, which looks low but acceptable by eye. Small issues: the right-edge scroll shadow is missing on the 0003 and 0002 rows, the dates in rows 0004 and 0001 are black while the others are grey, an empty pale-green band sits under the last row, and the rows are very tall.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -218,12 +218,12 @@
       "route": "sales",
       "width": 768,
       "file": "docs/qa/vision/sales-768.png",
-      "sha256": "4357dfb597814a7be2d44c39477cafc17b419d1869bcaef3af855bec4cfd4e4b",
+      "sha256": "2c062fa271a543c56ea7dcb7e34488259737a0f7c78bc88cd681d059f4cf9830",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 768px width. The header, title and \"+ New Sale\" button are fully visible with no page-level horizontal overflow. The sales table scrolls internally: the Net Cost column is cut off at the right edge, and a fade shadow marks that scroll area, which is allowed. Text is legible with good contrast, including the status badges, sale numbers and the red refunded text.",
+        "notes": "At 768 px the header (logo, Menu, Sign Out), the Sales title, the subtitle and the green '+ New Sale' button all fit inside the viewport with matching margins, and the page does not overflow sideways. The sales table sits in a rounded card that stops at the page margin. Its later columns ('NET COST' and the totals value '₴276.0…') are cut off at the card's right edge, which has a scroll shadow, so this reads as the table scrolling inside its own frame, which the criterion allows. A still image can't prove the frame actually scrolls. All text is legible: the dark status badges on pastel backgrounds, the grey product text, the dark-red '₴89.70 refunded' lines and the uppercase grey column headers all have enough contrast, and nothing overlaps.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -232,12 +232,12 @@
       "route": "sales",
       "width": 1280,
       "file": "docs/qa/vision/sales-1280.png",
-      "sha256": "c215d1412b2cb87ae5a76c4ab1617349a96161b85f13903e734b14dd958863af",
+      "sha256": "e455dbd62fb2247d7a00cd73e0db335ba5c5ccb222f60b335b17e6801ae9e6cd",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The Sales page fits the 1280px frame. The nav, header, New Sale button, and the full 9-column table with its totals row all sit inside the viewport, with no clipping and no page-level horizontal scrollbar. Text is legible: the dark text on the light background has good contrast, and the status pills, the muted product text, and the small red '₴89.70 refunded' captions are small but readable.",
+        "notes": "At 1280 px the Sales page fits the viewport. All nine table columns are fully visible, from SALE NUMBER through ACTIONS with its 'View' buttons, there is no sideways overflow, and the 'Net Sales Totals' footer (₴538.20 / ₴414.00 / ₴124.20) lines up under its columns. Nothing is clipped or overlapping: the dark green nav bar, the 'Sales' heading, its subtitle and the '+ New Sale' button all render cleanly. Text is legible. The status badges (amber 'Partially Returned', blue 'Returned', red 'Cancelled', green 'Completed') use dark text on pale tints. The smaller grey product text and the red '₴89.70 refunded' lines are small but still read with enough contrast.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -246,12 +246,12 @@
       "route": "stock-movements",
       "width": 375,
       "file": "docs/qa/vision/stock-movements-375.png",
-      "sha256": "7adf3dd0f61d03d30c193e5ceaa7d067ef784489b102270c88f5f922f72f2e09",
+      "sha256": "b6c0a40857b0c88ff4906b6040352085acd4577228d9edd26c7e6e4d48f588a2",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 375px page fits the width with no page-level horizontal overflow or clipping. The header, filters, summary cards (Movements 15, Stock Value In ₴4,004.00, Out ₴690.00, Net ₴3,314.00) and pagination all sit inside the viewport. The wide table scrolls internally, which is allowed: a right-edge shadow shows it is clipped, and columns after Item are not visible in this frame. Text is legible with good contrast. The 'Previous' and 'Next' buttons are faded because they are disabled, which is acceptable.",
+        "notes": "At 375 px the header (Flower Shop, Menu, admin, Sign Out), the stacked filter card (Inventory, Movement Type, Item, From/To date fields, Apply/Reset) and the four summary cards (Movements 15, Stock value in ₴4,004.00, Stock value out ₴690.00, Net value change ₴3,314.00) all fit the width with nothing clipped or overlapping, and the page does not scroll sideways. The movements table shows Date, Inventory and Item, and a shadow on its right edge hints that the other columns scroll inside the table's own frame, which the criterion allows; the longest item name, \"Low Rose V375\", ends just before that shadow. The text is legible, including the dark Product/Raw Material badges and the pagination row. The smallest text is the grey SKU line (\"BQ-V375\") and \"Showing 1–15 of 15\": it is readable but small, and Previous/Next look greyed out because they are disabled with only one page.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -260,12 +260,12 @@
       "route": "stock-movements",
       "width": 768,
       "file": "docs/qa/vision/stock-movements-768.png",
-      "sha256": "3b95e854b180ce9d9a1587f81becea5417feba3fae3e58c56636a663cbb48c61",
+      "sha256": "d94c00a4f7e8fe0b052bd94af8c6576ca1ee9d28a0676119e73bd0c75e8200d3",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 768px width. The header, filters, summary cards and table card all sit inside the viewport, and nothing shows page-level horizontal overflow. The wide table scrolls inside its own card: the right edge is cut off with a shadow cue, and the Total Value column is only partly visible. That internal scrolling is allowed. Text and controls are legible: the headings, filter labels, badges and buttons have adequate contrast. The small gray SKU and unit sub-labels are small but still readable.",
+        "notes": "At 768 px the header (Menu, Sign Out), the filter card (three filter fields on top, From/To dates with Apply/Reset below) and the four summary cards (Movements 30, Stock Value In ₴8,008.00, Stock Value Out ₴1,380.00, Net Value Change ₴6,626.00) all fit, with nothing clipped or overlapping and no sideways scroll on the page itself. The movements table is wider than the screen and scrolls inside its own frame, which the criterion allows: its last column shows only as a sliver ('C', '+₴') under a shadow at the right edge. That shadow tells the user there is more to scroll, but it also means the value-change column can't be seen without scrolling. The text is legible: dark dates and item names, grey SKU and unit labels, and the pill badges (Product, Raw Material, Sale, Production Consumption) are small but readable, and the pager at the bottom (Showing 1–25 of 30, a greyed-out disabled Previous button, Page 1 of 2, Next) is clear.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -274,12 +274,12 @@
       "route": "stock-movements",
       "width": 1280,
       "file": "docs/qa/vision/stock-movements-1280.png",
-      "sha256": "8f44231e21be387ce72b353eb25160989438dc8623caabacbe32453b561e7e24",
+      "sha256": "8652e6e12e4f8130cbea4917b100ea6208fea3b6f74a8ff9c652f15ffa21db8a",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The page fits the 1280px frame with no page-level horizontal overflow. The nav, filters, summary cards and table all sit inside the viewport. The Notes column is cut off at the table's right edge (\"Return RET-2…\", \"Production o…\"), and a shadow on that edge shows the table scrolls internally, which is allowed. Text is legible: the headings and body are dark on a light background, the movement pills and red/green values are readable, and the small gray SKU and unit sublabels are small but still legible.",
+        "notes": "At 1280 px the page doesn't overflow sideways. The dark green header, the filter card (Inventory, Movement Type, Item, From/To, Apply/Reset), the four summary cards (Movements 45, Stock Value In ₴12,012.00, Stock Value Out ₴2,070.00, Net Value Change ₴9,942.00) and the 25-row table all fit inside the page margins, and nothing overlaps. Only the last column, NOTES, is cut off at the table's right edge (\"Return RET-2…\", \"Sale SALE-20…\", \"Production o…\"), and a shadow there shows the table scrolls inside its own frame, which the criterion allows. Still, at desktop width it would be better if Notes fit, for example by wrapping it or narrowing the other columns. All text is legible, including the dark-on-pale badges, the red and green value changes and the underlined reference links; the smallest grey text (the unit labels such as \"Piece\" and \"Meter\", the SKUs and \"Showing 1–25 of 45\") is small but still readable, and only the disabled \"Previous\" button is faint.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -288,12 +288,12 @@
       "route": "reports/monthly-sales",
       "width": 375,
       "file": "docs/qa/vision/reports-monthly-sales-375.png",
-      "sha256": "ade57dbe0c2e4fc49443e9faf2bbfb88d9c7aa4914d85c2f292913e70acfadb1",
+      "sha256": "bbd84ce48ba7361f973523e5812226909f8413815f64f7c4c7b2e45f418be334",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px the page shows no page-level horizontal overflow. The header, title, Report Month field, Export CSV button, summary cards and Payment Methods cards all fit within the width. The Products Sold, Sales by Day, Sales Documents and Returns & Cancellations tables are clipped at the right edge (the 'NET UNITS', 'PAYMENT' and 'ORIGINAL SALE' columns are cut off). That looks like internal table scrolling, which is allowed, and the shadows on the right edge of those cards suggest this. Text is dark on a light background with good contrast. The small card captions are small but still legible.",
+        "notes": "At 375 px the header (Flower Shop, Menu, admin / Administrator, Sign Out), the Report Month picker, the Export CSV button, all nine summary cards (Sales 4 through Average Sale ₴112.13) and the three payment-method cards stack in one column and fit inside the 375 px image, so the page does not overflow sideways. The four wide tables (Products Sold, Sales by Day, Sales Documents, Returns & Cancellations) are cut off at the right edge, for example 'NET UNITS', 'PAYMEN' and 'SALE-20261219-'. Each cut happens inside the table's own card, with a fade shadow on the right edge that shows the table scrolls, so the criterion allows it; nothing overlaps. All text is legible: the smallest helper text, such as 'completed documents' and '2 sales / 2 reversals', is small (the stylesheet sets it at 0.69–0.76rem) but sharp, and its muted grey #5f6d67 on the off-white cards passes WCAG AA by eye. One cosmetic point: 'Dec 19, 2026' wraps onto three lines in the Sales by Day date column.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -302,12 +302,12 @@
       "route": "reports/monthly-sales",
       "width": 768,
       "file": "docs/qa/vision/reports-monthly-sales-768.png",
-      "sha256": "224d127c5370b85327cad68410d4885469aa2e9e02618121d05fc1a9def910c4",
+      "sha256": "78c6a8e8516c1478b93dd87d888358df8814810a3ab0d7360a37129cc391b77b",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 768px the page fits the frame with no page-level horizontal overflow. The header, summary cards, payment cards and tables all sit within the viewport. The Returns & Cancellations table clips its last column, 'Returned Cost' (values show as '₴69.00' cut off), at the right edge. A shadow on that edge shows it scrolls inside its own container, which is allowed. Text is dark on a light background and legible, including the small captions and table headers. The 'Bank Transfer' card heading wraps awkwardly but nothing is clipped.",
+        "notes": "At 768 px every card lines up with the same right margin as the header bar, and the page does not scroll sideways. The summary cards, payment-method cards, Products Sold, Sales by Day and Sales Documents tables all fit without clipping or overlap. Only the Returns & Cancellations table is wider than its card: the RETURNED COST column ('₴69.00') is cut off at the card's right edge, with a fade shadow showing it scrolls sideways inside its own frame, which the criterion allows. The text is legible, though the small grey helper captions ('completed documents', '₴414.00 restored') and the grey monospace SKU/RET chips are small and close to the lower limit, and dates wrap to 'Dec / 19, / 2026', which makes the rows tall.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -316,12 +316,12 @@
       "route": "reports/monthly-sales",
       "width": 1280,
       "file": "docs/qa/vision/reports-monthly-sales-1280.png",
-      "sha256": "78a61a9756c2524907e02cbc15260dd15fd49a944c7be267dab35a6435928109",
+      "sha256": "cdfa16ff464e21f06daa7596d759a9fc6ef86f561bd3e46da02caa4d418c6d58",
       "darkIdentical": true,
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The Monthly Sales page fits the 1280px width. The nav, summary cards, payment-method cards and all four tables (Products Sold, Sales by Day, Sales Documents, Returns & Cancellations) sit inside the right margin, with no clipping and no page-level horizontal overflow. Text contrast is good: dark text on a cream background, and the green and maroon accents stay legible. The small grey card captions and monospace SKU/document chips are small but still readable. The date input shows Ukrainian locale text (\"жовтень 2026 р.\"), which is a minor copy inconsistency and not a layout problem.",
+        "notes": "At 1280 px the Monthly Sales page fits with even margins on both sides and no sideways overflow. The header nav (Overview through Change Password, then admin and Sign Out) sits on one line, and the Report Month picker and Export CSV button stay aligned to the right. Nine KPI cards wrap into a row of 6 and a row of 3, with RETURNS / CANCELLATIONS cleanly on two lines, and the three Payment Methods cards sit side by side. The Products Sold, Sales by Day, Sales Documents and Returns & Cancellations tables all fit their frames with no clipped or overlapping columns. All text is legible; the smallest items are the grey KPI captions (e.g. \"completed documents\", \"before refunds\") and the grey monospace SKU/RET- chips, which are small but still readable with enough contrast.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -335,7 +335,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "At 375px wide, the Change Password page fits with no clipping or horizontal overflow. The header, the 'Menu' and 'Sign Out' buttons, the card, all three password fields with their 'Show' toggles, and the 'Change Password' button sit fully inside the frame with even margins. Text contrast is good: dark text on a cream background, white on dark green in the header, and the grey helper text 'Use between 10 and 64 characters.' is small but legible.",
+        "notes": "At 375 px the dark green header fits on two rows: the logo, \"Flower Shop\" and \"Inventory & Production\" with the Menu button, then \"admin / Administrator\" with Sign Out. Nothing is clipped and the page does not scroll sideways. Below it, the \"Change Password\" heading and its subtitle wrap cleanly. The \"Administrator Password\" card holds three full-width password fields, each with a \"Show\" toggle that stays inside its box, plus the hint \"Use between 10 and 64 characters.\" and a green \"Change Password\" button, with even margins on both sides and no overlap. All text has enough contrast, including the small light subtitles on the dark header and the small dark-grey hint, so I found no defect.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -349,7 +349,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 768px page fits the screenshot width. The header, the Sign Out button, and the card all sit inside the viewport with no clipping or horizontal scroll. The headings, labels, helper text ('Use between 10 and 64 characters.'), 'Show' toggles, and the dark green button all have good contrast and are legible. The card takes up only about 80% of the width and leaves empty space on the right, which is a layout choice and not a defect.",
+        "notes": "At 768 px the dark green header shows the Flower Shop logo, a centred Menu button and Sign Out on the right, and the 'Change Password' page heading and subtitle sit below it. The Administrator Password card (about 620 px wide) holds the Current, New and Confirm New Password fields, each with its 'Show' toggle. Under them are the 'Use between 10 and 64 characters.' hint and the dark green 'Change Password' button. Nothing is clipped, overlapping or overflowing sideways, and all text is legible on the cream background; the only weak point is that the small grey hint and secondary text are slightly faint, though they still look readable at an AA level.",
         "judge": "project-factory:vision-judge"
       }
     },
@@ -363,7 +363,7 @@
       "vision": {
         "met": true,
         "readable": true,
-        "notes": "The 1280px page fits its width. The dark nav bar spans the full width, with the Sign Out button fully visible at the right edge. The Change Password card sits inside the viewport, with no clipping and no sign of a horizontal scrollbar. Headings, labels, the helper text ('Use between 10 and 64 characters.'), the 'Show' toggles and the white-on-green button all have adequate contrast and size. The small 'Inventory & Production' and 'Administrator' captions in the nav are small but still legible.",
+        "notes": "At 1280 px the dark green header fits on one line with room to spare: the Flower Shop logo, the Overview, Raw Materials, Products, Stock History, Sales, Reports and Change Password links (the active one underlined), and admin/Administrator with Sign Out. Below it, the \"Change Password\" heading, its subtitle and the Administrator Password card render in full. The card shows the Current Password, New Password and Confirm New Password fields, each with a Show toggle, plus the \"Use between 10 and 64 characters.\" hint and a dark green Change Password button. Nothing is clipped, overlapping or overflowing sideways. The grey secondary text and the small \"Inventory & Production\" line in the header are small but have enough contrast to read.",
         "judge": "project-factory:vision-judge"
       }
     }

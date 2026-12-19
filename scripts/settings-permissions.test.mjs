@@ -57,3 +57,10 @@ test("every Edit ask rule is anchored at the project root, push-branch.mjs inclu
   );
   assert.ok(permissions.ask.includes("Edit(/scripts/push-branch.mjs)"));
 });
+
+test("ng lint runs without a prompt, but ng lint --fix, which rewrites files, still asks", () => {
+  assert.equal(firstMatch("pnpm exec ng lint"), "allow");
+  for (const command of ["pnpm exec ng lint --fix", "pnpm exec ng lint --fix=true", "pnpm exec ng lint && git push"]) {
+    assert.equal(firstMatch(command), "none", command);
+  }
+});

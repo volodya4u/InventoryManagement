@@ -1,6 +1,13 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  computed,
+  signal,
+  ChangeDetectionStrategy,
+  inject,
+} from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { finalize, forkJoin } from 'rxjs';
@@ -34,10 +41,15 @@ interface ReasonOption {
   selector: 'app-sales',
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, ModalFocusDirective],
   templateUrl: './sales.component.html',
+  // Kept Eager by the v22 migration (.claude/rules/frontend.md); OnPush would change rendering.
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sales.component.scss',
 })
 export class SalesComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+  private readonly route = inject(ActivatedRoute);
+
   readonly sales = signal<Sale[]>([]);
   readonly products = signal<Product[]>([]);
   readonly loading = signal(true);
@@ -124,11 +136,6 @@ export class SalesComponent implements OnInit {
     }),
     notes: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(1000)] }),
   });
-
-  constructor(
-    private readonly http: HttpClient,
-    private readonly route: ActivatedRoute,
-  ) {}
 
   ngOnInit(): void {
     this.load();

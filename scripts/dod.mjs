@@ -25,6 +25,7 @@ import {
   frontendNode,
   frontendVerdict,
   generatedReportsVerdict,
+  lintVerdict,
   mcpSmokeVerdict,
   nodeTestVerdict,
   pinnedNodePath,
@@ -73,8 +74,9 @@ const checks = [
     name: "Backend build and tests",
     label: "mvn -B -ntp verify",
     run: () => sh("mvn", ["-B", "-ntp", "verify"]),
-    verdict: (_, since) =>
-      backendVerdict(join(root, "target", "surefire-reports"), since, expectedTestClasses(join(root, "src", "test", "java"))),
+    // Error Prone and javac's lint warnings run inside this compile (ADR-0014), so a finding fails here, by name.
+    verdict: (out, since) =>
+      backendVerdict(join(root, "target", "surefire-reports"), since, expectedTestClasses(join(root, "src", "test", "java")), out),
   },
   {
     name: "Frontend formatting",
@@ -89,6 +91,18 @@ const checks = [
       ok: true,
       result: /All matched files use Prettier code style/.test(out) ? "all files formatted" : "unformatted files",
     }),
+  },
+  {
+    // ADR-0014: ESLint through the angular-eslint builder, over the TypeScript and the templates, with no warning allowed.
+    name: "Frontend lint",
+    label: "ng lint (in frontend/)",
+    run: () =>
+      spawnSync(frontendNode(root), [join(frontend, "node_modules", "@angular", "cli", "bin", "ng.js"), "lint"], {
+        cwd: frontend,
+        encoding: "utf8",
+        env: { ...process.env, NG_CLI_ANALYTICS: "false" },
+      }),
+    verdict: lintVerdict,
   },
   {
     name: "Frontend unit tests",

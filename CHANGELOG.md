@@ -19,6 +19,8 @@ Nothing has been released yet, so this section describes everything built since 
 - A monthly sales report with CSV export.
 - An overview page with stock and sales counts.
 - A process that records the work of coding agents and checks it in CI, described in the [README](README.md).
+- Linters for the frontend (ESLint) and the backend (Error Prone), run by the Definition of done and CI, with every
+  warning treated as an error. See [ADR-0014](docs/adr/0014-lint-frontend-and-backend.md).
 - Recording of Codex's work and reviews for the same checks, described in [docs/codex.md](docs/codex.md). It has been
   tried live in the Windows desktop app, and two pull requests made with Codex have passed the evidence checks in CI.
 - The MIT license, third-party notices, and guides for contributing and reporting security problems.

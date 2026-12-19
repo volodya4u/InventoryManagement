@@ -11,14 +11,14 @@
     "serious",
     "critical"
   ],
-  "engine": "axe-core 4.14.0",
+  "engine": "axe-core 4.14.1",
   "browser": "chromium",
   "schemes": [
     "light",
     "dark"
   ],
   "note": "The application has no dark theme (frontend/src/styles.scss sets color-scheme: light), so the dark pass emulates prefers-color-scheme: dark and shows what a visitor with that preference gets. Automated rules find only part of the accessibility problems; this report does not replace a manual check with a screen reader. The pages are checked with rows in every sale state and a material below its reorder level; dialogs and error messages are not part of what is checked.",
-  "sourceHash": "382e9d782cc8e9cd88e38eae780b8fe9419d32dfa1643f7277ff0f678ab50e47",
+  "sourceHash": "1ae5422bc027a75dd1fcf0cbe21d989775d0a040372c2cfd16e1f2412c82fe06",
   "pages": [
     {
       "route": "change-password",

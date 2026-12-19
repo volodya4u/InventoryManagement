@@ -1,4 +1,4 @@
-import { Component, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -10,10 +10,15 @@ import { TimedPasswordVisibility } from '../core/timed-password-visibility';
   selector: 'app-login',
   imports: [ReactiveFormsModule],
   templateUrl: './login.component.html',
+  // Kept Eager by the v22 migration (.claude/rules/frontend.md); OnPush would change rendering.
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.component.scss',
 })
 export class LoginComponent implements OnDestroy {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
   private readonly passwordVisibility = new TimedPasswordVisibility();
 
   readonly submitting = signal(false);
@@ -32,11 +37,9 @@ export class LoginComponent implements OnDestroy {
     }),
   });
 
-  constructor(
-    private readonly auth: AuthService,
-    private readonly router: Router,
-    route: ActivatedRoute,
-  ) {
+  constructor() {
+    const route = inject(ActivatedRoute);
+
     if (route.snapshot.queryParamMap.get('passwordChanged') === 'true') {
       this.notice.set('Password changed successfully. Sign in with your new password.');
     } else if (route.snapshot.queryParamMap.get('sessionExpired') === 'true') {
@@ -64,7 +67,7 @@ export class LoginComponent implements OnDestroy {
       .login(username.trim(), password)
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl('/dashboard'),
+        next: () => void this.router.navigateByUrl('/dashboard'),
         error: (error) => this.error.set(apiErrorMessage(error)),
       });
   }

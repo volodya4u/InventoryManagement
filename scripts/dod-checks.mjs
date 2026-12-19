@@ -76,9 +76,31 @@ export function surefireSummary(reportDir, since) {
   return { classes, tests, failed };
 }
 
+// A Maven run whose compiler failed (a javac or Error Prone error, or warnings under -Werror; ADR-0014): the distinct
+// diagnostics with a source position, since Maven repeats each error in the goal's failure message. Null when it compiled.
+const compilerDiagnostic = /^\[(ERROR|WARNING)\] (.+?\.java):\[(\d+),\d+\] (.*)$/;
+export function compileFailure(output) {
+  const plain = String(output ?? "").replace(ansiEscape, "");
+  if (!/COMPILATION ERROR|Compilation failure/.test(plain)) return null;
+  const seen = new Map();
+  for (const line of plain.split(/\r?\n/)) {
+    const m = compilerDiagnostic.exec(line.trim());
+    if (m && !seen.has(m[0])) seen.set(m[0], { level: m[1], file: m[2].split(/[\\/]/).pop(), line: m[3], check: /^\[([\w-]+)\]/.exec(m[4])?.[1] });
+  }
+  const all = [...seen.values()];
+  const errors = all.filter((d) => d.level === "ERROR");
+  const warnings = all.filter((d) => d.level === "WARNING");
+  const first = errors[0] ?? warnings[0];
+  const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const where = first ? ` (first: ${first.file}:${first.line}${first.check ? ` [${first.check}]` : ""})` : "";
+  return `compilation failed: ${count(errors.length, "error")}, ${count(warnings.length, "warning")}${where}`;
+}
+
 // Compares names, so a report from a class nobody expected (one that inherits all its tests) cannot hide a missing one.
-// A run without a single test is red too.
-export function backendVerdict(reportDir, since, expectedClasses) {
+// A run without a single test is red too. A run whose compiler failed says so first, with the output's diagnostics.
+export function backendVerdict(reportDir, since, expectedClasses, output = "") {
+  const failedCompile = compileFailure(output);
+  if (failedCompile) return { ok: false, result: failedCompile };
   const summary = surefireSummary(reportDir, since);
   const missing = expectedClasses.filter((name) => !summary.classes.has(name));
   const ran = expectedClasses.length - missing.length;
@@ -86,6 +108,16 @@ export function backendVerdict(reportDir, since, expectedClasses) {
   if (!missing.length) return { ok: summary.tests > 0, result: `${ran} of ${expectedClasses.length} test classes, ${counts}` };
   const names = missing.map((name) => name.split(".").pop()).join(", ");
   return { ok: false, result: `only ${ran} of ${expectedClasses.length} test classes (missing ${names}), ${counts}` };
+}
+
+// The angular-eslint builder (`ng lint`, ADR-0014) prints "All files pass linting." only when no file has a problem;
+// otherwise ESLint's stylish formatter ends with "✖ 3 problems (2 errors, 1 warning)". Only the pass line counts, so a
+// run that stopped before linting, or exited 0 on warnings under a raised maxWarnings, is still red.
+export function lintVerdict(output) {
+  const plain = String(output ?? "").replace(ansiEscape, "");
+  if (/^All files pass linting\.\s*$/m.test(plain)) return { ok: true, result: "all files pass linting" };
+  const problems = /(\d+ problems? \(\d+ errors?, \d+ warnings?\))/.exec(plain)?.[1];
+  return { ok: false, result: problems ?? "no lint summary: the linter did not run" };
 }
 
 // scripts/hooks-selftest.mjs prints one "PASS <check>" or "FAIL <check>" line per check.

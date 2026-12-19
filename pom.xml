@@ -30,6 +30,7 @@
         <pnpm.version>11.9.0</pnpm.version>
         <skip.frontend>false</skip.frontend>
         <jacoco.version>0.8.16</jacoco.version>
+        <error-prone.version>2.54.0</error-prone.version>
     </properties>
 
     <dependencies>
@@ -122,6 +123,35 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <!-- The backend's linter (ADR-0014): Error Prone as a javac plugin, with javac's own lint warnings, and
+                     -Werror makes every warning fail the compile of main and test code. The JDK internals it needs are
+                     opened in .mvn/jvm.config. The version and <parameters> come from the Spring Boot parent. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs>
+                        <!-- Required by Error Prone (errorprone.info/docs/installation); the last one on JDK 21 only -->
+                        <arg>-XDcompilePolicy=simple</arg>
+                        <arg>--should-stop=ifError=FLOW</arg>
+                        <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
+                        <arg>-Xplugin:ErrorProne -XepDisableWarningsInGeneratedCode</arg>
+                        <!-- Left out: processing (javac warns that no annotation processor claimed Spring's annotations,
+                             which is expected and says nothing about the code) and serial (the application never uses Java
+                             serialization; its exceptions are Serializable only because Throwable is) -->
+                        <arg>-Xlint:all,-processing,-serial</arg>
+                        <arg>-Werror</arg>
+                    </compilerArgs>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>com.google.errorprone</groupId>
+                            <artifactId>error_prone_core</artifactId>
+                            <version>${error-prone.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
 
             <plugin>

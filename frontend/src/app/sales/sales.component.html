@@ -125,7 +125,11 @@
 </section>
 
 @if (dialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card sale-dialog"
       role="dialog"
@@ -336,7 +340,11 @@
 }
 
 @if (detailSale(); as sale) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeDetails()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card sale-detail-dialog"
       role="dialog"
@@ -508,7 +516,11 @@
 }
 
 @if (returnDialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeReturnDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card return-dialog"
       role="dialog"
@@ -664,7 +676,11 @@
 }
 
 @if (cancellationDialogOpen()) {
+  <!-- A click outside the dialog closes it, as a mouse shortcut; the keyboard uses its Close button. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
   <div class="dialog-backdrop" (click)="closeCancellationDialog()">
+    <!-- Only stops a click inside the dialog from reaching the backdrop. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events -->
     <section
       class="dialog-card cancellation-dialog"
       role="dialog"

@@ -46,8 +46,8 @@ function defaultShell(lines, indent) {
   return shell?.slice(indent + 10).trim();
 }
 
-// Every step of every job, read by indentation (no YAML dependency): its name, its own shell, its job's default shell
-// and its run lines.
+// Every step of every job, read by indentation (no YAML dependency): its name, its own shell, its job's default shell,
+// its working directory and its run lines.
 function workflowSteps(text) {
   const lines = text.split(/\r?\n/);
   const jobs = lines.findIndex((line) => /^jobs:\s*$/.test(line));
@@ -71,7 +71,7 @@ function workflowSteps(text) {
         ? block(step, runAt).filter((line) => line.trim()).map((line) => line.slice(10))
         : [value("run")];
     }
-    return { name: value("name"), shell: value("shell"), jobShell: defaultShell(job.lines, 4), run };
+    return { name: value("name"), shell: value("shell"), jobShell: defaultShell(job.lines, 4), workingDirectory: value("working-directory"), run };
   });
 }
 
@@ -180,5 +180,20 @@ test("build-and-test ratchets the eval scores after the coverage", () => {
     steps[at].run,
     ["node scripts/eval-summary.mjs --check", "node scripts/check-eval-ratchet.mjs"],
     "the committed summary is checked against the record, then the scores against the baseline",
+  );
+});
+
+test("build-and-test lints the frontend", () => {
+  const steps = workflowSteps(ciWorkflow());
+  const names = steps.map((s) => s.name);
+  const at = names.indexOf("Frontend lint");
+  assert.ok(at > names.indexOf("Frontend formatting"), `a "Frontend lint" step follows the formatting check (steps: ${names.join(", ")})`);
+  assert.ok(at < names.indexOf("Frontend unit tests"), "and comes before the unit tests, like the Definition of done");
+  const lint = steps[at];
+  assert.equal(lint.workingDirectory, "frontend", "it runs in frontend/");
+  assert.deepEqual(
+    lint.run,
+    ['export PATH="$GITHUB_WORKSPACE/target/frontend-tooling/node:$PATH"', "pnpm exec ng lint"],
+    "it runs ng lint on the Node that Maven pinned",
   );
 });

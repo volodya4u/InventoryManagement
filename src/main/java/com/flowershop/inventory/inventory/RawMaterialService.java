@@ -9,6 +9,7 @@ import com.flowershop.inventory.image.StoredImage;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,7 +57,7 @@ public class RawMaterialService {
                     quantity,
                     normalizedUnitCost,
                     quantity.multiply(normalizedUnitCost),
-                    LocalDate.now(),
+                    LocalDate.now(ZoneId.systemDefault()),
                     "Initial stock");
         }
         return findById(id);

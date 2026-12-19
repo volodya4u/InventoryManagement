@@ -125,14 +125,14 @@ class ImageUploadLimitHttpTest {
 
         var body = new ByteArrayOutputStream();
         for (var field : fields.entrySet()) {
-            body.writeBytes(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
-                    .formatted(BOUNDARY, field.getKey(), field.getValue())).getBytes(StandardCharsets.UTF_8));
+            body.writeBytes("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                    .formatted(BOUNDARY, field.getKey(), field.getValue()).getBytes(StandardCharsets.UTF_8));
         }
         filePart(body, "image", "rose.png", "image/png", image);
         if (extraFile != null) {
             filePart(body, "attachment", "extra.bin", "application/octet-stream", extraFile);
         }
-        body.writeBytes(("--%s--\r\n".formatted(BOUNDARY)).getBytes(StandardCharsets.UTF_8));
+        body.writeBytes("--%s--\r\n".formatted(BOUNDARY).getBytes(StandardCharsets.UTF_8));
 
         return send(HttpRequest.newBuilder(URI.create(base + "/api/raw-materials"))
                 .header("Content-Type", "multipart/form-data; boundary=" + BOUNDARY)
@@ -142,8 +142,8 @@ class ImageUploadLimitHttpTest {
     }
 
     private static void filePart(ByteArrayOutputStream body, String name, String filename, String contentType, byte[] bytes) {
-        body.writeBytes(("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\nContent-Type: %s\r\n\r\n"
-                .formatted(BOUNDARY, name, filename, contentType)).getBytes(StandardCharsets.UTF_8));
+        body.writeBytes("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\nContent-Type: %s\r\n\r\n"
+                .formatted(BOUNDARY, name, filename, contentType).getBytes(StandardCharsets.UTF_8));
         body.writeBytes(bytes);
         body.writeBytes("\r\n".getBytes(StandardCharsets.UTF_8));
     }

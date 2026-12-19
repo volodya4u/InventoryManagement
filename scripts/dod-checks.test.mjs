@@ -242,3 +242,83 @@ test("eval ratchet verdict quotes the script's reason when there is no result", 
   assert.match(stale.result, /evals\/results\/latest\.json is stale/);
   assert.equal(evalRatchetVerdict("").result, "the eval ratchet gave no result, not PASS", "no output, nothing to quote");
 });
+
+// What the angular-eslint builder prints (`ng lint`), with the summary line of ESLint's stylish formatter on failure.
+const lintRun = (body) => `\nLinting "frontend"...\n\n${body}\n`;
+
+test("lint verdict passes only when every file passes linting", async () => {
+  // Imported here, not above, so the other tests of this file still run when the export is missing.
+  const checks = await import("./dod-checks.mjs");
+  assert.equal(typeof checks.lintVerdict, "function", "dod-checks.mjs exports lintVerdict");
+  assert.deepEqual(checks.lintVerdict(lintRun("All files pass linting.")), { ok: true, result: "all files pass linting" });
+  // The builder colours its output in CI, as Vitest does.
+  assert.equal(checks.lintVerdict(lintRun("\x1b[32mAll files pass linting.\x1b[39m")).ok, true, "a coloured summary still counts");
+  // A run that stopped before linting, or printed nothing, is not a pass, whatever its exit code.
+  assert.deepEqual(checks.lintVerdict(lintRun("")), { ok: false, result: "no lint summary: the linter did not run" });
+  assert.deepEqual(checks.lintVerdict(""), { ok: false, result: "no lint summary: the linter did not run" });
+  assert.equal(checks.lintVerdict("Not all files pass linting.\n").ok, false, "only the builder's own line counts");
+});
+
+test("lint verdict reports the problems ESLint found", async () => {
+  const checks = await import("./dod-checks.mjs");
+  assert.equal(typeof checks.lintVerdict, "function", "dod-checks.mjs exports lintVerdict");
+  const found = lintRun(
+    [
+      "C:\\repo\\frontend\\src\\app\\sales\\sales.component.ts",
+      "  12:7  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any",
+      "",
+      "\u2716 3 problems (2 errors, 1 warning)",
+      "",
+      "Lint errors found in the listed files.",
+    ].join("\n"),
+  );
+  assert.deepEqual(checks.lintVerdict(found), { ok: false, result: "3 problems (2 errors, 1 warning)" });
+  // A warning fails too, even if a raised maxWarnings let the builder exit 0.
+  assert.deepEqual(checks.lintVerdict(lintRun("\u2716 1 problem (0 errors, 1 warning)")), {
+    ok: false,
+    result: "1 problem (0 errors, 1 warning)",
+  });
+});
+
+test("backend verdict names a compile failure", async () => {
+  const checks = await import("./dod-checks.mjs");
+  const reports = join(tmp, "compile-failed-reports");
+  mkdirSync(reports, { recursive: true });
+  const since = Date.now() - 1_000;
+  const source = "/C:/repo/src/main/java/com/flowershop/inventory/sales/SaleService.java";
+  // Maven prints a compiler error twice: in the COMPILATION ERROR block and again in the goal's failure message.
+  const maven = [
+    "[INFO] --- compiler:3.14.1:compile (default-compile) @ inventory ---",
+    `[WARNING] ${source}:[42,17] [UnusedVariable] The local variable 'total' is never read.`,
+    "    (see https://errorprone.info/bugpattern/UnusedVariable)",
+    "[ERROR] COMPILATION ERROR : ",
+    `[ERROR] ${source}:[57,9] [DeadException] Exception created but not thrown`,
+    "    (see https://errorprone.info/bugpattern/DeadException)",
+    "[ERROR] warnings found and -Werror specified",
+    "[INFO] 2 errors",
+    "[INFO] BUILD FAILURE",
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project inventory: Compilation failure: Compilation failure: ",
+    `[ERROR] ${source}:[57,9] [DeadException] Exception created but not thrown`,
+  ].join("\n");
+  assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], maven), {
+    ok: false,
+    result: "compilation failed: 1 error, 1 warning (first: SaleService.java:57 [DeadException])",
+  });
+  // Warnings alone fail the build under -Werror; the first one is named.
+  const warningsOnly = [
+    `[WARNING] ${source}:[42,17] [UnusedVariable] The local variable 'total' is never read.`,
+    `[WARNING] ${source}:[48,3] [rawtypes] found raw type: List`,
+    "[ERROR] COMPILATION ERROR : ",
+    "[ERROR] warnings found and -Werror specified",
+  ].join("\n");
+  assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], warningsOnly), {
+    ok: false,
+    result: "compilation failed: 0 errors, 2 warnings (first: SaleService.java:42 [UnusedVariable])",
+  });
+  // Without a compile failure the verdict still counts the test classes, as before.
+  report(reports, "com.example.FlowTest", 3, 0);
+  assert.deepEqual(checks.backendVerdict(reports, since, ["com.example.FlowTest"], "[INFO] BUILD SUCCESS\n"), {
+    ok: true,
+    result: "1 of 1 test classes, 3 tests, 0 failed",
+  });
+});

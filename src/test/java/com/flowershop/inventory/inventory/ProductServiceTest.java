@@ -18,6 +18,7 @@ import com.flowershop.inventory.image.ImagePayload;
 import com.flowershop.inventory.image.ImageValidator;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -55,7 +56,7 @@ class ProductServiceTest {
                 .thenReturn(8L);
         when(repository.findById(8)).thenReturn(Optional.of(created));
 
-        var earliestOpeningDate = LocalDate.now();
+        var earliestOpeningDate = LocalDate.now(ZoneId.systemDefault());
         var result = service.create(
                 "  BOUQUET  ",
                 "  Bouquet  ",
@@ -66,7 +67,7 @@ class ProductServiceTest {
                 new BigDecimal("25"),
                 recipe,
                 image);
-        var latestOpeningDate = LocalDate.now();
+        var latestOpeningDate = LocalDate.now(ZoneId.systemDefault());
 
         assertThat(result).isSameAs(created);
         verify(repository).replaceRecipe(8, recipe);
@@ -159,7 +160,7 @@ class ProductServiceTest {
         var before = product(8, "BOUQUET", "Bouquet", "2", "10.0000", recipe);
         var after = product(8, "BOUQUET", "Bouquet", "4", "7.7500", recipe);
         var material = material(11, "Rose", "20", "2.0000");
-        when(repository.findById(8)).thenReturn(Optional.of(before), Optional.of(after));
+        when(repository.findById(8)).thenReturn(Optional.of(before)).thenReturn(Optional.of(after));
         when(rawMaterialRepository.findById(11)).thenReturn(Optional.of(material));
         when(repository.insertProductionBatch(
                         8,
