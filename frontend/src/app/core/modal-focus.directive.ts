@@ -11,6 +11,8 @@ export class ModalFocusDirective implements AfterViewInit, OnDestroy {
   private readonly fallbackRegion = this.parentDialog ?? this.opener?.closest<HTMLElement>('main');
   private readonly dialog: HTMLElement;
 
+  // Its spec builds the directive around a plain element, outside an injection context, so it keeps the parameter.
+  // eslint-disable-next-line @angular-eslint/prefer-inject
   constructor(element: ElementRef<HTMLElement>) {
     this.dialog = element.nativeElement;
   }

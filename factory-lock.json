@@ -1,10 +1,10 @@
 {
-  "createdAt": "2026-12-14T10:33:11.548Z",
-  "gitHead": "64ba74bbcf727387e9e96d654aab46a3810732a2",
+  "createdAt": "2026-12-19T00:03:41.615Z",
+  "gitHead": "3a4c55c34141f90be3b007f377c6a1a0eef33e5b",
   "files": {
     ".githooks/commit-msg": "e7e90fff069a99cd15c4ffd06cf705446a5ae52b266b58d4e2db8e154a3eb25d",
     ".githooks/pre-commit": "5e61ed425a7b465fa753ebc436ae4fd9e0db9523f94d0fb3348460802daac908",
-    ".github/workflows/ci.yml": "7feefb41880f708ac4e6c03e91e6922c6a346d1f70728177e0e50b0d6e617cca",
+    ".github/workflows/ci.yml": "c7082ed01f1a7171d5fb3e72786ab92ba7ea74ff1b51e249ced11a79ba40ef74",
     ".github/workflows/factory-gates.yml": "88e5166d312bdabeefed8af7b606a47ea5b792214d8aa8294006ddcced7d1d97",
     ".github/workflows/human-approval.yml": "9d04513cfe819672c7f5af7ca346ad03e7f55de9e3e58b5aedd8e1d8459b2a01",
     ".github/workflows/pr-description.yml": "95c40b66bfc61a724a3d774537074f48e1348de1ae4c8deca6c958350077a0a5",
@@ -70,6 +70,7 @@
     "a11y-vision (owner-approved 2026-10-30, ADR-0011): scripts/check-a11y.mjs (axe over every page in both colour schemes, verified for routes, violations and freshness) and scripts/check-vision.mjs (the vision-judge report verified for completeness, screenshot hashes and freshness) join the lock",
     "ci-gates (owner-approved 2026-10-30, ADR-0012): .github/workflows/factory-gates.yml gains two steps, check-a11y --check and check-vision, so a stale accessibility or vision report fails the pull request; no gate script changed, and the workflow is in the soft tier, so this re-seal only records its new hash",
     "PD-4, PD-6 and PD-7 approved gate improvements; PD-8 correction approval guard",
-    "accept-codex-evidence (owner-approved 2026-12-14, ADR-0013): scripts/check-review.mjs accepts a verdict recorded by scripts/codex-log.mjs (a SubagentStop line marked source: codex, with the reviewer's SubagentStart line before it and a start without the author's conversation), and scripts/check-docs-lookup.mjs accepts Codex's names for the two documentation tools on lines marked source: codex; the rules for Claude Code's records and the tests of both gates are unchanged"
+    "accept-codex-evidence (owner-approved 2026-12-14, ADR-0013): scripts/check-review.mjs accepts a verdict recorded by scripts/codex-log.mjs (a SubagentStop line marked source: codex, with the reviewer's SubagentStart line before it and a start without the author's conversation), and scripts/check-docs-lookup.mjs accepts Codex's names for the two documentation tools on lines marked source: codex; the rules for Claude Code's records and the tests of both gates are unchanged",
+    "add-linters (owner-approved 2026-12-19, ADR-0014): .github/workflows/ci.yml gains a Frontend lint step (pnpm exec ng lint on the pinned Node) after Frontend formatting; no gate script changed, and the workflow is in the soft tier, so this re-seal only records its new hash"
   ]
 }

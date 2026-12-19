@@ -23,6 +23,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -469,7 +470,7 @@ class InventoryFlowIntegrationTest {
             var columns = jdbcTemplate.queryForList("PRAGMA table_info('" + table + "')");
             assertThat(columns)
                     .as("currency columns in %s", table)
-                    .noneMatch(column -> String.valueOf(column.get("name")).toLowerCase().contains("currency"));
+                    .noneMatch(column -> String.valueOf(column.get("name")).toLowerCase(Locale.ROOT).contains("currency"));
         }
     }
 
@@ -1820,7 +1821,7 @@ class InventoryFlowIntegrationTest {
         rawTypes.forEach(type -> all.add("RAW_MATERIAL/" + type));
         productTypes.forEach(type -> all.add("PRODUCT/" + type));
         for (var key : all) {
-            var parts = key.split("/");
+            var parts = key.split("/", 2);
             var in = incoming.contains(key);
             var filter = "$.movements[?(@.inventoryType=='%s' && @.movementType=='%s')]"
                     .formatted(parts[0], parts[1]);

@@ -97,7 +97,7 @@ class JarLicenseTextsTest {
         var listed = listedLibraries();
         var jars = new ArrayList<String>();
         var missing = new ArrayList<String>();
-        for (var entry : System.getProperty("java.class.path").split(Pattern.quote(File.pathSeparator))) {
+        for (var entry : System.getProperty("java.class.path").split(Pattern.quote(File.pathSeparator), -1)) {
             if (!entry.endsWith(".jar")) {
                 continue;
             }

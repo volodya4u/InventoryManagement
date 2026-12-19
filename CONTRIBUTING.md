@@ -50,6 +50,7 @@ Then run the checks:
 | Backend tests and the full build | `mvn -B -ntp verify` |
 | Frontend unit tests | `pnpm exec ng test --watch=false` in `frontend/` |
 | Frontend formatting | `pnpm exec prettier --check .` in `frontend/` |
+| Frontend lint | `pnpm exec ng lint` in `frontend/` |
 
 ## Open the pull request
 

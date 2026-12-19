@@ -54,6 +54,14 @@ jobs:
           export PATH="$GITHUB_WORKSPACE/target/frontend-tooling/node:$PATH"
           pnpm exec prettier --check .
 
+      # ESLint over the TypeScript and the templates, with no warning allowed (ADR-0014). The backend's linter, Error
+      # Prone, already ran inside the compile of "Build and test".
+      - name: Frontend lint
+        working-directory: frontend
+        run: |
+          export PATH="$GITHUB_WORKSPACE/target/frontend-tooling/node:$PATH"
+          pnpm exec ng lint
+
       # Save Vitest output for the test-run guard below; the workflow's pipefail still fails the step on a failing run.
       - name: Frontend unit tests
         working-directory: frontend

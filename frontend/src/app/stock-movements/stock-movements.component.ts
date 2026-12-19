@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -21,10 +21,14 @@ interface SelectOption<T> {
   selector: 'app-stock-movements',
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, DecimalPipe, RouterLink],
   templateUrl: './stock-movements.component.html',
+  // Kept Eager by the v22 migration (.claude/rules/frontend.md); OnPush would change rendering.
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './stock-movements.component.scss',
 })
 export class StockMovementsComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+
   readonly history = signal<StockMovementHistory | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
@@ -58,8 +62,6 @@ export class StockMovementsComponent implements OnInit {
     from: new FormControl('', { nonNullable: true }),
     to: new FormControl('', { nonNullable: true }),
   });
-
-  constructor(private readonly http: HttpClient) {}
 
   ngOnInit(): void {
     this.load();

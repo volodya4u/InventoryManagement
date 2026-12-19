@@ -7,6 +7,7 @@ import {
   computed,
   signal,
   ChangeDetectionStrategy,
+  inject,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -55,7 +56,7 @@ interface ProductionRequirement {
 
 function productFormValidator(control: AbstractControl): ValidationErrors | null {
   const quantity = Number(control.get('quantity')?.value ?? 0);
-  const initialUnitCost = control.get('initialUnitCost')?.value;
+  const initialUnitCost: unknown = control.get('initialUnitCost')?.value;
   const recipe = control.get('recipe') as FormArray | null;
   const errors: ValidationErrors = {};
   if (quantity > 0 && (initialUnitCost === null || initialUnitCost === '')) {
@@ -71,10 +72,14 @@ function productFormValidator(control: AbstractControl): ValidationErrors | null
   selector: 'app-products',
   imports: [ReactiveFormsModule, CurrencyPipe, ModalFocusDirective],
   templateUrl: './products.component.html',
+  // Kept Eager by the v22 migration (.claude/rules/frontend.md); OnPush would change rendering.
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './products.component.scss',
 })
 export class ProductsComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+
   readonly items = signal<Product[]>([]);
   readonly totalStockValue = computed(() =>
     this.items().reduce((total, item) => addDecimals(total, item.stockValue), 0),
@@ -184,10 +189,9 @@ export class ProductsComponent implements OnInit {
     notes: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(1000)] }),
   });
 
-  constructor(
-    private readonly http: HttpClient,
-    destroyRef: DestroyRef,
-  ) {
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
     this.form.controls.recipe.valueChanges
       .pipe(takeUntilDestroyed(destroyRef))
       .subscribe(() => this.syncInitialUnitCost());

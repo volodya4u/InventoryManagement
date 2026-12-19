@@ -2547,6 +2547,10 @@
   "warnings": [
     {
       "check": "active-changes",
+      "msg": "active change \"add-linters\" is not archived"
+    },
+    {
+      "check": "active-changes",
       "msg": "active change \"package-evidence-gates\" is not archived"
     }
   ]

@@ -11,6 +11,7 @@ import com.flowershop.inventory.image.StoredImage;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -81,7 +82,7 @@ public class ProductService {
                     initialQuantity,
                     normalizedInitialCost,
                     initialQuantity.multiply(normalizedInitialCost),
-                    LocalDate.now(),
+                    LocalDate.now(ZoneId.systemDefault()),
                     "Initial product stock");
         }
         return findById(id);
@@ -309,9 +310,9 @@ public class ProductService {
             if (!rawMaterialIds.add(item.rawMaterialId())) {
                 throw new IllegalArgumentException("Each raw material can appear only once in a product recipe");
             }
-            rawMaterialRepository.findById(item.rawMaterialId())
-                    .orElseThrow(() -> new NotFoundException(
-                            "Raw material with id " + item.rawMaterialId() + " not found"));
+            if (rawMaterialRepository.findById(item.rawMaterialId()).isEmpty()) {
+                throw new NotFoundException("Raw material with id " + item.rawMaterialId() + " not found");
+            }
         }
         return List.copyOf(recipe);
     }

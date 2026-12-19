@@ -129,7 +129,7 @@ class SaleServiceTest {
                 new BigDecimal("2.00"));
         var before = sale(50, SaleStatus.PARTIALLY_RETURNED, List.of(saleItem), saleDate);
         var after = sale(50, SaleStatus.PARTIALLY_RETURNED, List.of(saleItem), saleDate);
-        when(repository.findById(50)).thenReturn(Optional.of(before), Optional.of(after));
+        when(repository.findById(50)).thenReturn(Optional.of(before)).thenReturn(Optional.of(after));
         when(repository.nextReturnNumber(LocalDate.of(2026, 10, 5)))
                 .thenReturn("RET-20261005-001");
         when(repository.insertReturn(

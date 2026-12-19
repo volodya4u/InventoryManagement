@@ -1,6 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  computed,
+  signal,
+  ChangeDetectionStrategy,
+  inject,
+} from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -30,7 +37,7 @@ interface ReasonOption {
 
 function initialUnitCostValidator(control: AbstractControl): ValidationErrors | null {
   const quantity = Number(control.get('quantity')?.value ?? 0);
-  const initialUnitCost = control.get('initialUnitCost')?.value;
+  const initialUnitCost: unknown = control.get('initialUnitCost')?.value;
   return quantity > 0 && (initialUnitCost === null || initialUnitCost === '')
     ? { initialUnitCostRequired: true }
     : null;
@@ -40,10 +47,14 @@ function initialUnitCostValidator(control: AbstractControl): ValidationErrors | 
   selector: 'app-raw-materials',
   imports: [ReactiveFormsModule, CurrencyPipe, ModalFocusDirective],
   templateUrl: './raw-materials.component.html',
+  // Kept Eager by the v22 migration (.claude/rules/frontend.md); OnPush would change rendering.
+  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './raw-materials.component.scss',
 })
 export class RawMaterialsComponent implements OnInit {
+  private readonly http = inject(HttpClient);
+
   readonly items = signal<RawMaterial[]>([]);
   readonly totalStockValue = computed(() =>
     this.items().reduce((total, item) => addDecimals(total, item.stockValue), 0),
@@ -142,8 +153,6 @@ export class RawMaterialsComponent implements OnInit {
     }),
     notes: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(1000)] }),
   });
-
-  constructor(private readonly http: HttpClient) {}
 
   ngOnInit(): void {
     this.load();

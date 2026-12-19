@@ -15,3 +15,6 @@ paths:
   `core/api-error.ts`.
 - A new route in `app.routes.ts` also needs its path in the backend `SpaController` and a forwarding test in
   `InventoryFlowIntegrationTest`, or reloading that page fails.
+- `pnpm exec ng lint` (ESLint, ADR-0014) must pass with no warning. Fix a finding rather than turn its rule off; when a
+  rule must go off for one line, disable it there with a comment that says why (`frontend/eslint.config.mjs` lists the
+  rules relaxed for all specs).

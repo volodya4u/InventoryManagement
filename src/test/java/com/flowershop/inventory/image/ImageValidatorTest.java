@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.flowershop.inventory.common.InvalidImageException;
+import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockMultipartFile;
 
@@ -28,7 +29,7 @@ class ImageValidatorTest {
                 "image",
                 "not-really-a-rose.jpg",
                 "image/jpeg",
-                "plain text".getBytes());
+                "plain text".getBytes(StandardCharsets.UTF_8));
 
         assertThatThrownBy(() -> validator.validate(file))
                 .isInstanceOf(InvalidImageException.class)

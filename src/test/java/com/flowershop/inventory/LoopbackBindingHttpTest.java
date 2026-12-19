@@ -47,7 +47,7 @@ class LoopbackBindingHttpTest {
     void listensOnTheLoopbackAddressInTheLocalProfile() throws IOException {
         assertThat(serverAddress).isEqualTo("127.0.0.1");
         try (var socket = new Socket()) {
-            socket.connect(new InetSocketAddress("127.0.0.1", port), 2000);
+            socket.connect(new InetSocketAddress(InetAddress.getByAddress(new byte[] {127, 0, 0, 1}), port), 2000);
             assertThat(socket.isConnected()).isTrue();
         }
     }

@@ -19,9 +19,21 @@ updates:
         patterns:
           - "vitest"
           - "@vitest/*"
-    # Angular majors need migrations: run `ng update` instead.
+      # The linter's packages peer on each other, so update them together (ADR-0014).
+      eslint:
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "typescript-eslint"
+          - "angular-eslint"
+          - "@angular-eslint/*"
+    # Angular majors need migrations: run `ng update` instead. angular-eslint's major follows Angular's.
     ignore:
       - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "angular-eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@angular-eslint/*"
         update-types: ["version-update:semver-major"]
   # The browser tests (e2e/). The frontend's own packages are the entry above.
   - package-ecosystem: "npm"

@@ -5,9 +5,9 @@
 
 ## Last updated
 
-- **Date:** 2026-12-15 (Europe/Kyiv)
-- **Branch when written:** `claude/codex-ci-evidence`, based on merged `origin/main` at `120761a` (PR #186)
-- **Active OpenSpec change:** `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
+- **Date:** 2026-12-19 (Europe/Kyiv)
+- **Branch when written:** `claude/add-linters`, based on `origin/main` at `3a4c55c` (PR #187)
+- **Active OpenSpec changes:** `openspec/changes/add-linters/`: ESLint and Error Prone, the owner's plan of 2026-12-19, on its branch until it merges. `openspec/changes/package-evidence-gates/`: the owner-approved plan to package two evidence gates for other repositories. Only the plan exists: nothing has moved, and each later slice needs the owner's approval. The review fingerprint slice (PR #182 and PR #183) is archived under `openspec/changes/archive/2026-12-14-review-fingerprint-gaps/`. The JAR license slice (PR #179) is archived under `openspec/changes/archive/2026-12-14-jar-license-texts/`. The Codex evidence slice (PR #176 and PR #177) is archived under `openspec/changes/archive/2026-12-14-accept-codex-evidence/`; the owner accepted its live check with one step untested. The FR-150 modal focus slice is archived under `openspec/changes/archive/2026-11-01-modal-keyboard-focus/`; the retro slice is archived under `openspec/changes/archive/2026-10-30-resolve-retro-pd4-pd6-pd7-pd8/`
 - **Progress:** the MVP behaviour is shipped and described by the 16 baseline specs under `openspec/specs/`, which the
   owner ratified on 2026-10-11 (BC-4 in `docs/requirements.md`). The QA proof pack is drafted under `docs/qa/` and is not
   accepted: MT-27 and MT-29 passed on 2026-10-31; MT-28 passed a 2026-11-01 rerun after its original failure; and the
@@ -20,6 +20,10 @@
   PR #158 merged the FR-150 fix, PR #159 merged the MT-28 rerun record, and PR #160 added the FR-150 demo clip.
   No agent task is open from the retro slice.
 - **Claims:**
+  - The frontend is linted by ESLint (`pnpm exec ng lint` in `frontend/`) and the backend by Error Prone and javac's
+    lint warnings inside every compile, both with warnings as errors; `node scripts/dod.mjs` has a "Frontend lint" row
+    and CI a "Frontend lint" step. The rules turned off, and why, are in the slice's `design.md` — evidence:
+    `scripts/lint-config.test.mjs`, `scripts/dod-checks.test.mjs`, `scripts/ci-workflow.test.mjs`, ADR-0014
   - PR #185 hardened the POM test to read every project-level license. Adding a second license with
     `<url>` before `<name>` fails the test's assertion, and restoring the POM makes it pass again.
     [Archived OpenSpec proposal](../openspec/changes/archive/2026-12-15-license-test-hardening/proposal.md) ·

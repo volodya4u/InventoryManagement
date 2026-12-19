@@ -28,6 +28,26 @@ pnpm start
 
 The development frontend will be available at `http://localhost:4200`.
 
+## Linters
+
+Both sides are linted, and a warning fails the build like an error ([ADR-0014](adr/0014-lint-frontend-and-backend.md)):
+
+- **Frontend:** ESLint with the type-checked TypeScript rules, Angular's rules and the template accessibility rules.
+  Run it from `frontend/`:
+
+  ```powershell
+  cd frontend
+  pnpm exec ng lint
+  ```
+
+- **Backend:** Error Prone and javac's lint warnings run inside every compile, so `mvn -B -ntp verify` fails on a
+  finding. Maven reads the JVM flags Error Prone needs from `.mvn/jvm.config`. When any source file changed, Maven
+  recompiles the whole module, so every file is checked. A build whose classes are up to date compiles nothing, which
+  also happens after a change to `pom.xml` alone, so run `mvn clean verify` to lint every file then. CI always compiles
+  from a fresh checkout.
+
+`node scripts/dod.mjs` and CI run both. A rule turned off for a line or a file says why next to it.
+
 ## Browser Tests
 
 The browser tests (Playwright, `e2e/`) drive the built application in Chromium, Firefox and WebKit. They start the
